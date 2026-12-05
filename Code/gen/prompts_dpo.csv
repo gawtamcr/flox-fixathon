@@ -1,0 +1,201 @@
+id,species,call,prompt,duration,count
+roe000,roe deer,alarm-bark,roe deer | alarm bark | count: 5 | interval: 2.0 s | call length: 0.3 s | distance: far | background: quiet,9.78,5
+roe001,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | interval: 2.5 s | call length: 0.6 s | distance: near | background: quiet,9.79,4
+roe002,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 3.5 s | call length: 0.4 s | distance: medium | background: quiet,5.32,2
+roe003,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | interval: 2.5 s | call length: 0.6 s | distance: medium | background: quiet,9.05,4
+roe004,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 4.0 s | call length: 0.6 s | distance: near | background: quiet,9.34,3
+roe005,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 3.5 s | call length: 0.3 s | distance: near | background: quiet,4.99,2
+roe006,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 3.5 s | call length: 0.7 s | distance: far | background: quiet,5.58,2
+roe007,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | interval: 2.5 s | call length: 0.2 s | distance: medium | background: quiet,8.72,4
+roe008,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 0.5 s | call length: 0.2 s | distance: medium | background: quiet,3.0,3
+roe009,roe deer,alarm-bark,roe deer | alarm bark | count: 5 | interval: 1.5 s | call length: 0.4 s | distance: far | background: quiet,8.2,5
+roe010,roe deer,alarm-bark,roe deer | alarm bark | count: 9 | interval: 1.0 s | call length: 0.2 s | distance: medium | background: quiet,9.21,9
+roe011,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | interval: 2.5 s | call length: 0.3 s | distance: near | background: quiet,7.17,4
+roe012,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 2.0 s | call length: 0.2 s | distance: medium | background: quiet,3.65,2
+roe013,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | interval: 0.5 s | call length: 0.2 s | distance: near | background: quiet,3.08,4
+roe014,roe deer,alarm-bark,roe deer | alarm bark | count: 6 | interval: 1.0 s | call length: 0.4 s | distance: medium | background: quiet,7.26,6
+roe015,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 1.5 s | call length: 0.3 s | distance: far | background: quiet,3.0,2
+roe016,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 3.5 s | call length: 0.8 s | distance: near | background: quiet,9.01,3
+roe017,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 0.5 s | call length: 0.2 s | distance: far | background: quiet,3.0,3
+roe018,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 1.0 s | call length: 0.6 s | distance: near | background: quiet,3.0,2
+roe019,roe deer,alarm-bark,roe deer | alarm bark | count: 1 | call length: 0.4 s | distance: medium | background: quiet,3.0,1
+roe020,roe deer,alarm-bark,roe deer | alarm bark | count: 5 | interval: 0.5 s | call length: 0.3 s | distance: medium | background: quiet,6.03,5
+roe021,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | interval: 2.0 s | call length: 0.6 s | distance: near | background: quiet,9.06,4
+roe022,roe deer,alarm-bark,roe deer | alarm bark | count: 1 | call length: 0.7 s | distance: near | background: quiet,3.0,1
+roe023,roe deer,alarm-bark,roe deer | alarm bark | count: 7 | interval: 1.0 s | call length: 0.3 s | distance: medium | background: quiet,8.29,7
+roe024,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | interval: 0.5 s | call length: 0.1 s | distance: medium | background: quiet,3.0,4
+roe025,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | interval: 1.5 s | call length: 0.3 s | distance: medium | background: quiet,6.04,4
+roe026,roe deer,alarm-bark,roe deer | alarm bark | count: 5 | interval: 1.0 s | call length: 0.7 s | distance: near | background: quiet,8.86,5
+roe027,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 3.0 s | call length: 0.2 s | distance: far | background: quiet,4.6,2
+roe028,roe deer,alarm-bark,roe deer | alarm bark | count: 6 | interval: 1.0 s | call length: 0.5 s | distance: near | background: quiet,8.8,6
+roe029,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 3.0 s | call length: 0.6 s | distance: medium | background: quiet,4.98,2
+roe030,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 4.0 s | call length: 0.5 s | distance: near | background: quiet,9.62,3
+roe031,roe deer,alarm-bark,roe deer | alarm bark | count: 7 | interval: 0.5 s | call length: 0.2 s | distance: medium | background: quiet,5.1,7
+roe032,roe deer,alarm-bark,roe deer | alarm bark | count: 11 | interval: 1.0 s | call length: 0.2 s | distance: near | background: quiet,9.27,11
+roe033,roe deer,alarm-bark,roe deer | alarm bark | count: 5 | interval: 2.5 s | call length: 0.1 s | distance: medium | background: quiet,9.63,5
+roe034,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | interval: 1.0 s | call length: 0.3 s | distance: medium | background: quiet,6.15,4
+roe035,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 2.0 s | call length: 0.2 s | distance: medium | background: quiet,5.44,3
+roe036,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 1.5 s | call length: 0.2 s | distance: medium | background: quiet,3.08,2
+roe037,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 3.0 s | call length: 0.4 s | distance: medium | background: quiet,6.59,3
+roe038,roe deer,alarm-bark,roe deer | alarm bark | count: 1 | call length: 0.8 s | distance: near | background: quiet,3.0,1
+roe039,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | interval: 3.0 s | call length: 0.3 s | distance: medium | background: quiet,9.41,4
+roe040,roe deer,alarm-bark,roe deer | alarm bark | count: 6 | interval: 1.0 s | call length: 0.2 s | distance: medium | background: quiet,6.56,6
+roe041,roe deer,alarm-bark,roe deer | alarm bark | count: 9 | interval: 1.0 s | call length: 0.1 s | distance: near | background: quiet,9.83,9
+roe042,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 1.0 s | call length: 0.3 s | distance: far | background: quiet,3.0,2
+roe043,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | interval: 2.5 s | call length: 0.4 s | distance: near | background: quiet,9.68,4
+roe044,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 4.0 s | call length: 0.4 s | distance: medium | background: quiet,5.73,2
+roe045,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 2.5 s | call length: 0.2 s | distance: far | background: quiet,3.75,2
+roe046,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 4.0 s | call length: 0.8 s | distance: medium | background: quiet,6.08,2
+roe047,roe deer,alarm-bark,roe deer | alarm bark | count: 10 | interval: 0.5 s | call length: 0.3 s | distance: near | background: quiet,9.81,10
+roe048,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | interval: 3.0 s | call length: 0.2 s | distance: far | background: quiet,8.6,4
+roe049,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 2.0 s | call length: 0.3 s | distance: medium | background: quiet,5.87,3
+roe050,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 1.5 s | call length: 0.8 s | distance: near | background: quiet,3.92,2
+roe051,roe deer,alarm-bark,roe deer | alarm bark | count: 7 | interval: 0.5 s | call length: 0.3 s | distance: near | background: quiet,5.91,7
+roe052,roe deer,alarm-bark,roe deer | alarm bark | count: 5 | interval: 2.0 s | call length: 0.2 s | distance: medium | background: quiet,8.58,5
+roe053,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 0.5 s | call length: 0.3 s | distance: near | background: quiet,3.0,2
+roe054,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | interval: 1.5 s | call length: 0.7 s | distance: near | background: quiet,6.97,4
+roe055,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 4.0 s | call length: 0.6 s | distance: medium | background: quiet,5.6,2
+roe056,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 4.0 s | call length: 0.5 s | distance: far | background: quiet,5.95,2
+roe057,roe deer,alarm-bark,roe deer | alarm bark | count: 5 | interval: 1.5 s | call length: 0.2 s | distance: near | background: quiet,8.66,5
+roe058,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | interval: 0.5 s | call length: 0.1 s | distance: far | background: quiet,3.36,4
+roe059,roe deer,alarm-bark,roe deer | alarm bark | count: 10 | interval: 0.5 s | call length: 0.4 s | distance: near | background: quiet,8.86,10
+roe060,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 2.0 s | call length: 0.3 s | distance: far | background: quiet,3.52,2
+roe061,roe deer,alarm-bark,roe deer | alarm bark | count: 6 | interval: 1.0 s | call length: 0.3 s | distance: near | background: quiet,6.81,6
+roe062,roe deer,alarm-bark,roe deer | alarm bark | count: 8 | interval: 1.0 s | call length: 0.2 s | distance: far | background: quiet,9.99,8
+roe063,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 4.0 s | call length: 0.4 s | distance: far | background: quiet,5.26,2
+roe064,roe deer,alarm-bark,roe deer | alarm bark | count: 5 | interval: 1.5 s | call length: 0.3 s | distance: far | background: quiet,8.99,5
+roe065,roe deer,alarm-bark,roe deer | alarm bark | count: 9 | interval: 0.5 s | call length: 0.3 s | distance: near | background: quiet,7.96,9
+roe066,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 3.5 s | call length: 0.8 s | distance: medium | background: quiet,5.29,2
+roe067,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | interval: 1.5 s | call length: 0.1 s | distance: medium | background: quiet,6.13,4
+roe068,roe deer,alarm-bark,roe deer | alarm bark | count: 5 | interval: 0.5 s | call length: 0.2 s | distance: far | background: quiet,5.36,5
+roe069,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 2.0 s | call length: 0.4 s | distance: medium | background: quiet,5.1,3
+roe070,roe deer,alarm-bark,roe deer | alarm bark | count: 7 | interval: 0.5 s | call length: 0.2 s | distance: near | background: quiet,7.82,7
+roe071,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 4.5 s | call length: 0.5 s | distance: medium | background: quiet,5.98,2
+roe072,roe deer,alarm-bark,roe deer | alarm bark | count: 6 | interval: 1.5 s | call length: 0.2 s | distance: near | background: quiet,9.27,6
+roe073,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 4.0 s | call length: 0.2 s | distance: medium | background: quiet,5.18,2
+roe074,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 1.0 s | call length: 0.3 s | distance: medium | background: quiet,3.0,2
+roe075,roe deer,alarm-bark,roe deer | alarm bark | count: 9 | interval: 1.0 s | call length: 0.2 s | distance: near | background: quiet,9.75,9
+roe076,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 3.0 s | call length: 0.3 s | distance: far | background: quiet,7.18,3
+roe077,roe deer,alarm-bark,roe deer | alarm bark | count: 1 | call length: 0.6 s | distance: near | background: quiet,3.0,1
+roe078,roe deer,alarm-bark,roe deer | alarm bark | count: 5 | interval: 0.5 s | call length: 0.2 s | distance: medium | background: quiet,3.65,5
+roe079,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 0.5 s | call length: 0.2 s | distance: near | background: quiet,3.0,3
+roe080,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 1.0 s | call length: 0.1 s | distance: far | background: quiet,3.54,3
+roe081,roe deer,alarm-bark,roe deer | alarm bark | count: 10 | interval: 0.5 s | call length: 0.2 s | distance: near | background: quiet,9.64,10
+roe082,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 3.5 s | call length: 0.3 s | distance: medium | background: quiet,5.09,2
+roe083,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 2.0 s | call length: 0.2 s | distance: near | background: quiet,5.3,3
+roe084,roe deer,alarm-bark,roe deer | alarm bark | count: 11 | interval: 0.5 s | call length: 0.3 s | distance: medium | background: quiet,9.02,11
+roe085,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 1.5 s | call length: 0.1 s | distance: far | background: quiet,4.46,3
+roe086,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 1.5 s | call length: 0.6 s | distance: near | background: quiet,5.07,3
+roe087,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 1.0 s | call length: 0.1 s | distance: medium | background: birdsong,3.0,2
+roe088,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 3.5 s | call length: 0.4 s | distance: far | background: quiet,5.1,2
+roe089,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 3.5 s | call length: 0.4 s | distance: medium | background: quiet,8.54,3
+roe090,roe deer,alarm-bark,roe deer | alarm bark | count: 1 | call length: 0.7 s | distance: medium | background: quiet,3.0,1
+roe091,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 3.0 s | call length: 0.4 s | distance: far | background: quiet,4.67,2
+roe092,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | interval: 3.0 s | call length: 0.6 s | distance: medium | background: quiet,9.8,4
+roe093,roe deer,alarm-bark,roe deer | alarm bark | count: 6 | interval: 1.5 s | call length: 0.2 s | distance: medium | background: quiet,8.98,6
+roe094,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 3.5 s | call length: 0.6 s | distance: near | background: quiet,8.98,3
+roe095,roe deer,alarm-bark,roe deer | alarm bark | count: 8 | interval: 0.5 s | call length: 0.4 s | distance: near | background: quiet,9.76,8
+roe096,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 1.0 s | call length: 0.8 s | distance: near | background: quiet,3.0,2
+roe097,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 3.5 s | call length: 0.7 s | distance: medium | background: quiet,9.1,3
+roe098,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 1.5 s | call length: 0.4 s | distance: near | background: quiet,3.0,2
+roe099,roe deer,alarm-bark,roe deer | alarm bark | count: 1 | call length: 0.2 s | distance: medium | background: quiet,3.0,1
+red000,red deer,alarm-bark,red deer | alarm bark | count: 2 | interval: 1.5 s | call length: 0.3 s | distance: far | background: quiet,3.0,2
+red001,red deer,alarm-bark,red deer | alarm bark | count: 5 | interval: 2.5 s | call length: 0.3 s | distance: near | background: quiet,8.83,5
+red002,red deer,roar,red deer | roar | count: 4 | interval: 2.5 s | call length: 1.8 s | distance: medium | background: quiet,9.33,4
+red003,red deer,roar,red deer | roar | count: 1 | call length: 8.1 s | distance: near | background: quiet,9.33,1
+red004,red deer,alarm-bark,red deer | alarm bark | count: 4 | interval: 3.0 s | call length: 0.5 s | distance: near | background: quiet,9.37,4
+red005,red deer,alarm-bark,red deer | alarm bark | count: 2 | interval: 0.5 s | call length: 0.3 s | distance: far | background: quiet,3.0,2
+red006,red deer,roar,red deer | roar | count: 3 | interval: 2.5 s | call length: 1.3 s | distance: medium | background: quiet,7.52,3
+red007,red deer,alarm-bark,red deer | alarm bark | count: 2 | interval: 1.0 s | call length: 0.5 s | distance: near | background: insects,3.0,2
+red008,red deer,roar,red deer | roar | count: 1 | call length: 1.6 s | distance: medium | background: quiet,3.0,1
+red009,red deer,alarm-bark,red deer | alarm bark | count: 2 | interval: 2.5 s | call length: 0.3 s | distance: far | background: quiet,4.23,2
+red010,red deer,alarm-bark,red deer | alarm bark | count: 5 | interval: 1.5 s | call length: 0.6 s | distance: medium | background: quiet,9.64,5
+red011,red deer,roar,red deer | roar | count: 1 | call length: 1.9 s | distance: medium | background: quiet,3.1,1
+red012,red deer,alarm-bark,red deer | alarm bark | count: 4 | interval: 2.0 s | call length: 0.6 s | distance: near | background: insects,8.8,4
+red013,red deer,alarm-bark,red deer | alarm bark | count: 5 | interval: 1.0 s | call length: 0.1 s | distance: far | background: quiet,4.75,5
+red014,red deer,roar,red deer | roar | count: 2 | interval: 3.0 s | call length: 2.1 s | distance: medium | background: quiet,5.96,2
+red015,red deer,alarm-bark,red deer | alarm bark | count: 4 | interval: 1.0 s | call length: 0.3 s | distance: far | background: quiet,4.47,4
+red016,red deer,alarm-bark,red deer | alarm bark | count: 6 | interval: 1.0 s | call length: 0.2 s | distance: near | background: wind,7.77,6
+red017,red deer,alarm-bark,red deer | alarm bark | count: 2 | interval: 4.0 s | call length: 0.6 s | distance: medium | background: quiet,4.72,2
+red018,red deer,alarm-bark,red deer | alarm bark | count: 1 | call length: 0.7 s | distance: far | background: quiet,3.0,1
+red019,red deer,alarm-bark,red deer | alarm bark | count: 4 | interval: 1.0 s | call length: 0.2 s | distance: medium | background: wind,6.07,4
+red020,red deer,alarm-bark,red deer | alarm bark | count: 3 | interval: 1.0 s | call length: 0.4 s | distance: medium | background: quiet,3.67,3
+red021,red deer,alarm-bark,red deer | alarm bark | count: 1 | call length: 0.2 s | distance: far | background: quiet,3.0,1
+red022,red deer,alarm-bark,red deer | alarm bark | count: 1 | call length: 0.3 s | distance: medium | background: quiet,3.0,1
+red023,red deer,alarm-bark,red deer | alarm bark | count: 1 | call length: 0.1 s | distance: far | background: quiet,3.0,1
+red024,red deer,alarm-bark,red deer | alarm bark | count: 5 | interval: 1.5 s | call length: 0.7 s | distance: near | background: quiet,9.05,5
+red025,red deer,roar,red deer | roar | count: 1 | call length: 1.1 s | distance: near | background: quiet,3.0,1
+red026,red deer,alarm-bark,red deer | alarm bark | count: 2 | interval: 0.5 s | call length: 0.2 s | distance: medium | background: quiet,3.0,2
+red027,red deer,roar,red deer | roar | count: 3 | interval: 2.5 s | call length: 0.9 s | distance: medium | background: quiet,6.11,3
+red028,red deer,alarm-bark,red deer | alarm bark | count: 2 | interval: 5.0 s | call length: 0.6 s | distance: far | background: quiet,6.25,2
+red029,red deer,alarm-bark,red deer | alarm bark | count: 1 | call length: 0.3 s | distance: far | background: quiet,3.0,1
+red030,red deer,roar,red deer | roar | count: 2 | interval: 5.5 s | call length: 1.3 s | distance: near | background: quiet,7.41,2
+red031,red deer,alarm-bark,red deer | alarm bark | count: 3 | interval: 1.0 s | call length: 0.6 s | distance: medium | background: quiet,3.51,3
+red032,red deer,alarm-bark,red deer | alarm bark | count: 7 | interval: 1.0 s | call length: 0.3 s | distance: near | background: quiet,8.56,7
+red033,red deer,alarm-bark,red deer | alarm bark | count: 2 | interval: 2.5 s | call length: 0.8 s | distance: near | background: quiet,5.09,2
+red034,red deer,alarm-bark,red deer | alarm bark | count: 3 | interval: 0.5 s | call length: 0.2 s | distance: medium | background: quiet,3.0,3
+red035,red deer,alarm-bark,red deer | alarm bark | count: 2 | interval: 2.5 s | call length: 0.4 s | distance: far | background: quiet,4.04,2
+red036,red deer,roar,red deer | roar | count: 1 | call length: 1.3 s | distance: medium | background: quiet,3.0,1
+red037,red deer,roar,red deer | roar | count: 1 | call length: 4.1 s | distance: medium | background: quiet,5.26,1
+red038,red deer,alarm-bark,red deer | alarm bark | count: 6 | interval: 1.0 s | call length: 0.5 s | distance: medium | background: quiet,6.64,6
+red039,red deer,roar,red deer | roar | count: 1 | call length: 2.9 s | distance: near | background: quiet,4.07,1
+red040,red deer,roar,red deer | roar | count: 1 | call length: 1.8 s | distance: far | background: quiet,3.01,1
+red041,red deer,alarm-bark,red deer | alarm bark | count: 1 | call length: 0.4 s | distance: far | background: quiet,3.0,1
+red042,red deer,alarm-bark,red deer | alarm bark | count: 1 | call length: 0.1 s | distance: far | background: wind,3.0,1
+red043,red deer,roar,red deer | roar | count: 1 | call length: 1.2 s | distance: near | background: quiet,3.0,1
+red044,red deer,alarm-bark,red deer | alarm bark | count: 11 | interval: 0.5 s | call length: 0.2 s | distance: medium | background: quiet,9.56,11
+red045,red deer,roar,red deer | roar | count: 1 | call length: 5.7 s | distance: near | background: quiet,6.88,1
+red046,red deer,alarm-bark,red deer | alarm bark | count: 3 | interval: 2.0 s | call length: 0.3 s | distance: near | background: quiet,5.48,3
+red047,red deer,alarm-bark,red deer | alarm bark | count: 4 | interval: 1.5 s | call length: 0.3 s | distance: far | background: quiet,8.12,4
+red048,red deer,alarm-bark,red deer | alarm bark | count: 3 | interval: 0.5 s | call length: 0.4 s | distance: far | background: quiet,3.0,3
+red049,red deer,alarm-bark,red deer | alarm bark | count: 1 | call length: 0.1 s | distance: near | background: insects,3.0,1
+gre000,grey wolf,howl,grey wolf | howl | count: 1 | call length: 2.7 s | distance: near | background: quiet,3.88,1
+gre001,grey wolf,howl,grey wolf | howl | count: 2 | interval: 4.5 s | call length: 2.4 s | distance: far | background: quiet,6.76,2
+gre002,grey wolf,bark,grey wolf | bark | count: 2 | interval: 1.5 s | call length: 0.7 s | distance: far | background: quiet,3.89,2
+gre003,grey wolf,howl,grey wolf | howl | count: 1 | call length: 6.4 s | distance: medium | background: quiet,7.57,1
+gre004,grey wolf,howl,grey wolf | howl | count: 1 | call length: 9.4 s | distance: near | background: quiet,10.0,1
+gre005,grey wolf,howl,grey wolf | howl | count: 3 | interval: 3.5 s | call length: 1.0 s | distance: medium | background: quiet,8.14,3
+gre006,grey wolf,howl,grey wolf | howl | count: 2 | interval: 4.0 s | call length: 2.4 s | distance: far | background: traffic,7.79,2
+gre007,grey wolf,howl,grey wolf | howl | count: 1 | call length: 2.1 s | distance: far | background: quiet,3.3,1
+gre008,grey wolf,bark,grey wolf | bark | count: 5 | interval: 2.0 s | call length: 0.5 s | distance: far | background: quiet,9.19,5
+gre009,grey wolf,bark,grey wolf | bark | count: 1 | call length: 0.2 s | distance: medium | background: quiet,3.0,1
+gre010,grey wolf,howl,grey wolf | howl | count: 2 | interval: 6.5 s | call length: 2.3 s | distance: medium | background: quiet,8.1,2
+gre011,grey wolf,howl,grey wolf | howl | count: 1 | call length: 11.1 s | distance: near | background: quiet,10.0,1
+gre012,grey wolf,bark,grey wolf | bark | count: 3 | interval: 3.0 s | call length: 0.8 s | distance: near | background: quiet,7.01,3
+gre013,grey wolf,bark,grey wolf | bark | count: 5 | interval: 1.5 s | call length: 0.9 s | distance: near | background: quiet,8.39,5
+gre014,grey wolf,howl,grey wolf | howl | count: 2 | interval: 3.5 s | call length: 3.8 s | distance: medium | background: quiet,9.03,2
+gre015,grey wolf,howl,grey wolf | howl | count: 2 | interval: 4.0 s | call length: 1.9 s | distance: medium | background: quiet,5.85,2
+gre016,grey wolf,howl,grey wolf | howl | count: 2 | interval: 5.5 s | call length: 3.0 s | distance: near | background: quiet,9.45,2
+gre017,grey wolf,howl,grey wolf | howl | count: 1 | call length: 1.6 s | distance: far | background: quiet,3.0,1
+gre018,grey wolf,howl,grey wolf | howl | count: 1 | call length: 7.5 s | distance: near | background: quiet,8.7,1
+gre019,grey wolf,howl,grey wolf | howl | count: 1 | call length: 27.0 s | distance: near | background: quiet,10.0,1
+gre020,grey wolf,howl,grey wolf | howl | count: 1 | call length: 2.6 s | distance: medium | background: quiet,3.78,1
+gre021,grey wolf,howl,grey wolf | howl | count: 1 | call length: 10.2 s | distance: near | background: quiet,10.0,1
+gre022,grey wolf,howl,grey wolf | howl | count: 1 | call length: 3.0 s | distance: far | background: quiet,4.21,1
+gre023,grey wolf,howl,grey wolf | howl | count: 1 | call length: 3.4 s | distance: medium | background: quiet,4.62,1
+gre024,grey wolf,howl,grey wolf | howl | count: 4 | interval: 2.5 s | call length: 1.1 s | distance: near | background: quiet,9.81,4
+gre025,grey wolf,bark,grey wolf | bark | count: 1 | call length: 1.0 s | distance: far | background: quiet,3.0,1
+gre026,grey wolf,bark,grey wolf | bark | count: 6 | interval: 1.5 s | call length: 0.4 s | distance: near | background: quiet,9.46,6
+gre027,grey wolf,howl,grey wolf | howl | count: 1 | call length: 8.2 s | distance: near | background: quiet,9.41,1
+gre028,grey wolf,bark,grey wolf | bark | count: 1 | call length: 0.4 s | distance: far | background: quiet,3.0,1
+gre029,grey wolf,bark,grey wolf | bark | count: 3 | interval: 1.5 s | call length: 0.7 s | distance: near | background: quiet,4.91,3
+gre030,grey wolf,howl,grey wolf | howl | count: 2 | interval: 2.0 s | call length: 1.9 s | distance: far | background: quiet,5.31,2
+gre031,grey wolf,bark,grey wolf | bark | count: 4 | interval: 1.0 s | call length: 0.2 s | distance: far | background: quiet,6.2,4
+gre032,grey wolf,howl,grey wolf | howl | count: 1 | call length: 7.2 s | distance: near | background: quiet,8.35,1
+gre033,grey wolf,bark,grey wolf | bark | count: 3 | interval: 3.5 s | call length: 0.6 s | distance: near | background: quiet,8.93,3
+gre034,grey wolf,howl,grey wolf | howl | count: 1 | call length: 4.0 s | distance: medium | background: quiet,5.17,1
+gre035,grey wolf,howl,grey wolf | howl | count: 1 | call length: 1.3 s | distance: medium | background: quiet,3.0,1
+gre036,grey wolf,howl,grey wolf | howl | count: 2 | interval: 6.0 s | call length: 3.7 s | distance: near | background: quiet,8.99,2
+gre037,grey wolf,howl,grey wolf | howl | count: 1 | call length: 7.2 s | distance: medium | background: quiet,8.35,1
+gre038,grey wolf,bark,grey wolf | bark | count: 5 | interval: 1.5 s | call length: 0.4 s | distance: near | background: quiet,8.27,5
+gre039,grey wolf,howl,grey wolf | howl | count: 1 | call length: 2.1 s | distance: near | background: quiet,3.3,1
+gre040,grey wolf,bark,grey wolf | bark | count: 4 | interval: 1.0 s | call length: 0.6 s | distance: medium | background: quiet,7.21,4
+gre041,grey wolf,bark,grey wolf | bark | count: 1 | call length: 0.7 s | distance: medium | background: quiet,3.0,1
+gre042,grey wolf,howl,grey wolf | howl | count: 1 | call length: 28.6 s | distance: near | background: quiet,10.0,1
+gre043,grey wolf,howl,grey wolf | howl | count: 1 | call length: 3.1 s | distance: medium | background: quiet,4.34,1
+gre044,grey wolf,howl,grey wolf | howl | count: 1 | call length: 2.4 s | distance: far | background: quiet,3.6,1
+gre045,grey wolf,bark,grey wolf | bark | count: 2 | interval: 2.5 s | call length: 0.9 s | distance: far | background: quiet,4.03,2
+gre046,grey wolf,howl,grey wolf | howl | count: 1 | call length: 4.0 s | distance: far | background: quiet,5.17,1
+gre047,grey wolf,howl,grey wolf | howl | count: 1 | call length: 7.7 s | distance: medium | background: quiet,8.87,1
+gre048,grey wolf,howl,grey wolf | howl | count: 1 | call length: 16.8 s | distance: medium | background: quiet,10.0,1
+gre049,grey wolf,howl,grey wolf | howl | count: 1 | call length: 3.0 s | distance: near | background: quiet,4.16,1

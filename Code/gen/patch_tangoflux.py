@@ -74,10 +74,15 @@ def apply(f: Path, repl) -> None:
     print(f"patched {f} ({changed} replacements)")
 
 
+# train_dpo.py has the same gated-VAE / freeze / model.device issues (its early break is inside the step loop: fine)
+REPL_DPO = REPL[:3]
+
+
 def main() -> None:
     root = Path(sys.argv[1]).expanduser() / "tangoflux"
     apply(root / "train.py", REPL)
     apply(root / "model.py", REPL_MODEL)
+    apply(root / "train_dpo.py", REPL_DPO)
 
 
 if __name__ == "__main__":
