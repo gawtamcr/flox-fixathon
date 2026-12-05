@@ -1,0 +1,8 @@
+id,species,call,prompt,duration,count,interval,distance
+rt2_fast,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | tempo: fast | call length: 0.4 s | distance: near | background: quiet,3.5,2,1.0,near
+rt2_slow,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | tempo: slow | call length: 0.4 s | distance: near | background: quiet,5.0,2,2.5,near
+rt3_fast,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | tempo: fast | call length: 0.4 s | distance: near | background: quiet,4.5,3,1.0,near
+rt3_slow,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | tempo: slow | call length: 0.4 s | distance: near | background: quiet,7.5,3,2.5,near
+rt4_fast,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | tempo: fast | call length: 0.4 s | distance: near | background: quiet,5.5,4,1.0,near
+rt4_slow,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | tempo: slow | call length: 0.4 s | distance: near | background: quiet,10.0,4,2.5,near
+rt1,roe deer,alarm-bark,roe deer | alarm bark | count: 1 | call length: 0.4 s | distance: near | background: quiet,4.0,1,,near

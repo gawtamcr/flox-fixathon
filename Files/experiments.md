@@ -8,15 +8,18 @@ Sets: grey wolf (howl/bark), roe deer (alarm bark), red deer (alarm bark/roar). 
 - **Species**: share of generated clips that BioLingual (an independent zero-shot model) hears as the requested species. From `Code/eval/biolingual.py`.
 - **Count**: requested vs detected number of calls on the 24-prompt × 4-seed control grid. From `Code/eval/controllability.py`, an energy detector. It's unreliable for long wolf howls.
 
-## Leaderboard (best first; control metrics from seeded grids, 96 distinct clips per model)
-| checkpoint | val_masked ↓ | roe species | roe count exact / ±1 / corr | roe interval corr | wolf species | wolf count ±1 |
+## Leaderboard (control metrics from seeded grids: 24 prompts × 4 seeds = 96 distinct clips; roe n=72, wolf n=24)
+| checkpoint | val_masked ↓ | roe species | roe count exact / ±1 / corr | roe interval corr | wolf species | wolf count ±1 / corr |
 |---|---|---|---|---|---|---|
-| ft1 epoch 10 (lr 2e-5, full loss) | 1.012 | 56 % | 35 % / 76 % / 0.62 | −0.18 | 100 % | 96 % |
-| sweep masked lr 2e-5 (6 ep) | 1.016 | – | – | – | – | – |
-| ft1 epoch 6 | 1.015 | – | – | – | – | – |
-| zero-shot TangoFlux | 1.338 | 0 % (dog bark) | 26 % / 58 % / 0.62 | −0.17 | 88 % | 75 % |
+| **ft1 epoch 10** (lr 2e-5, full loss, 10 ep) **← final** | 1.012 | 56 % | **35 %** / 76 % / 0.62 | −0.18 | 100 % | **96 %** / 0.55 |
+| sweep: masked, lr 1e-4, 6 ep | 1.010 | **58 %** | 26 % / 75 % / **0.65** | −0.04 | 100 % | 79 % / 0.13 |
+| C: masked + composed clips, lr 1e-4, 8 ep | **1.008** | 36 % | 28 % / 67 % / 0.56 | 0.01 | 88 % | 96 % / **0.61** |
+| sweep: masked, lr 5e-5, 6 ep | 1.011 | – | – | – | – | – |
+| sweep: masked, lr 2e-5, 6 ep | 1.016 | – | – | – | – | – |
+| zero-shot TangoFlux | 1.338 | 0 % (dog bark) | 26 % / 58 % / 0.62 | −0.17 | 88 % | 75 % / 0.46 |
 
-(Earlier numbers, 100 % roe species and 56 %/89 % counts, came from the duplicate-seed bug below and are void.)
+Binomial SE at n=72 is about ±6 points, so the fine-tuned rows differ mostly within noise. The clear effects:
+fine-tuning vs zero-shot (species 0 → ~56 %, loss −24 %); composed clips hurt roe realism (36 %) but help wolf counts.
 
 ## Runs
 ### ft1: baseline fine-tune (Sat 02:35–03:25, stopped at epoch 13 of 40)
@@ -50,8 +53,8 @@ Sets: grey wolf (howl/bark), roe deer (alarm bark), red deer (alarm bark/roar). 
 | run | val_masked ↓ | val_full | logged val (masked, noisy) |
 |---|---|---|---|
 | masked, lr 2e-5 | 1.0158 | 0.7976 | 1.129 → 1.057 |
-| masked, lr 5e-5 | pending | | |
-| masked, lr 1e-4 | pending | | |
+| masked, lr 5e-5 | 1.0112 | 0.7990 | 1.091 → 1.053 |
+| masked, lr 1e-4 | **1.0104** | 0.8042 | 1.083 → 1.053 |
 
 - **Reading lr 2e-5:** the masked loss equals the unmasked baseline (1.012–1.015), so masking alone doesn't help at this lr. val_full is worse, as expected, because the padding is no longer trained.
 
@@ -70,6 +73,25 @@ Sets: grey wolf (howl/bark), roe deer (alarm bark), red deer (alarm bark/roar). 
   - Roe deer is no closer to the training set than new real recordings are, so it isn't memorising.
   - **Wolf has a copy risk:** 33% of clips are flagged, from only ~100 wolf training clips.
   - Roe deer moved much closer to the real distribution.
+
+
+### C: masked loss + 800 composed clips (lr 1e-4, 8 epochs; Sat 04:24–04:56 UTC)
+- **Setup:** `train_mix.json` = 1,235 real entries + 800 composed (roe 350, red 250, wolf 200).
+- **Loss:** val_masked 1.0084, the lowest so far, but within noise.
+- **Control grid:**
+  - Roe species dropped to 36%. The composed clips likely sound less natural, with splice edges and level steps.
+  - Wolf count improved: ±1 96%, correlation 0.61.
+  - **Interval is still not followed** (correlation 0.01), even though 28% of the data had exact interval captions.
+- **Conclusion:** composition with numeric interval captions doesn't teach tempo. Next hypothesis: FLAN-T5 doesn't map numbers in text well, so run D tries tempo words.
+
+### Decision (Sat 07:35 UTC)
+- **Final model:** ft1 epoch 10. Best exact roe count and wolf counts, species ties with the sweep winner, and it's fully characterised.
+- **CFG:** 4.5 for the packs. A CFG 3 vs 7 test runs afterwards.
+
+### D: tempo words instead of numeric intervals (masked, lr 5e-5, 8 ep; started 07:36 UTC)
+- Captions say `tempo: fast | medium | slow` (<1.25 s, 1.25–2.25 s, >2.25 s) instead of `interval: X s`. Data is real + composed.
+- Probe: `prompts_ctrl_tempo.csv`, roe deer 2–4 barks × fast (1.0 s) / slow (2.5 s) × 8 seeds, compared with ft1 epoch 10 on the same prompts.
+- Results: pending.
 
 ## Inference settings
 - 50 steps, CFG 4.5. Not tuned yet.
