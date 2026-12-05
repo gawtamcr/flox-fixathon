@@ -306,6 +306,7 @@ for f in ["ctrl_v0s.png", "ctrl_v1e10s.png", "acoustics_real_vs_gen.png", "ctrl_
           "listening_test_qr.png", "listening_test_v2.png"]:
     shutil.copy(os.path.join(ROOT, "Files/figures", f), os.path.join(IMG, f))
 shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "architecture.svg"), os.path.join(IMG, "architecture.svg"))
+shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "architecture_detailed.svg"), os.path.join(IMG, "architecture_detailed.svg"))
 shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "test.html"), os.path.join(OUT, "test.html"))  # short https link to the listening test
 shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "compose.js"), os.path.join(OUT, "compose.js"))
 shutil.copytree(os.path.join(P, "compose_assets"), os.path.join(OUT, "compose"))  # Tap-to-compose grains + beds (make_grains.py)

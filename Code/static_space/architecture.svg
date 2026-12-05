@@ -1,57 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600" role="img" aria-label="Architecture: open field recordings are cut into call clips, checked by BioLingual and captioned with score tags; these pairs fine-tune the flow transformer of TangoFlux, whose FLAN-T5 text encoder and VAE audio decoder stay frozen; each seed gives a new synthetic clip, optionally mixed into real field ambience, and every clip is checked independently.">
-      <style>svg{--surface:#ffffff;--surface-2:#fbfaf6;--ink:#1b2220;--muted:#5a6561;--line:#e2ded3;--accent:#b8561a;--accent-soft:#f6e3d3;--code:#efece3;--good:#2c7a57;--bad:#a3402a;--bg:#f6f4ee}@media (prefers-color-scheme: dark){svg{--surface:#151d1a;--surface-2:#18211e;--ink:#e8ece9;--muted:#9ba7a2;--line:#27322e;--accent:#f0904a;--accent-soft:#33241a;--code:#1e2824;--good:#5cc495;--bad:#ef8a72;--bg:#0e1412}}
-text{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
-.h{font-weight:700;font-size:14px}
-.sm{fill:var(--muted);font-size:12px}
-.bt{font-weight:700;font-size:13px;fill:var(--muted);letter-spacing:.02em}
-.mono{font:12px ui-monospace,Menlo,monospace;fill:var(--ink)}
-.band{fill:var(--surface-2);stroke:var(--line)}
-.bx{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
-.bx.tag{fill:var(--code)}
-.bx.frozen{stroke-dasharray:5 4}
-.bx.ft{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5}
-.ftl{fill:var(--accent);font-weight:700;font-size:12px;letter-spacing:.04em}
-.bx.chk{stroke:var(--good)}
-.syn{fill:var(--bad);font-weight:700;font-size:11px;letter-spacing:.06em}
-.ar{stroke:var(--muted);stroke-width:1.6;fill:none;marker-end:url(#ah)}
-.ar.dash{stroke-dasharray:6 4;stroke:var(--accent)}
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" role="img" aria-label="Djurovision in five steps: open field recordings, tag captions, fine-tuned model, a new synthetic call every time, independently checked">
+<style>
+svg{--bg:#f6f4ee;--surface:#ffffff;--ink:#1b2220;--muted:#5a6561;--line:#e2ded3;--accent:#b8561a;--accent-soft:#f6e3d3;--good:#2c7a57;--bad:#a3402a}
+@media (prefers-color-scheme: dark){svg{--bg:#0e1412;--surface:#151d1a;--ink:#e8ece9;--muted:#9ba7a2;--line:#27322e;--accent:#f0904a;--accent-soft:#33241a;--good:#5cc495;--bad:#ef8a72}}
+rect.page{fill:var(--bg)}
+.bx{fill:var(--surface);stroke:var(--line);stroke-width:2}
+.bx.ft{fill:var(--accent-soft);stroke:var(--accent);stroke-width:3}
+.bx.chk{stroke:var(--good);stroke-width:2.5}
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink)}
+.n{font-size:15px;font-weight:700;fill:var(--muted)}
+.h{font-size:23px;font-weight:800}
+.s{font-size:16px;fill:var(--muted)}
+.mono{font:16px ui-monospace,Menlo,monospace;fill:var(--ink)}
+.badge{font-size:13px;font-weight:800;letter-spacing:.08em}
+.ar{stroke:var(--muted);stroke-width:2.5;fill:none;marker-end:url(#ah)}
 .ahp{fill:var(--muted)}
-rect.page{fill:var(--bg)}</style><rect class="page" width="1000" height="600"/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahp"/></marker></defs>
-      <!-- band 1 -->
-      <rect class="band" x="6" y="6" width="988" height="150" rx="12"/>
-      <text class="bt" x="22" y="32">1 · Training data, built automatically from the audio itself</text>
-      <rect class="bx" x="22" y="52" width="215" height="84" rx="9"/><text x="36" y="80" class="h">Open field recordings</text><text class="sm" x="36" y="102">iNaturalist, open licences</text><text class="sm" x="36" y="120">wolf · roe deer · red deer (+ birds)</text>
-      <rect class="bx" x="267" y="52" width="215" height="84" rx="9"/><text x="281" y="80" class="h">Call detection</text><text class="sm" x="281" y="102">energy detector: count, interval,</text><text class="sm" x="281" y="120">call length, level → 3–10 s clips</text>
-      <rect class="bx" x="512" y="52" width="215" height="84" rx="9"/><text x="526" y="80" class="h">Species check</text><text class="sm" x="526" y="102">BioLingual (independent model)</text><text class="sm" x="526" y="120">drops wrong / contaminated clips</text>
-      <rect class="bx tag" x="757" y="52" width="221" height="84" rx="9"/><text x="771" y="80" class="h">Score-tag caption</text><text class="mono" x="771" y="103">roe deer | alarm bark |</text><text class="mono" x="771" y="121">count: 3 | distance: near</text>
-      <path class="ar" d="M237,94 H265"/><path class="ar" d="M482,94 H510"/><path class="ar" d="M727,94 H755"/>
-      <!-- band 2 -->
-      <rect class="band" x="6" y="170" width="988" height="232" rx="12"/>
-      <text class="bt" x="22" y="196">2 · Generator: TangoFlux (rectified-flow text-to-audio)</text>
-      <rect class="bx" x="22" y="262" width="160" height="70" rx="9"/><text x="36" y="290" class="h">Prompt</text><text class="sm" x="36" y="312">score tags (or English)</text>
-      <rect class="bx frozen" x="210" y="262" width="170" height="70" rx="9"/><text x="224" y="290" class="h">Text encoder</text><text class="sm" x="224" y="312">FLAN-T5-large · frozen</text>
-      <rect class="bx ft" x="410" y="240" width="300" height="114" rx="10"/><text x="426" y="268" class="h">Flow transformer</text><text class="sm" x="426" y="290">6 joint (MMDiT) + 18 single (DiT) blocks</text><text class="sm" x="426" y="310">denoises a 30 s audio latent in 50 steps</text><text class="ftl" x="426" y="338">FINE-TUNED on our clips</text>
-      <rect class="bx" x="410" y="370" width="140" height="24" rx="6"/><text class="sm" x="420" y="387">random seed → noise</text>
-      <rect class="bx" x="570" y="370" width="140" height="24" rx="6"/><text class="sm" x="580" y="387">duration (s)</text>
-      <rect class="bx frozen" x="740" y="262" width="120" height="70" rx="9"/><text x="752" y="290" class="h">Audio decoder</text><text class="sm" x="752" y="312">VAE · frozen</text>
-      <rect class="bx" x="886" y="262" width="92" height="70" rx="9"/><text x="898" y="290" class="h">Audio</text><text class="sm" x="898" y="312">44.1 kHz</text>
-      <path class="ar" d="M182,297 H208"/><path class="ar" d="M380,297 H408"/><path class="ar" d="M710,297 H738"/><path class="ar" d="M860,297 H884"/>
-      <path class="ar" d="M480,370 V356"/><path class="ar" d="M640,370 V356"/>
-      <text class="sm" x="726" y="356">guidance (CFG) 4.5</text>
-      <!-- band 3 -->
-      <rect class="band" x="6" y="416" width="988" height="178" rx="12"/>
-      <text class="bt" x="22" y="442">3 · Output and independent checks</text>
-      <rect class="bx out" x="22" y="462" width="210" height="76" rx="9"/><text x="36" y="488" class="h">New variant per seed</text><text class="sm" x="36" y="508">same prompt, different sound</text><text class="syn" x="36" y="528">SYNTHETIC</text>
-      <rect class="bx" x="258" y="462" width="200" height="76" rx="9"/><text x="272" y="488" class="h">+ real field ambience</text><text class="sm" x="272" y="508">optional; level matched</text><text class="sm" x="272" y="526">to real recordings</text>
-      <path class="ar" d="M932,332 V448 H127 V460"/>
-      <path class="ar" d="M232,500 H256"/>
-      <rect class="bx chk" x="490" y="462" width="115" height="76" rx="9"/><text x="501" y="488" class="h">Species?</text><text class="sm" x="501" y="508">BioLingual</text><text class="sm" x="501" y="526">zero-shot</text>
-      <rect class="bx chk" x="616" y="462" width="115" height="76" rx="9"/><text x="627" y="488" class="h">Count?</text><text class="sm" x="627" y="508">call counter vs</text><text class="sm" x="627" y="526">requested</text>
-      <rect class="bx chk" x="742" y="462" width="115" height="76" rx="9"/><text x="753" y="488" class="h">Background?</text><text class="sm" x="753" y="508">level + spectrum</text><text class="sm" x="753" y="526">vs real</text>
-      <rect class="bx chk" x="868" y="462" width="110" height="76" rx="9"/><text x="879" y="488" class="h">Humans?</text><text class="sm" x="879" y="508">listening test:</text><text class="sm" x="879" y="526">real or AI?</text>
-      <path class="ar" d="M458,500 H488"/>
-      <path class="ar dash" d="M867,136 V214 H560 V238"/>
-      <text class="ftl" x="580" y="230">(caption, clip) pairs fine-tune ↓</text>
-      <text class="sm" x="490" y="562">Every clip is checked by tools independent of the generator.</text>
-      <text class="sm" x="490" y="580">Next: field trial with Flox (animal response over repeated nights).</text>
-    </svg>
+</style>
+<rect class="page" width="1000" height="300"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ahp"/></marker></defs>
+<rect class="bx" x="20" y="70" width="165" height="160" rx="16"/>
+<text class="n" x="38" y="102">1</text><text class="h" x="38" y="140">Field</text><text class="h" x="38" y="168">recordings</text><text class="s" x="38" y="200">open, 6 species</text>
+<rect class="bx" x="215" y="70" width="165" height="160" rx="16"/>
+<text class="n" x="233" y="102">2</text><text class="h" x="233" y="140">Tags</text><text class="mono" x="233" y="172">count: 3</text><text class="mono" x="233" y="196">near</text>
+<rect class="bx ft" x="410" y="70" width="180" height="160" rx="16"/>
+<text class="n" x="428" y="102">3</text><text class="h" x="428" y="140">AI model</text><text class="s" x="428" y="172">text-to-audio</text><text class="badge" x="428" y="204" style="fill:var(--accent)">FINE-TUNED</text>
+<rect class="bx" x="620" y="70" width="170" height="160" rx="16"/>
+<text class="n" x="638" y="102">4</text><text class="h" x="638" y="140">New call,</text><text class="h" x="638" y="168">every time</text><text class="badge" x="638" y="204" style="fill:var(--bad)">SYNTHETIC</text>
+<rect class="bx chk" x="820" y="70" width="160" height="160" rx="16"/>
+<text class="n" x="838" y="102">5</text><text class="h" x="838" y="140">Checked</text><text class="s" x="838" y="172">species, count</text><text class="s" x="838" y="196">&amp; listeners</text>
+<path class="ar" d="M187,150 H212"/><path class="ar" d="M382,150 H407"/><path class="ar" d="M592,150 H617"/><path class="ar" d="M792,150 H817"/>
+</svg>

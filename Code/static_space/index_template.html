@@ -143,7 +143,7 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font
 }
 .arch{margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .arch-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.arch img{display:block;width:100%;min-width:760px;height:auto}
+.arch img{display:block;width:100%;min-width:600px;height:auto}
 .arch figcaption{font-size:.84rem;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line);background:var(--surface-2)}
 
 /* tabs */
@@ -312,9 +312,9 @@ nav.tabs a[aria-selected="true"]{background:var(--ink);color:var(--bg)}
   </ol>
   <figure class="arch" aria-labelledby="arch-cap">
    <div class="arch-scroll">
-    <img src="img/architecture.svg" width="1000" height="600" alt="Architecture: open field recordings are cut into call clips, checked by BioLingual and captioned with score tags; these pairs fine-tune the flow transformer of TangoFlux, whose FLAN-T5 text encoder and VAE audio decoder stay frozen; each seed gives a new synthetic clip, optionally mixed into real field ambience, and every clip is checked independently.">
+    <img src="img/architecture.svg" width="1000" height="300" alt="Architecture: open field recordings are cut into call clips, checked by BioLingual and captioned with score tags; these pairs fine-tune the flow transformer of TangoFlux, whose FLAN-T5 text encoder and VAE audio decoder stay frozen; each seed gives a new synthetic clip, optionally mixed into real field ambience, and every clip is checked independently.">
    </div>
-   <figcaption id="arch-cap">Architecture. Only the flow transformer is fine-tuned; the text encoder and audio decoder are TangoFlux's own, frozen. Captions are measured from the audio, not written by hand.</figcaption>
+   <figcaption id="arch-cap">How it works. Tags are measured from the audio itself; only the model's core is fine-tuned. <a href="img/architecture_detailed.svg" target="_blank" rel="noopener">Detailed diagram</a>.</figcaption>
   </figure>
   <div class="tagbox">
     <code class="tagline">roe deer | alarm bark | count: 3 | interval: 2.0 s | distance: near</code>

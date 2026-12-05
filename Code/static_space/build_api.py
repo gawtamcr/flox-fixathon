@@ -110,8 +110,8 @@ RESULTS = {
 }
 
 FIGS = [
-    ("architecture.png", "Architecture: training data -> fine-tuned flow transformer (TangoFlux) -> independent checks",
-     "Pipeline diagram: field recordings, call detection, species check and score-tag captions fine-tune the flow transformer; text encoder and audio decoder frozen; outputs are checked for species, count, background and by human listeners"),
+    ("architecture.png", "How it works: field recordings -> tags -> fine-tuned AI model -> a new call every time -> checked",
+     "Five steps: open field recordings, tag captions, fine-tuned text-to-audio model, a new SYNTHETIC call every time, checked for species, count and by listeners"),
     ("ctrl_v0s.png", "Count control before: zero-shot TangoFlux", "Requested vs detected call count, zero-shot model, SYNTHETIC audio"),
     ("ctrl_v1e10s.png", "Count control after: fine-tuned", "Requested vs detected call count, fine-tuned model, SYNTHETIC audio"),
     ("listening_test_v2.png", "Listening test: listeners picked the real recording 48 % of the time (chance = 50 %)",
