@@ -143,25 +143,35 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font
 }
 .arch{margin:18px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .arch-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.arch svg{display:block;width:100%;min-width:760px;height:auto}
+.arch img{display:block;width:100%;min-width:760px;height:auto}
 .arch figcaption{font-size:.84rem;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line);background:var(--surface-2)}
-.arch text{fill:var(--ink);font:13px system-ui,-apple-system,"Segoe UI",sans-serif}
-.arch .h{font-weight:700;font-size:14px}
-.arch .sm{fill:var(--muted);font-size:12px}
-.arch .bt{font-weight:700;font-size:13px;fill:var(--muted);letter-spacing:.02em}
-.arch .mono{font:12px ui-monospace,Menlo,monospace;fill:var(--ink)}
-.arch .band{fill:var(--surface-2);stroke:var(--line)}
-.arch .bx{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
-.arch .bx.tag{fill:var(--code)}
-.arch .bx.frozen{stroke-dasharray:5 4}
-.arch .bx.ft{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2.5}
-.arch .ftl{fill:var(--accent);font-weight:700;font-size:12px;letter-spacing:.04em}
-.arch .bx.chk{stroke:var(--good)}
-.arch .syn{fill:var(--bad);font-weight:700;font-size:11px;letter-spacing:.06em}
-.arch .ar{stroke:var(--muted);stroke-width:1.6;fill:none;marker-end:url(#ah)}
-.arch .ar.dash{stroke-dasharray:6 4;stroke:var(--accent)}
-.arch .ahp{fill:var(--muted)}
+
+/* tabs */
+nav.tabs{position:sticky;top:0;z-index:20;display:flex;gap:4px;overflow-x:auto;margin:16px -16px 0;padding:10px 16px;
+  background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{white-space:nowrap;text-decoration:none;color:var(--muted);padding:7px 14px;border-radius:999px;font-weight:600;font-size:.95rem}
+nav.tabs a:hover{color:var(--ink);background:var(--surface)}
+nav.tabs a[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.js .panel{display:none}
+.js .panel.active{display:block}
+.panel>section:first-child{padding-top:24px}
+#hero-sec{padding-top:24px}
+/* at a glance */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:8px 0 14px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.tile .tv{font-size:1.6rem;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+.tile .tl{font-size:.88rem;color:var(--muted);margin-top:4px}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--line);
+  color:var(--ink);background:var(--surface)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.links .qr{display:block;margin-top:8px;border-radius:6px;background:#fff;padding:4px}
+.gallery-figs figure a{display:block}
+.btab td{vertical-align:top}.btab td.rq{white-space:nowrap;font-weight:600}.btab audio{width:100%;min-width:180px}
+.bm{font-size:.8rem;color:var(--muted);margin-top:2px}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <div class="wrap">
@@ -169,7 +179,7 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font
 <header class="top">
   <div class="kicker">Norrsken Fixathon Stockholm 2026 · Physical AI · Flox track C</div>
   <h1>What did the fox say?</h1>
-  <p class="pitch">Prompt-controllable, never-repeating animal calls for wildlife deterrence. We fine-tuned a text-to-audio model on open recordings, so a short tag prompt produces a <b>new variant</b> of a wolf, roe deer or red deer call every time.</p>
+  <p class="pitch">Prompt-controllable, never-repeating animal calls for wildlife deterrence. We fine-tuned a text-to-audio model on open recordings, so a short tag prompt produces a <b>new variant</b> of a wolf, roe deer or red deer call every time. The same pipeline added three bird species in under an hour.</p>
 
   <div class="banner" role="note">
     <span class="badge synth">SYNTHETIC</span>
@@ -179,17 +189,31 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font
     </div>
   </div>
 
+
+  <nav class="tabs" role="tablist" aria-label="Sections"><a href="#overview" role="tab" data-tab="overview" aria-controls="tab-overview">Overview</a><a href="#how" role="tab" data-tab="how" aria-controls="tab-how">How it works</a><a href="#listen" role="tab" data-tab="listen" aria-controls="tab-listen">Listen</a><a href="#results" role="tab" data-tab="results" aria-controls="tab-results">Results</a><a href="#birds" role="tab" data-tab="birds" aria-controls="tab-birds">Birds</a><a href="#resources" role="tab" data-tab="resources" aria-controls="tab-resources">Resources</a></nav>
+</header>
+
+<div class="panel" id="tab-overview" role="tabpanel" aria-label="Overview">
+<section id="hero-sec">
   <figure class="hero">
     <img src="img/hero_spectrogram_SYNTHETIC.jpg" width="1600" height="416" alt="Spectrogram of a synthetic roe deer bark series, labelled SYNTHETIC: generated audio, not a real recording">
     <figcaption>SYNTHETIC: spectrogram of a generated roe deer bark series (not a real recording).</figcaption>
   </figure>
-
-  <nav class="toc" aria-label="Sections">
-    <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#variants">Same prompt, new sound</a>
-    <a href="#before-after">Before vs after</a><a href="#results">Results &amp; limits</a><a href="#links">Links &amp; credits</a>
-  </nav>
-</header>
-
+</section>
+<section id="glance">
+  <h2>At a glance</h2>
+  <div class="tiles">
+    <div class="tile"><div class="tv">0 % → 56 %</div><div class="tl">roe deer prompts that an independent animal-sound model hears as roe deer (off-the-shelf model → ours)</div></div>
+    <div class="tile"><div class="tv">58 % → 76 %</div><div class="tl">roe deer bark count within ±1 of what the prompt asked for</div></div>
+    <div class="tile"><div class="tv">23 vs 25 dB</div><div class="tl">background level with real field ambience vs real recordings (roe deer)</div></div>
+    <div class="tile"><div class="tv">50 min</div><div class="tl">to add 3 bird species end to end on one GPU; goose and crow learned</div></div>
+  </div>
+  <div class="cta">
+    <a class="btn primary" href="#listen">Listen to the samples</a>
+    <a class="btn" href="#how">How it works</a>
+    <a class="btn" href="#resources">All links &amp; figures</a>
+  </div>
+</section>
 <!-- ======================================================= PROBLEM -->
 <section id="problem">
   <h2>The problem</h2>
@@ -204,7 +228,9 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font
   </ul>
   <div class="insight"><b>Same meaning, new sound every time.</b> A generative model can produce endless variants of a species' own signal, steerable by prompt: how many calls, how fast, how near. Flox's question is whether a prompt reliably steers the sound, so we measure it.</div>
 </section>
+</div>
 
+<div class="panel" id="tab-how" role="tabpanel" aria-label="How it works">
 <!-- ======================================================= HOW -->
 <section id="how">
   <h2>How it works</h2>
@@ -219,46 +245,7 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font
   </ol>
   <figure class="arch" aria-labelledby="arch-cap">
    <div class="arch-scroll">
-    <svg viewBox="0 0 1000 600" role="img" aria-label="Architecture: open field recordings are cut into call clips, checked by BioLingual and captioned with score tags; these pairs fine-tune the flow transformer of TangoFlux, whose FLAN-T5 text encoder and VAE audio decoder stay frozen; each seed gives a new synthetic clip, optionally mixed into real field ambience, and every clip is checked independently.">
-      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahp"/></marker></defs>
-      <!-- band 1 -->
-      <rect class="band" x="6" y="6" width="988" height="150" rx="12"/>
-      <text class="bt" x="22" y="32">1 · Training data, built automatically from the audio itself</text>
-      <rect class="bx" x="22" y="52" width="215" height="84" rx="9"/><text x="36" y="80" class="h">Open field recordings</text><text class="sm" x="36" y="102">iNaturalist, open licences</text><text class="sm" x="36" y="120">wolf · roe deer · red deer (+ birds)</text>
-      <rect class="bx" x="267" y="52" width="215" height="84" rx="9"/><text x="281" y="80" class="h">Call detection</text><text class="sm" x="281" y="102">energy detector: count, interval,</text><text class="sm" x="281" y="120">call length, level → 3–10 s clips</text>
-      <rect class="bx" x="512" y="52" width="215" height="84" rx="9"/><text x="526" y="80" class="h">Species check</text><text class="sm" x="526" y="102">BioLingual (independent model)</text><text class="sm" x="526" y="120">drops wrong / contaminated clips</text>
-      <rect class="bx tag" x="757" y="52" width="221" height="84" rx="9"/><text x="771" y="80" class="h">Score-tag caption</text><text class="mono" x="771" y="103">roe deer | alarm bark |</text><text class="mono" x="771" y="121">count: 3 | distance: near</text>
-      <path class="ar" d="M237,94 H265"/><path class="ar" d="M482,94 H510"/><path class="ar" d="M727,94 H755"/>
-      <!-- band 2 -->
-      <rect class="band" x="6" y="170" width="988" height="232" rx="12"/>
-      <text class="bt" x="22" y="196">2 · Generator: TangoFlux (rectified-flow text-to-audio)</text>
-      <rect class="bx" x="22" y="262" width="160" height="70" rx="9"/><text x="36" y="290" class="h">Prompt</text><text class="sm" x="36" y="312">score tags (or English)</text>
-      <rect class="bx frozen" x="210" y="262" width="170" height="70" rx="9"/><text x="224" y="290" class="h">Text encoder</text><text class="sm" x="224" y="312">FLAN-T5-large · frozen</text>
-      <rect class="bx ft" x="410" y="240" width="300" height="114" rx="10"/><text x="426" y="268" class="h">Flow transformer</text><text class="sm" x="426" y="290">6 joint (MMDiT) + 18 single (DiT) blocks</text><text class="sm" x="426" y="310">denoises a 30 s audio latent in 50 steps</text><text class="ftl" x="426" y="338">FINE-TUNED on our clips</text>
-      <rect class="bx" x="410" y="370" width="140" height="24" rx="6"/><text class="sm" x="420" y="387">random seed → noise</text>
-      <rect class="bx" x="570" y="370" width="140" height="24" rx="6"/><text class="sm" x="580" y="387">duration (s)</text>
-      <rect class="bx frozen" x="740" y="262" width="120" height="70" rx="9"/><text x="752" y="290" class="h">Audio decoder</text><text class="sm" x="752" y="312">VAE · frozen</text>
-      <rect class="bx" x="886" y="262" width="92" height="70" rx="9"/><text x="898" y="290" class="h">Audio</text><text class="sm" x="898" y="312">44.1 kHz</text>
-      <path class="ar" d="M182,297 H208"/><path class="ar" d="M380,297 H408"/><path class="ar" d="M710,297 H738"/><path class="ar" d="M860,297 H884"/>
-      <path class="ar" d="M480,370 V356"/><path class="ar" d="M640,370 V356"/>
-      <text class="sm" x="726" y="356">guidance (CFG) 4.5</text>
-      <!-- band 3 -->
-      <rect class="band" x="6" y="416" width="988" height="178" rx="12"/>
-      <text class="bt" x="22" y="442">3 · Output and independent checks</text>
-      <rect class="bx out" x="22" y="462" width="210" height="76" rx="9"/><text x="36" y="488" class="h">New variant per seed</text><text class="sm" x="36" y="508">same prompt, different sound</text><text class="syn" x="36" y="528">SYNTHETIC</text>
-      <rect class="bx" x="258" y="462" width="200" height="76" rx="9"/><text x="272" y="488" class="h">+ real field ambience</text><text class="sm" x="272" y="508">optional; level matched</text><text class="sm" x="272" y="526">to real recordings</text>
-      <path class="ar" d="M932,332 V448 H127 V460"/>
-      <path class="ar" d="M232,500 H256"/>
-      <rect class="bx chk" x="490" y="462" width="115" height="76" rx="9"/><text x="501" y="488" class="h">Species?</text><text class="sm" x="501" y="508">BioLingual</text><text class="sm" x="501" y="526">zero-shot</text>
-      <rect class="bx chk" x="616" y="462" width="115" height="76" rx="9"/><text x="627" y="488" class="h">Count?</text><text class="sm" x="627" y="508">call counter vs</text><text class="sm" x="627" y="526">requested</text>
-      <rect class="bx chk" x="742" y="462" width="115" height="76" rx="9"/><text x="753" y="488" class="h">Background?</text><text class="sm" x="753" y="508">level + spectrum</text><text class="sm" x="753" y="526">vs real</text>
-      <rect class="bx chk" x="868" y="462" width="110" height="76" rx="9"/><text x="879" y="488" class="h">Humans?</text><text class="sm" x="879" y="508">listening test:</text><text class="sm" x="879" y="526">real or AI?</text>
-      <path class="ar" d="M458,500 H488"/>
-      <path class="ar dash" d="M867,136 V214 H560 V238"/>
-      <text class="ftl" x="580" y="230">(caption, clip) pairs fine-tune ↓</text>
-      <text class="sm" x="490" y="562">Every clip is checked by tools independent of the generator.</text>
-      <text class="sm" x="490" y="580">Next: field trial with Flox (animal response over repeated nights).</text>
-    </svg>
+    <img src="img/architecture.svg" width="1000" height="600" alt="Architecture: open field recordings are cut into call clips, checked by BioLingual and captioned with score tags; these pairs fine-tune the flow transformer of TangoFlux, whose FLAN-T5 text encoder and VAE audio decoder stay frozen; each seed gives a new synthetic clip, optionally mixed into real field ambience, and every clip is checked independently.">
    </div>
    <figcaption id="arch-cap">Architecture. Only the flow transformer is fine-tuned; the text encoder and audio decoder are TangoFlux's own, frozen. Captions are measured from the audio, not written by hand.</figcaption>
   </figure>
@@ -267,7 +254,9 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font
     <p><b>Why tags instead of sentences:</b> the units are the animal's own call events (how many, how fast, how long, how near), closer to a musical score than to human words. This is the brief's "tags / musical notes" idea, and it reduces anthropocentric bias in how we describe the calls.</p>
   </div>
 </section>
+</div>
 
+<div class="panel" id="tab-listen" role="tabpanel" aria-label="Listen">
 <!-- ======================================================= VARIANTS -->
 <section id="variants">
   <h2>Same prompt, never the same sound</h2>
@@ -278,7 +267,6 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font
   <p class="lead">Excerpts of held-out iNaturalist field recordings. The model never trained on these.</p>
   <div class="variants two">{{REAL_WOLF}}{{REAL_RED}}</div>
 </section>
-
 <!-- ======================================================= BEFORE / AFTER -->
 <section id="before-after">
   <h2>Before vs after fine-tuning: roe deer</h2>
@@ -301,7 +289,6 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font
     </div>
   </div>
 </section>
-
 <!-- ======================================================= AMBIENCE -->
 <section id="ambience">
   <h2>Real-sounding background</h2>
@@ -312,7 +299,9 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font
       <figcaption>Background level (left) and spectrum (right): fine-tuned + real ambience (yellow) lands on the real recordings (black). Zero-shot and our earlier denoised pack were far too clean. Remaining artefact: a narrow band near 9 kHz in generated deer audio.</figcaption></figure>
   </div>
 </section>
+</div>
 
+<div class="panel" id="tab-results" role="tabpanel" aria-label="Results">
 <!-- ======================================================= RESULTS -->
 <section id="results">
   <h2>Results</h2>
@@ -371,22 +360,39 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font
     <li><b>Licences:</b> TangoFlux and most training data are non-commercial, so any client trial is a research pilot.</li>
   </ul>
 </section>
+</div>
 
+<div class="panel" id="tab-birds" role="tabpanel" aria-label="Birds">
 <!-- ======================================================= BIRDS -->
 <section id="birds">
   <h2>Does it scale? Adding birds</h2>
   {{BIRDS}}
 </section>
+</div>
 
+<div class="panel" id="tab-resources" role="tabpanel" aria-label="Resources">
+<section id="resources-links">
+  <h2>Everything in one place</h2>
+  <div class="links">
+    <a class="card" href="https://github.com/gawtamcr/flox-fixathon" target="_blank" rel="noopener"><b>Code (GitHub)</b><div class="u">github.com/gawtamcr/flox-fixathon</div><p class="src">Data pipeline, captioning, fine-tuning, evaluation, experiment log.</p></a>
+    <a class="card" href="https://huggingface.co/datasets/Gawtam/fixathon" target="_blank" rel="noopener"><b>Sample dataset (Hugging Face)</b><div class="u">huggingface.co/datasets/Gawtam/fixathon</div><p class="src">703 clips: SYNTHETIC (zero-shot, fine-tuned, + ambience, birds) and held-out real recordings, with prompts, scores, attribution.</p></a>
+    <a class="card" href="http://195.242.10.214:7860" target="_blank" rel="noopener"><b>Listening test (live during the event)</b><div class="u">195.242.10.214:7860</div><p class="src">Real or AI? 10 pairs + 6 single clips, about 5 minutes. Runs on our GPU server; it closes after the event and the results are in the Results tab.</p><img class="qr" src="img/listening_test_qr.png" width="120" height="120" alt="QR code for the listening test"></a>
+    <a class="card" href="clips.csv"><b>Clips on this page</b><div class="u">clips.csv</div><p class="src">Every file: SYNTHETIC or REAL, prompt, seed, model, detected count, classifier score, licence and attribution.</p></a>
+    <a class="card" href="img/architecture.svg" target="_blank" rel="noopener"><b>Architecture diagram</b><div class="u">architecture.svg</div><p class="src">Training data → fine-tuned flow transformer → independent checks.</p></a>
+  </div>
+  <h3 class="sub">All figures</h3>
+  <div class="figs gallery-figs">
+    <figure><a href="img/architecture.svg" target="_blank" rel="noopener"><img src="img/architecture.svg" loading="lazy" alt="Architecture diagram"></a><figcaption>Architecture: only the flow transformer is fine-tuned.</figcaption></figure>
+    <figure><a href="img/ctrl_v0s.png" target="_blank" rel="noopener"><img src="img/ctrl_v0s.png" loading="lazy" alt="Count matrix, zero-shot TangoFlux, SYNTHETIC audio"></a><figcaption>Count control before: zero-shot TangoFlux.</figcaption></figure>
+    <figure><a href="img/ctrl_v1e10s.png" target="_blank" rel="noopener"><img src="img/ctrl_v1e10s.png" loading="lazy" alt="Count matrix, fine-tuned TangoFlux, SYNTHETIC audio"></a><figcaption>Count control after: fine-tuned (deer + wolf).</figcaption></figure>
+    <figure><a href="img/acoustics_real_vs_gen.png" target="_blank" rel="noopener"><img src="img/acoustics_real_vs_gen.png" loading="lazy" alt="Background level and spectrum, generated vs real"></a><figcaption>Background noise: generated vs real recordings.</figcaption></figure>
+    <figure><a href="img/ctrl_birds_zs.png" target="_blank" rel="noopener"><img src="img/ctrl_birds_zs.png" loading="lazy" alt="Bird count matrix, zero-shot, SYNTHETIC audio"></a><figcaption>Birds, count control: zero-shot.</figcaption></figure>
+    <figure><a href="img/ctrl_birds6e3.png" target="_blank" rel="noopener"><img src="img/ctrl_birds6e3.png" loading="lazy" alt="Bird count matrix, 6-species model, SYNTHETIC audio"></a><figcaption>Birds, count control: our 6-species model.</figcaption></figure>
+  </div>
+</section>
 <!-- ======================================================= LINKS -->
 <section id="links">
-  <h2>Links &amp; credits</h2>
-  <div class="links">
-    <a class="card" href="https://github.com/gawtamcr/flox-fixathon" target="_blank" rel="noopener"><b>Code (GitHub)</b><div class="u">github.com/gawtamcr/flox-fixathon</div><p class="src">Data pipeline, captioning, fine-tuning and evaluation scripts.</p></a>
-    <a class="card" href="https://huggingface.co/datasets/Gawtam/fixathon" target="_blank" rel="noopener"><b>Sample dataset (Hugging Face)</b><div class="u">huggingface.co/datasets/Gawtam/fixathon</div><p class="src">SYNTHETIC samples (zero-shot and fine-tuned) and held-out real recordings, with prompts, scores and attribution.</p></a>
-    <a class="card" href="clips.csv"><b>Clips on this page</b><div class="u">clips.csv</div><p class="src">Every file: SYNTHETIC or REAL, prompt, seed, model, detected count, classifier score, licence and attribution.</p></a>
-  </div>
-  <h3 class="sub">Credits</h3>
+  <h2>Credits</h2>
   <ul class="credits">
     <li><b>iNaturalist recordists</b> whose open-licensed recordings made this possible. Recordings shown here are credited next to each player.</li>
     <li><a href="https://www.nps.gov/yell/learn/photosmultimedia/soundlibrary.htm" target="_blank" rel="noopener">NPS Yellowstone Sound Library</a> (National Park Service).</li>
@@ -395,6 +401,8 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font
     <li>Inspired by BeVo (<a href="https://arxiv.org/abs/2610.16382" target="_blank" rel="noopener">arXiv 2610.16382</a>).</li>
   </ul>
 </section>
+</div>
+
 
 <footer>
   <p><b>Responsible use.</b> Every generated file is named <code>SYNTHETIC_*</code> and must never be presented as a real observation. Playing alarm or threat calls to wildlife is a welfare question; it belongs in field trials under Flox's permits, with monitoring.</p>
@@ -403,6 +411,24 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font
 
 </div>
 <script>
+// Tabs: hash-routed, so links like #results or #before-after open the right tab; works without JS (all panels shown).
+(function () {
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('nav.tabs a'));
+  function show(hash, scroll) {
+    var id = (hash || '').replace('#', '');
+    var el = id && document.getElementById(id);
+    var panel = document.getElementById('tab-' + id) || (el && el.closest('.panel')) || panels[0];
+    panels.forEach(function (p) { p.classList.toggle('active', p === panel); });
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', String('tab-' + t.dataset.tab === panel.id)); });
+    if (scroll) {
+      if (el && !document.getElementById('tab-' + id)) { el.scrollIntoView(); } else { window.scrollTo(0, 0); }
+    }
+    document.querySelectorAll('audio').forEach(function (a) { if (!panel.contains(a)) a.pause(); });
+  }
+  window.addEventListener('hashchange', function () { show(location.hash, true); });
+  show(location.hash, false);
+})();
 // Only one clip plays at a time, which makes side-by-side comparison easier.
 document.addEventListener('play', function (e) {
   document.querySelectorAll('audio').forEach(function (a) { if (a !== e.target) a.pause(); });

@@ -136,6 +136,8 @@ GAL_CSS = """<style>
 .gal tr.sp td{background:var(--background-fill-secondary);color:var(--body-text-color);font-weight:700;font-size:14px;
   text-transform:capitalize;padding:7px 6px}
 .gal audio{height:30px;width:160px;display:block;margin:3px 0}
+.gal .gn{font-weight:400;font-size:12px;text-transform:none;color:var(--body-text-color-subdued)}
+.gal .na{color:var(--body-text-color-subdued)}
 .gal details{margin:6px 0}
 .gal summary{cursor:pointer;font-weight:700;color:var(--body-text-color)}
 .gal img{max-width:100%;height:auto;border:1px solid var(--border-color-primary);border-radius:6px;margin:4px 0;background:#fff}
@@ -153,14 +155,16 @@ def gallery_html() -> str:
     head = "".join(f'<th class="{k}">{_h.escape(t)}</th>' for k, t in COLS)
     body = []
     for sp, g in aud.groupby("species", sort=False):
-        body.append(f'<tr class="sp"><td colspan="{len(COLS) + 1}">{_h.escape(sp)}</td></tr>')
+        note = str(g["group_note"].iloc[0]) if "group_note" in g and str(g["group_note"].iloc[0]) not in ("", "nan") else ""
+        body.append(f'<tr class="sp"><td colspan="{len(COLS) + 1}">{_h.escape(sp)}'
+                    + (f' <span class="gn">· {_h.escape(note)}</span>' if note else "") + "</td></tr>")
         for rid, gg in g.groupby("id", sort=False):
             cells = []
             for key, _ in COLS:
                 c = gg[gg["column"] == key].sort_values("seed")
                 tip = _h.escape(c["prompt"].iloc[0]) if len(c) else ""
-                cells.append(f'<td title="prompt: {tip}">' + "".join(
-                    f'<audio controls preload="none" src="{url(f)}"></audio>' for f in c["file"]) + "</td>")
+                cells.append(f'<td title="prompt: {tip}">' + ("".join(
+                    f'<audio controls preload="none" src="{url(f)}"></audio>' for f in c["file"]) or '<span class="na">–</span>') + "</td>")
             body.append(f'<tr><td class="r">{_h.escape(gg["request"].iloc[0])}</td>{"".join(cells)}</tr>')
     figs = GAL[GAL["kind"] == "figure"]
     imgs = "".join(f'<p><b>{_h.escape(r["prompt"])}</b><br><img loading="lazy" src="{url(r["file"])}" '

@@ -20,7 +20,11 @@ import soundfile as sf
 ROOT = Path(__file__).resolve().parents[2]
 P = ROOT / "Dataset" / "processed"
 COLS = [("zs", "ctrl_v0s"), ("ft", "ctrl_v1e10s"), ("amb", "ctrl_v1e10s_amb")]
-CALL = {"roe deer": ("bark", "barks"), "grey wolf": ("howl", "howls")}
+# bird scalability test: zero-shot vs our 6-species model (epoch 3); no ambience version for birds
+BIRD_COLS = [("zs", "birds_results/ctrl_birds_zs"), ("ft", "birds_results/ctrl_birds6e3")]
+BIRD_NOTE = "fine-tuned = our 6-species model (deer, wolf + 3 birds); no ambience version"
+CALL = {"roe deer": ("bark", "barks"), "grey wolf": ("howl", "howls"), "canada goose": ("honk", "honks"),
+        "jackdaw": ("call", "calls"), "hooded crow": ("caw", "caws")}
 
 
 def request(r) -> str:
@@ -48,20 +52,25 @@ def main() -> None:
     shutil.rmtree(gal, ignore_errors=True)
     gal.mkdir(parents=True)
     rows = []
-    for key, d in COLS:
-        m = pd.read_csv(P / d / "manifest.csv")
-        for _, r in m[m["seed"].isin(a.seeds)].iterrows():
-            copy_trim(P / d / r["file"], gal / r["file"])
-            rows.append({"kind": "audio", "id": r["id"], "species": r["species"], "request": request(r), "column": key,
-                         "seed": int(r["seed"]), "prompt": r["prompt"], "file": r["file"]})
+    for cols, note in ((COLS, ""), (BIRD_COLS, BIRD_NOTE)):
+        for key, d in cols:
+            if not (P / d / "manifest.csv").exists():
+                continue
+            m = pd.read_csv(P / d / "manifest.csv")
+            for _, r in m[m["seed"].isin(a.seeds)].iterrows():
+                copy_trim(P / d / r["file"], gal / r["file"])
+                rows.append({"kind": "audio", "id": r["id"], "species": r["species"], "request": request(r), "column": key,
+                             "seed": int(r["seed"]), "prompt": r["prompt"], "file": r["file"], "group_note": note})
     figs = [("ctrl_v0s.png", "Requested vs detected call count: zero-shot"),
             ("ctrl_v1e10s.png", "Requested vs detected call count: fine-tuned"),
-            ("acoustics_real_vs_gen.png", "Background noise: generated vs real recordings")]
+            ("acoustics_real_vs_gen.png", "Background noise: generated vs real recordings"),
+            ("ctrl_birds_zs.png", "Birds, requested vs detected call count: zero-shot"),
+            ("ctrl_birds6e3.png", "Birds, requested vs detected call count: our 6-species model")]
     for f, title in figs:
         if (ROOT / "Files" / "figures" / f).exists():
             shutil.copy2(ROOT / "Files" / "figures" / f, gal / f)
             rows.append({"kind": "figure", "id": "", "species": "", "request": "", "column": "", "seed": "",
-                         "prompt": title, "file": f})
+                         "prompt": title, "file": f, "group_note": ""})
     df = pd.DataFrame(rows)
     df.to_csv(gal / "gallery.csv", index=False)
     print(df[df["kind"] == "audio"].groupby(["species", "column"]).size().to_string())

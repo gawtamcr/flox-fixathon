@@ -112,16 +112,17 @@ def main() -> None:
                 "target_p": float(r["target_p"]), "top1": str(r["top1"]), "ok": bool(r["target_top1_animal"])}
 
     ex = []
+    REQ = [("1_near", 1, "1 call, close"), ("3_near", 3, "3 calls, close"), ("4_far", 4, "4 calls, far")]
     for sp, k, short in BIRDS:
-        pid = f"{short}3_near"
         real = cap[(cap["species"] == sp) & cap["split"].isin(["val", "test"]) & cap["license"].isin(["cc0", "cc-by", "cc-by-nc"])]
         real = real[real["clip"].map(lambda c: (BR / "real" / c).exists())].sort_values("target_p", ascending=False)
         if real.empty:
             continue
         rr = real.iloc[0]
         who = "iNaturalist user, no rights reserved" if rr["license"] == "cc0" else re.sub(r",\s*some rights reserved.*$", "", str(rr["attribution"])).strip()
-        ex.append({"species": sp, "title": f"{sp.capitalize()} · 3 calls, close", "count": 3,
-                   "zs": gen_row(BR / "ctrl_birds_zs", pid), "ft": gen_row(BR / a.examples, pid),
+        rows_ = [{"request": lab, "count": c, "zs": gen_row(BR / "ctrl_birds_zs", f"{short}{suf}"),
+                  "ft": gen_row(BR / a.examples, f"{short}{suf}")} for suf, c, lab in REQ]
+        ex.append({"species": sp, "title": sp.capitalize(), "rows": rows_,
                    "real": {"file": rr["clip"], "out": f"REAL_{sp.replace(' ', '-')}_inat-{Path(rr['clip']).name}",
                             "call": rr["call"], "count": int(rr["count"]), "license": rr["license"], "who": who,
                             "url": str(rr["obs_url"]).replace("http://", "https://")}})
