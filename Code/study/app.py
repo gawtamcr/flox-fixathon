@@ -26,7 +26,11 @@ import pandas as pd
 HERE = Path(__file__).parent
 STIM = pd.read_csv(HERE / "stimuli" / "stimuli.csv").fillna("") if (HERE / "stimuli" / "stimuli.csv").exists() else pd.DataFrame()
 GAL = pd.read_csv(HERE / "gallery" / "gallery.csv").fillna("") if (HERE / "gallery" / "gallery.csv").exists() else pd.DataFrame()
-N_PAIRS, N_SINGLES = 10, 6
+N_PAIRS, N_SINGLES = 7, 0
+VERSION = "v2"  # v2: 7 named pairs, background level matched inside each pair (v1 pilot: 10 pairs + 6 singles)
+SLOTS = ["roe deer", "roe deer", "red deer", "grey wolf", "canada goose", "jackdaw", "hooded crow"]
+NAME = {"roe deer": "Roe deer", "red deer": "Red deer", "grey wolf": "Grey wolf", "canada goose": "Canada goose",
+        "jackdaw": "Jackdaw", "hooded crow": "Hooded crow"}
 ANIMALS = ["Wolf", "Roe deer", "Red deer", "Dog", "Other / not sure"]
 
 RESP_DIR = HERE / "responses"
@@ -55,10 +59,13 @@ def p(rel: str) -> str:
 
 def new_session(expert: bool) -> dict:
     P = STIM[STIM["kind"] == "pair"]
-    models = list(dict.fromkeys(P["model"]))  # stratified by condition; the newest condition gets the remainder
-    per = {m: N_PAIRS // len(models) for m in models}
-    per[models[-1]] += N_PAIRS - sum(per.values())
-    pairs = pd.concat([P[P["model"] == m].sample(n=min(per[m], int((P["model"] == m).sum()))) for m in models]).sample(frac=1)
+    picks = []  # one pair per slot, drawn from that species' pool, no repeats; order shuffled
+    for sp in SLOTS:
+        cand = P[(P["species"] == sp) & ~P["item_id"].isin([x["item_id"] for x in picks])]
+        if len(cand):
+            picks.append(cand.sample(n=1).iloc[0])
+    random.shuffle(picks)
+    pairs = pd.DataFrame(picks)
     singles = STIM[STIM["kind"] == "single"].sample(frac=1).head(N_SINGLES)
     trials = []
     for _, r in pairs.iterrows():
@@ -86,6 +93,9 @@ def render(st: dict):
     t = st["trials"][st["i"]]
     prog = f"**Clip {st['i'] + 1} / {n}**"
     if t["kind"] == "pair":
+        name = NAME.get(t["species"], t["species"])
+        prog = (f"### {name}\n**Pair {st['i'] + 1} of {n}.** Both clips are a {name.lower()}: one is a real field recording, "
+                f"one is AI-generated, with the same background level. Which one is the real recording?")
         return (gr.update(visible=False), gr.update(visible=True), gr.update(visible=False), gr.update(visible=False),
                 prog, p(t["A"]), p(t["B"]), None, None, None, None, None)
     return (gr.update(visible=False), gr.update(visible=False), gr.update(visible=True), gr.update(visible=False),
@@ -104,7 +114,7 @@ def start(expert, consent):
 def answer(st, choice, conf, realism, animal):
     t = st["trials"][st["i"]]
     row = {"sid": st["sid"], "expert": st["expert"], "trial": st["i"], "kind": t["kind"], "item_id": t["item_id"],
-           "species": t["species"], "model": t["model"], "ts": time.time()}
+           "species": t["species"], "model": t["model"], "ts": time.time(), "version": VERSION}
     if t["kind"] == "pair":
         if choice not in ("A", "B"):
             raise gr.Error("Pick A or B.")
@@ -184,15 +194,16 @@ with gr.Blocks(title="What did the fox say? Listening test") as demo:
     with gr.Tab("Listening test"):
         st = gr.State({})
         with gr.Group(visible=True) as intro:
-            gr.Markdown("About 5 minutes. Headphones help. You will hear **10 pairs** (one real recording, one "
-                        "AI-generated: pick the real one) and **6 single clips** (rate realism, name the animal). "
+            gr.Markdown("About 3 minutes. Headphones help. You will hear **7 pairs** of animal sounds: deer, wolf and "
+                        "birds, and we tell you which animal each pair is. In every pair one clip is a real field recording "
+                        "and one is AI-generated, with the same background level, so only the animal sound itself differs. "
+                        "Pick the real one. "
                         "Anonymous: we store only your answers and a random session id.")
             expert = gr.Checkbox(label="I work with wildlife / I'm from Flox")
             consent = gr.Checkbox(label="I agree that my anonymous answers are used in this hackathon project")
             go = gr.Button("Start", variant="primary")
         progress = gr.Markdown()
         with gr.Group(visible=False) as pair_box:
-            gr.Markdown("**Which one is the real recording?**")
             with gr.Row():
                 A = gr.Audio(label="A", type="filepath", interactive=False)
                 B = gr.Audio(label="B", type="filepath", interactive=False)

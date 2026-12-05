@@ -40,10 +40,18 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--responses", required=True)
     ap.add_argument("--fig", default=None)
+    ap.add_argument("--version", default="v2", help="v2 = 7 named pairs with matched background (default); v1 = overnight pilot; all")
     a = ap.parse_args()
     rows = [json.loads(l) for f in sorted(Path(a.responses).rglob("*.jsonl")) for l in open(f) if l.strip()]
     df = pd.DataFrame(rows)
     df = df[df["sid"] != "selftest"]  # pipeline check row written at deploy time
+    df["version"] = df["version"].fillna("v1") if "version" in df else "v1"
+    print("sessions per version:", df.groupby("version")["sid"].nunique().to_dict())
+    if a.version != "all":
+        df = df[df["version"] == a.version]
+    if df.empty:
+        print(f"no responses for version {a.version} yet")
+        return
     print(f"{len(df)} responses from {df['sid'].nunique()} sessions ({df.groupby('sid')['expert'].first().sum()} expert)")
     pr = df[df["kind"] == "pair"].copy()
     pr["correct"] = pr["correct"].astype(bool)
@@ -62,8 +70,9 @@ def main() -> None:
         import matplotlib
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
-        s = pr.groupby("model").apply(summarize)
-        fig, ax = plt.subplots(figsize=(4.5, 3.4))
+        by = "species" if pr["model"].nunique() == 1 else "model"
+        s = pr.groupby(by).apply(summarize)
+        fig, ax = plt.subplots(figsize=(1.2 * len(s) + 2, 3.6))
         x = np.arange(len(s))
         ax.bar(x, s["picked_real"], color="#4C78A8")
         ax.errorbar(x, s["picked_real"], yerr=[s["picked_real"] - s["ci_lo"], s["ci_hi"] - s["picked_real"]], fmt="none", c="k", capsize=4)
@@ -72,7 +81,7 @@ def main() -> None:
         ax.set_xticks(x, [f"{m}\n(n={int(n)})" for m, n in zip(s.index, s["n"])])
         ax.set_ylim(0, 1)
         ax.set_ylabel("listeners picking the real recording")
-        ax.set_title(f"Real vs SYNTHETIC, {pr['sid'].nunique()} listeners (95% CI)", fontsize=9)
+        ax.set_title(f"Real vs SYNTHETIC ({a.version}), {pr['sid'].nunique()} listeners (95% CI)", fontsize=9)
         fig.tight_layout()
         fig.savefig(a.fig, dpi=130)
         print(f"figure → {a.fig}")
