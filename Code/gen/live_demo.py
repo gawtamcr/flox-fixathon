@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import ssl
 import sys
 import threading
 import time
@@ -156,6 +157,8 @@ class H(BaseHTTPRequestHandler):
         try:
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0)) or 0) or b"{}")
             out = DEMO.generate(str(body.get("prompt") or SUGGEST[1]))
+            scheme = getattr(self.server, "scheme", "http")
+            out["audio_url"] = f"{scheme}://{self.headers.get('Host', '')}/{out['audio']}"  # absolute, for other sites
             self._send(200, json.dumps(out).encode(), "application/json")
         except Exception as e:  # report, keep serving
             self._send(500, json.dumps({"error": str(e)[:200]}).encode(), "application/json")
@@ -168,8 +171,19 @@ def main() -> None:
     global DEMO
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=7862)
+    ap.add_argument("--https-port", type=int, default=0, help="also serve https here (for https sites such as Lovable)")
+    ap.add_argument("--cert", default=None)
+    ap.add_argument("--key", default=None)
     a = ap.parse_args()
     DEMO = Demo()
+    if a.https_port and a.cert and a.key:
+        hs = ThreadingHTTPServer(("0.0.0.0", a.https_port), H)
+        ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        ctx.load_cert_chain(a.cert, a.key)
+        hs.socket = ctx.wrap_socket(hs.socket, server_side=True)
+        hs.scheme = "https"
+        threading.Thread(target=hs.serve_forever, daemon=True).start()
+        print(f"serving https on 0.0.0.0:{a.https_port}", flush=True)
     print(f"serving on 0.0.0.0:{a.port}", flush=True)
     ThreadingHTTPServer(("0.0.0.0", a.port), H).serve_forever()
 
