@@ -120,6 +120,52 @@ def answer(st, choice, conf, realism, animal):
     return (st, *render(st))
 
 
+MODEL_NAME = {"v0": "zero-shot (off-the-shelf)", "v1": "fine-tuned", "v1amb": "fine-tuned + real ambience"}
+GAL_CSS = """<style>
+.gal{font-size:14px;line-height:1.35}
+.gal .note{margin:0 0 10px;color:#555}
+.gal details{border:1px solid #e3e3e3;border-radius:8px;margin:0 0 10px;padding:6px 10px}
+.gal summary{font-weight:600;cursor:pointer;padding:2px 0}
+.gal table{width:100%;border-collapse:collapse;margin-top:6px}
+.gal td{border-top:1px solid #eee;padding:5px 6px;vertical-align:middle}
+.gal td.p{width:40%;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#333}
+.gal .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:#eef2f7;color:#234;white-space:nowrap}
+.gal .tag.v1{background:#e8f4ec;color:#174}
+.gal .tag.v1amb{background:#fdf1dc;color:#7a4b00}
+.gal .syn{font-size:11px;font-weight:700;color:#b00020;letter-spacing:.03em}
+.gal audio{height:30px;width:190px;vertical-align:middle;margin:2px 4px 2px 0}
+.gal img{max-width:100%;height:auto;border:1px solid #eee;border-radius:6px;margin:4px 0}
+@media (max-width:700px){.gal td{display:block;width:auto!important;border-top:none}.gal tr{display:block;border-top:1px solid #eee;padding:4px 0}}
+</style>"""
+
+
+def gallery_html() -> str:
+    """One compact table per species: prompt, model tag, the 3 seed variants as plain browser players."""
+    import html as _h
+    if GAL.empty:
+        return "<p>No gallery files.</p>"
+    url = lambda f: "/file=" + str((HERE / "gallery" / f).resolve())
+    out = [GAL_CSS, '<div class="gal"><p class="note"><span class="syn">SYNTHETIC</span> Every clip here is AI-generated '
+           "from the prompt shown; each row has 3 seeds = 3 different variants of the same prompt (the idea behind "
+           "non-repeating deterrents). <b>Please do the listening test first.</b></p>"]
+    aud = GAL[~GAL["file"].str.endswith(".png")].copy()
+    aud["species"] = aud["section"].str.split(" · ").str[0]
+    for sp, g in aud.groupby("species", sort=False):
+        rows = []
+        for (prompt, model), gg in g.groupby(["prompt", "model"], sort=False):
+            players = "".join(f'<audio controls preload="none" src="{url(f)}"></audio>' for f in gg["file"])
+            rows.append(f'<tr><td class="p">{_h.escape(prompt)}</td><td><span class="tag {model}">'
+                        f'{_h.escape(MODEL_NAME.get(model, model))}</span></td><td>{players}</td></tr>')
+        out.append(f"<details open><summary>{_h.escape(sp)} · {len(rows)} prompts</summary><table>{''.join(rows)}</table></details>")
+    figs = GAL[GAL["file"].str.endswith(".png")]
+    if len(figs):
+        imgs = "".join(f'<p><b>{_h.escape(r["prompt"])}</b><br><img loading="lazy" src="{url(r["file"])}" alt="{_h.escape(r["prompt"])} (SYNTHETIC audio analysis)"></p>'
+                       for _, r in figs.iterrows())
+        out.append(f"<details><summary>Figures: controllability and background noise vs real recordings</summary>{imgs}</details>")
+    out.append("</div>")
+    return "".join(out)
+
+
 with gr.Blocks(title="What did the fox say? Listening test") as demo:
     gr.Markdown("# 🦊 What did the fox say?\nControllable, non-repeating animal sounds for wildlife deterrence "
                 "(Norrsken Fixathon 2026 · Flox track). **Some clips here are AI-generated (synthetic).**")
@@ -150,17 +196,7 @@ with gr.Blocks(title="What did the fox say? Listening test") as demo:
         go.click(start, [expert, consent], outs)
         nxt.click(answer, [st, choice, conf, realism, animal], outs)
     with gr.Tab("Gallery (synthetic samples)"):
-        gr.Markdown("Every clip below is **AI-generated (SYNTHETIC)** from the prompt shown. Same prompt, different "
-                    "seeds → a new variant each time: the idea behind non-repeating deterrents.")
-        if not GAL.empty:
-            for sec, g in GAL.groupby("section", sort=False):
-                gr.Markdown(f"### {sec}")
-                for _, r in g.iterrows():
-                    path = HERE / "gallery" / r["file"]
-                    if str(r["file"]).endswith(".png"):
-                        gr.Image(str(path), label=r["prompt"], show_label=True)
-                    else:
-                        gr.Audio(str(path), label=f"{r['prompt']}  [{r['model']}]", interactive=False)
+        gr.HTML(gallery_html())
     with gr.Tab("About"):
         att = HERE / "ATTRIBUTION.md"
         gr.Markdown(att.read_text() if att.exists() else "Attribution: see repository.")
@@ -168,4 +204,5 @@ with gr.Blocks(title="What did the fox say? Listening test") as demo:
 if __name__ == "__main__":
     # GRADIO_SHARE=1 -> public https://*.gradio.live link (72 h); used when self-hosting on the VM
     demo.queue(default_concurrency_limit=8).launch(share=os.environ.get("GRADIO_SHARE") == "1",
-                                                   server_name=os.environ.get("GRADIO_HOST", "127.0.0.1"))
+                                                   server_name=os.environ.get("GRADIO_HOST", "127.0.0.1"),
+                                                   allowed_paths=[str((HERE / "gallery").resolve())])

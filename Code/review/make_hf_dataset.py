@@ -26,8 +26,11 @@ ROOT = Path(__file__).resolve().parents[2]
 P = ROOT / "Dataset" / "processed"
 REPO = "Gawtam/fixathon"
 SETS = {"pack_v0s": "zero-shot TangoFlux", "ctrl_v0s": "zero-shot TangoFlux", "ctrl_v1e10s": "fine-tuned TangoFlux (epoch 10)",
-        "pack_v1": "fine-tuned TangoFlux (final = epoch 10)", "ctrl_final": "fine-tuned TangoFlux (final)"}
-FIGS = ["ctrl_v0s.png", "ctrl_v1e10s.png"]
+        "pack_v1": "fine-tuned TangoFlux (final = epoch 10)", "ctrl_final": "fine-tuned TangoFlux (final)",
+        "pack_v1_amb": "fine-tuned TangoFlux + REAL field ambience (calls synthetic, background real, credited)",
+        "birds_results/ctrl_birds_zs": "zero-shot TangoFlux (birds)",
+        "birds_results/ctrl_birds6": "fine-tuned 6-species TangoFlux (deer, wolf, goose, jackdaw, crow)"}
+FIGS = ["ctrl_v0s.png", "ctrl_v1e10s.png", "acoustics_real_vs_gen.png", "ctrl_birds_zs.png", "ctrl_birds6.png"]
 FIG_URL = "https://huggingface.co/datasets/Gawtam/fixathon/resolve/main/figures/"
 REAL_LICENSES = {"cc0", "cc-by", "cc-by-nc"}
 
@@ -109,6 +112,7 @@ def build(out: Path, n_real_per_call: int) -> pd.DataFrame:
     rows = []
     for name, model in SETS.items():
         d = P / name
+        name = Path(name).name  # set label / folder in the dataset
         if not (d / "manifest.csv").exists():
             continue
         m = pd.read_csv(d / "manifest.csv")
@@ -126,7 +130,9 @@ def build(out: Path, n_real_per_call: int) -> pd.DataFrame:
                          "requested_distance": r.get("distance", ""), "biolingual_top1": r.get("top1", ""),
                          "biolingual_species_score": round(float(r["target_p"]), 3) if pd.notna(r.get("target_p")) else "",
                          "detected_calls": int(r["det_count"]) if pd.notna(r.get("det_count")) else "",
-                         "license": "CC-BY-NC-4.0 (TangoFlux non-commercial)", "attribution": "AI-generated", "source_url": ""})
+                         "license": "CC-BY-NC-4.0 (TangoFlux non-commercial)" + (f"; ambience {r['amb_license']}" if "amb_license" in r else ""),
+                         "attribution": "AI-generated" + (f"; ambience: {r['amb_attribution']}" if "amb_attribution" in r else ""),
+                         "source_url": r.get("amb_obs_url", "")})
     cap = pd.read_csv(P / "tf_data" / "clips_captioned.csv")
     real = cap[cap["split"].isin(["val", "test"]) & cap["license"].isin(REAL_LICENSES)]
     for (sp, call), g in real.groupby(["species", "call"]):
