@@ -122,19 +122,24 @@ def answer(st, choice, conf, realism, animal):
 
 COLS = [("zs", "Zero-shot (off-the-shelf)"), ("ft", "Fine-tuned"), ("amb", "Fine-tuned + real ambience")]
 GAL_CSS = """<style>
-.gal{font-size:14px;line-height:1.35}
-.gal .note{margin:0 0 10px;color:#555}
-.gal .syn{font-size:11px;font-weight:700;color:#b00020;letter-spacing:.03em}
-.gal table{width:100%;border-collapse:collapse;margin:0 0 16px}
-.gal th{text-align:left;font-size:12px;font-weight:600;color:#444;padding:6px;border-bottom:2px solid #ddd;background:#fafafa}
-.gal td{border-top:1px solid #eee;padding:4px 6px;vertical-align:middle}
-.gal td.r{white-space:nowrap;font-weight:600;font-size:13px}
-.gal tr.sp td{background:#f3f5f2;font-weight:700;border-top:2px solid #ddd}
-.gal audio{height:28px;width:150px;display:block;margin:2px 0}
+/* theme-aware: Gradio's own colour variables, so it reads in light AND dark mode */
+.gal{font-size:14px;line-height:1.4;color:var(--body-text-color);color-scheme:light dark}
+.gal .note{margin:0 0 12px;color:var(--body-text-color)}
+.gal .syn{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;color:#fff;background:#c62828;
+  padding:1px 7px;border-radius:4px;margin-right:4px}
+.gal table{width:100%;border-collapse:collapse;margin:0 0 16px;background:var(--background-fill-primary)}
+.gal th{text-align:left;font-size:13px;font-weight:700;color:var(--body-text-color);padding:8px 6px 6px;
+  border-bottom:1px solid var(--border-color-primary);border-top:4px solid var(--border-color-primary)}
+.gal th.zs{border-top-color:#1e88e5}.gal th.ft{border-top-color:#2e7d32}.gal th.amb{border-top-color:#ef6c00}
+.gal td{border-top:1px solid var(--border-color-primary);padding:4px 6px;vertical-align:middle}
+.gal td.r{white-space:nowrap;font-weight:600;font-size:13px;color:var(--body-text-color)}
+.gal tr.sp td{background:var(--background-fill-secondary);color:var(--body-text-color);font-weight:700;font-size:14px;
+  text-transform:capitalize;padding:7px 6px}
+.gal audio{height:30px;width:160px;display:block;margin:3px 0}
 .gal details{margin:6px 0}
-.gal summary{cursor:pointer;font-weight:600}
-.gal img{max-width:100%;height:auto;border:1px solid #eee;border-radius:6px;margin:4px 0}
-@media (max-width:760px){.gal audio{width:110px}.gal td.r{white-space:normal}}
+.gal summary{cursor:pointer;font-weight:700;color:var(--body-text-color)}
+.gal img{max-width:100%;height:auto;border:1px solid var(--border-color-primary);border-radius:6px;margin:4px 0;background:#fff}
+@media (max-width:760px){.gal audio{width:115px}.gal td.r{white-space:normal}}
 </style>"""
 
 
@@ -145,7 +150,7 @@ def gallery_html() -> str:
         return "<p>No gallery files.</p>"
     url = lambda f: "/file=" + str((HERE / "gallery" / f).resolve())
     aud = GAL[GAL["kind"] == "audio"]
-    head = "".join(f"<th>{_h.escape(t)}</th>" for _, t in COLS)
+    head = "".join(f'<th class="{k}">{_h.escape(t)}</th>' for k, t in COLS)
     body = []
     for sp, g in aud.groupby("species", sort=False):
         body.append(f'<tr class="sp"><td colspan="{len(COLS) + 1}">{_h.escape(sp)}</td></tr>')
