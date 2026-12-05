@@ -63,6 +63,16 @@ python -I Code/study/make_study.py --gen v0=<dir> --gen v1=<dir>   # HF Space fo
 ```
 TangoFlux weights are non-commercial research only. All generated files are named `SYNTHETIC_*`.
 
+### Realism, birds, sharing (Sat)
+```bash
+python -I Code/gen/add_ambience.py --gen Dataset/processed/pack_v1 --out Dataset/processed/pack_v1_amb   # real field ambience, level-matched
+python -I Code/eval/acoustics.py --set "fine-tuned=Dataset/processed/pack_v1" --set "+ ambience=Dataset/processed/pack_v1_amb" --fig Files/figures/acoustics_real_vs_gen.png
+bash Code/gen/run_birds.sh            # VM: goose/jackdaw/crow end to end -> 6-species model + evals (after inat_fetch loop)
+python -I Code/review/birds_results.py --examples ctrl_birds6e3   # pulled results -> tables, page.json, figures
+python -I Code/study/make_gallery.py  # study app gallery only (3 model columns per request); stimuli untouched
+python -I Code/static_space/build_space.py && python -I Code/static_space/upload_space.py   # jury page
+```
+
 ### Sharing / listening test
 - Public sample gallery (HF dataset viewer): https://huggingface.co/datasets/Gawtam/fixathon, built by `Code/review/make_hf_dataset.py --upload`.
 - Listening test: HF Gradio Spaces need PRO, so the same app (`Code/study/app.py`, gradio 4.44.1 with pydantic 2.10.6 / fastapi 0.112.4 pinned) runs on the VM in tmux `study` at http://195.242.10.214:7860 (QR: `Files/figures/listening_test_qr.png`). Answers go to the private dataset `Gawtam/fixathon-responses` (CommitScheduler, ~1 min). Token on the VM: `~/work/.hf_env` (chmod 600). Gradio share links are broken in 4.44 (tunnel API changed).

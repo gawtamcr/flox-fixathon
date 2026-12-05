@@ -40,7 +40,15 @@ def main() -> None:
         for line in open(BR / f):
             r = json.loads(line)
             S[r["label"]] = r
-    zs, e10, ft, mam, ref = S.get("birds_zs", {}), S.get("birds_e10", {}), S["birds6"], S["birds6_mammals"], S["v1e10s"]
+    zs, e10, ref = S.get("birds_zs", {}), S.get("birds_e10", {}), S["v1e10s"]
+    ft3, ft6 = S.get("birds6e3", {}), S["birds6"]
+    mam3, mam6 = S.get("birds6e3_mammals", {}), S["birds6_mammals"]
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--examples", default="ctrl_birds6", help="folder in birds_results with the chosen checkpoint's wavs")
+    a = ap.parse_args()
+    raw = pd.read_csv(BR / "biolingual_raw_birds.csv")
+    ceiling = raw.groupby("species")["target_p"].apply(lambda x: float((x >= 0.5).mean())).to_dict()
     loss = [json.loads(l) for l in open(BR / "birds_eval_loss.jsonl")] if (BR / "birds_eval_loss.jsonl").exists() else []
 
     # stage timing (VM clock, UTC)
@@ -67,23 +75,21 @@ def main() -> None:
 
     rows = []
     for sp, k, _ in BIRDS:
-        rows.append((sp, n_tr.get(sp, 0), zs.get(f"{k}_species"), e10.get(f"{k}_species"), ft.get(f"{k}_species"),
-                     zs.get(f"{k}_count_within1"), ft.get(f"{k}_count_within1"), zs.get(f"{k}_count_exact"),
-                     ft.get(f"{k}_count_exact"), zs.get(f"{k}_count_corr"), ft.get(f"{k}_count_corr")))
-    md = ["| species | train clips | heard as species: zero-shot | our mammal model (no birds) | **6-species model** | count ±1: zero-shot → 6-sp | count exact: zero-shot → 6-sp | count corr: zero-shot → 6-sp |",
+        rows.append((sp, n_tr.get(sp, 0), zs.get(f"{k}_species"), e10.get(f"{k}_species"), ft3.get(f"{k}_species"),
+                     ft6.get(f"{k}_species"), ceiling.get(sp), zs.get(f"{k}_count_within1"), ft3.get(f"{k}_count_within1"),
+                     ft6.get(f"{k}_count_within1")))
+    md = ["| species | train clips | heard as species: zero-shot | deer/wolf model (no birds) | 6-sp epoch 3 | 6-sp epoch 6 | real recordings (checker ceiling) | count ±1: zero-shot / e3 / e6 |",
           "|---|---|---|---|---|---|---|---|"]
     for r in rows:
-        md.append(f"| {r[0]} | {r[1]} | {pct(r[2])} | {pct(r[3])} | **{pct(r[4])}** | {pct(r[5])} → {pct(r[6])} | {pct(r[7])} → {pct(r[8])} | {num(r[9])} → {num(r[10])} |")
-    forget = [("roe deer heard as roe deer", ref.get("roe_species"), mam.get("roe_species"), pct),
-              ("roe deer count exact", ref.get("roe_count_exact"), mam.get("roe_count_exact"), pct),
-              ("roe deer count ±1", ref.get("roe_count_within1"), mam.get("roe_count_within1"), pct),
-              ("roe deer count corr", ref.get("roe_count_corr"), mam.get("roe_count_corr"), num),
-              ("wolf heard as wolf", ref.get("grey_species"), mam.get("grey_species"), pct),
-              ("wolf count ±1", ref.get("grey_count_within1"), mam.get("grey_count_within1"), pct)]
-    md += ["", "| mammal metric (same 96-clip grid) | mammal model (ft1 e10) | 6-species model |", "|---|---|---|"]
-    md += [f"| {n} | {f(a)} | {f(b)} |" for n, a, b, f in forget]
+        md.append(f"| {r[0]} | {r[1]} | {pct(r[2])} | {pct(r[3])} | {pct(r[4])} | {pct(r[5])} | {pct(r[6])} | {pct(r[7])} / {pct(r[8])} / {pct(r[9])} |")
+    forget = [("roe deer heard as roe deer", "roe_species", pct), ("roe deer count exact", "roe_count_exact", pct),
+              ("roe deer count ±1", "roe_count_within1", pct), ("roe deer count corr", "roe_count_corr", num),
+              ("wolf heard as wolf", "grey_species", pct), ("wolf count ±1", "grey_count_within1", pct)]
+    forget = [(n, ref.get(k), mam3.get(k), mam6.get(k), f) for n, k, f in forget]
+    md += ["", "| deer/wolf metric (same 96-clip grid) | deer/wolf model (ft1 e10) | 6-sp epoch 3 | 6-sp epoch 6 |", "|---|---|---|---|"]
+    md += [f"| {n} | {f(a)} | {f(b)} | {f(c)} |" for n, a, b, c, f in forget]
     if loss:
-        md.append(f"| val_masked on mammal val set | 1.012 | {loss[-1].get('val_masked', float('nan')):.3f} |")
+        md.append(f"| val_masked on mammal val set | 1.012 | – | {loss[-1].get('val_masked', float('nan')):.3f} |")
     md += ["", "| stage | minutes |", "|---|---|"] + [f"| {n} | {v:.1f} |" for n, v in timing] + [f"| **total** | **{total:.0f}** |"]
     (BR / "results.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
@@ -115,7 +121,7 @@ def main() -> None:
         rr = real.iloc[0]
         who = "iNaturalist user, no rights reserved" if rr["license"] == "cc0" else re.sub(r",\s*some rights reserved.*$", "", str(rr["attribution"])).strip()
         ex.append({"species": sp, "title": f"{sp.capitalize()} · 3 calls, close", "count": 3,
-                   "zs": gen_row(BR / "ctrl_birds_zs", pid), "ft": gen_row(BR / "ctrl_birds6", pid),
+                   "zs": gen_row(BR / "ctrl_birds_zs", pid), "ft": gen_row(BR / a.examples, pid),
                    "real": {"file": rr["clip"], "out": f"REAL_{sp.replace(' ', '-')}_inat-{Path(rr['clip']).name}",
                             "call": rr["call"], "count": int(rr["count"]), "license": rr["license"], "who": who,
                             "url": str(rr["obs_url"]).replace("http://", "https://")}})
@@ -124,15 +130,15 @@ def main() -> None:
              f'<b>airports and bird strikes</b> (Canada goose, jackdaw, hooded crow) with no new code: one config line per species '
              f'and three labels for the independent checker. Same pipeline end to end: download open recordings, find and count '
              f'calls, auto-caption, fine-tune <b>one</b> model on all six species. Total wall-clock time: <b>{total:.0f} minutes</b> on one GPU.</p>')
-    th = ("<div class=\"table-wrap\"><table><thead><tr><th>Species</th><th>Training clips</th><th>Heard as the species: zero-shot</th>"
-          "<th>Our deer/wolf model (no birds)</th><th>6-species model</th><th>Call count within ±1: zero-shot → 6-species</th></tr></thead><tbody>")
+    th = ("<div class=\"table-wrap\"><table><thead><tr><th>Heard as the species (BioLingual)</th><th>Training clips</th><th>Zero-shot</th>"
+          "<th>6-species model, epoch 3</th><th>6-species model, epoch 6</th><th>Real recordings (checker ceiling)</th></tr></thead><tbody>")
     for r in rows:
-        th += (f"<tr><td>{esc(r[0])}</td><td class=\"num\">{r[1]}</td><td class=\"num\">{pct(r[2])}</td><td class=\"num\">{pct(r[3])}</td>"
-               f"<td class=\"num\"><b>{pct(r[4])}</b></td><td class=\"num\">{pct(r[5])} → {pct(r[6])}</td></tr>")
+        th += (f"<tr><td>{esc(r[0])}</td><td class=\"num\">{r[1]}</td><td class=\"num\">{pct(r[2])}</td><td class=\"num\">{pct(r[4])}</td>"
+               f"<td class=\"num\">{pct(r[5])}</td><td class=\"num\">{pct(r[6])}</td></tr>")
     th += "</tbody></table></div>"
     th += ("<div class=\"table-wrap\"><table><thead><tr><th>Did adding birds hurt deer and wolf? (same 96-clip grid)</th><th>Deer/wolf model</th>"
-           "<th>6-species model</th></tr></thead><tbody>")
-    th += "".join(f"<tr><td>{esc(n)}</td><td class=\"num\">{f(a)}</td><td class=\"num\">{f(b)}</td></tr>" for n, a, b, f in forget)
+           "<th>6-species, epoch 3</th><th>6-species, epoch 6</th></tr></thead><tbody>")
+    th += "".join(f"<tr><td>{esc(n)}</td><td class=\"num\">{f(a)}</td><td class=\"num\">{f(b)}</td><td class=\"num\">{f(c)}</td></tr>" for n, a, b, c, f in forget)
     th += "</tbody></table></div>"
     th += ("<p class=\"tnote\">Heard as the species = share of 96 generated clips (3 species × 4 counts × near/far × 4 seeds) that BioLingual, "
            "an independent model, assigns to the requested species (p ≥ 0.5) among bird, mammal and noise labels. Zero-shot TangoFlux got "

@@ -66,25 +66,32 @@ generation for wildlife deterrence. Idea: animals habituate to repeated predator
 | `detected_calls` | calls detected in the audio by our energy detector (for count adherence) |
 | `license`, `attribution`, `source_url` | for real recordings (iNaturalist) |
 
-## Results so far (Sat 5 Dec, 04:00; preliminary)
+## Results (Sat 5 Dec, 12:00)
 Same 24-prompt control grid × 4 seeds (96 distinct clips per model; roe deer: requested 1–5 barks; wolf: 1–3 howls).
 
-| | zero-shot TangoFlux (v0) | fine-tuned, epoch 10 (v1e10) |
+| | zero-shot TangoFlux (v0) | fine-tuned, epoch 10 (v1, final) |
 |---|---|---|
 | roe-deer prompts heard as **roe deer** by BioLingual | **0 %** (heard as dog bark) | **56 %** |
 | roe-deer bark count: exact / within ±1 | 26 % / 58 % | 35 % / 76 % |
-| roe-deer count correlation (requested vs detected) | 0.62 | 0.62 |
 | wolf prompts heard as wolf | 88 % | 100 % |
-| bark interval tag followed (correlation) | no (−0.17) | no (−0.18) |
 | validation loss on real-audio frames (fixed seeds) | 1.338 | **1.012** (−24 %) |
 
-Correction: an earlier version of this card reported higher numbers (100 % species, 56 %/89 % counts). Those came from a
-bug: the generator ignored the seed, so the "4 seeds" were identical copies. Fixed at 04:00, all sets regenerated.
-Caveats: counts come from an energy-based call detector (unreliable for long wolf howls); red-deer prompts are heard as
-roe deer (only 75 red-deer training clips). Human listening test: in progress.
+**Real field ambience** (set `pack_v1_amb`): the generated calls laid into call-free stretches of real training
+recordings, at the background level real recordings have (per-file ambience credit in `attribution`). Background
+level / spectral centroid: roe deer real 25 dB / 1.1 kHz, fine-tuned 24 dB / 2.4 kHz, **with ambience 23 dB / 1.2 kHz**;
+wolf real 14 dB / 0.8 kHz, with ambience 15 dB / 0.7 kHz. The calls stay synthetic.
+
+**Birds (scalability test):** sets `ctrl_birds_zs` (zero-shot) and `ctrl_birds6` (one model fine-tuned on deer, wolf,
+Canada goose, jackdaw, hooded crow; 50 min from download to trained model). Goose clearly learned, crow unstable,
+jackdaw not learned; adding birds hurt roe-deer bark counting. Details: GitHub `Files/experiments.md`.
+
+Tempo: numeric intervals are ignored; tempo words ("slow" vs "fast") give 2.05 s vs 1.67 s between barks in a separate
+run. Caveats: counts come from an energy-based call detector (unreliable for long howls and flocks); species are judged
+by one zero-shot model; red-deer prompts are often heard as roe deer. Human listening test: in progress.
 
 ![count adherence, zero-shot]({fig}ctrl_v0s.png)
 ![count adherence, fine-tuned epoch 10]({fig}ctrl_v1e10s.png)
+![background noise, generated vs real]({fig}acoustics_real_vs_gen.png)
 
 ## How it was made
 - Generator: [TangoFlux](https://huggingface.co/declare-lab/TangoFlux) (declare-lab), **non-commercial research license**
