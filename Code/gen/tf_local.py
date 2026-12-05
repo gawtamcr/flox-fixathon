@@ -11,6 +11,21 @@ import os
 from unittest import mock
 
 
+def generate_seeded(tfi, prompt: str, steps: int = 50, duration: float = 10, guidance_scale: float = 4.5, seed: int = 0):
+    """Like TangoFluxInference.generate, but actually uses `seed`.
+
+    Upstream `generate()` never passes a seed to `inference_flow`, which calls torch.manual_seed(seed=0)
+    itself, so every call returns the SAME audio regardless of any seeding done beforehand.
+    """
+    import torch
+
+    with torch.no_grad():
+        latents = tfi.model.inference_flow(prompt, duration=duration, num_inference_steps=steps,
+                                           guidance_scale=guidance_scale, seed=int(seed), disable_progress=True)
+        wave = tfi.vae.decode(latents.transpose(2, 1)).sample.cpu()[0]
+    return wave[:, : int(duration * tfi.vae.config.sampling_rate)]
+
+
 def load_tangoflux(name: str = "declare-lab/TangoFlux", device: str | None = None):
     import torch
     import huggingface_hub

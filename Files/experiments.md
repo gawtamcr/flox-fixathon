@@ -31,9 +31,26 @@ Sets: grey wolf (howl/bark), roe deer (alarm bark), red deer (alarm bark/roar). 
   - **Distance tag:** barely followed, about +2 dB.
 - **Red deer:** prompts are heard as roe deer (species score 0.30). There were only 75 red deer training clips against 780 roe deer.
 
+### ⚠️ Bug found Sat 03:55: all seeds gave identical audio
+- **Cause:** upstream `TangoFluxInference.generate()` never passes a seed. `inference_flow()` then calls `torch.manual_seed(0)` itself, so every "variant" was a byte-identical copy (checked with md5).
+- **Fix:** `Code/gen/tf_local.generate_seeded()` passes the seed through, and `generate.py` now uses it.
+- **Affected:** everything generated before the fix (pack_v0, ctrl_v0, ctrl_v1e10, pack_v1e10_deer).
+  - The per-prompt results stand.
+  - But n was effectively 24 prompts, not 96 clips.
+  - The "variants" in the gallery, the study stimuli and the two early Flox packs were duplicates. The packs are now renamed DO-NOT-SEND.
+- **Re-run:** both baseline grids are regenerated with real seeds (`ctrl_v0s`, `ctrl_v1e10s`).
+- **Variation numbers:** for the duplicated sets the variation metric was 0 by construction. Only seeded sets give meaningful variation numbers.
+
 ### Sweep 1: masked loss × learning rate (Sat 03:30–)
-- **Setup:** `TF_MASKED_LOSS=1`, so the loss covers only frames with real audio, plus 0.5 s (BeVo-style). 6 epochs from the pretrained model. lr ∈ {2e-5, 5e-5, 1e-4}.
-- Results: pending.
+- **Setup:** `TF_MASKED_LOSS=1`, so the loss covers only frames with real audio, plus 0.5 s (BeVo-style). 6 epochs from the pretrained model, warmup 50, linear decay to 0. lr ∈ {2e-5, 5e-5, 1e-4}.
+
+| run | val_masked ↓ | val_full | logged val (masked, noisy) |
+|---|---|---|---|
+| masked, lr 2e-5 | 1.0158 | 0.7976 | 1.129 → 1.057 |
+| masked, lr 5e-5 | pending | | |
+| masked, lr 1e-4 | pending | | |
+
+- **Reading lr 2e-5:** the masked loss equals the unmasked baseline (1.012–1.015), so masking alone doesn't help at this lr. val_full is worse, as expected, because the padding is no longer trained.
 
 ## Inference settings
 - 50 steps, CFG 4.5. Not tuned yet.

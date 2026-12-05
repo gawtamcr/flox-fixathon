@@ -24,7 +24,7 @@ import numpy as np
 import soundfile as sf
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from tf_local import load_tangoflux  # noqa: E402
+from tf_local import generate_seeded, load_tangoflux  # noqa: E402
 
 SR = 44100
 
@@ -67,12 +67,11 @@ def main() -> None:
                 name = f"SYNTHETIC_{slug(r['species'])}_{slug(r['call'])}_{a.tag}_{r['id']}_s{seed}.wav"
                 if (out / name).exists():
                     continue
-                torch.manual_seed(seed)
                 np.random.seed(seed)
                 t0 = time.time()
-                with torch.no_grad():
-                    audio = model.generate(r["prompt"], steps=a.steps, duration=float(r["duration"]),
-                                           guidance_scale=a.cfg)
+                # NOTE: upstream model.generate() ignores seeds (always seed 0) -> identical "variants"
+                audio = generate_seeded(model, r["prompt"], steps=a.steps, duration=float(r["duration"]),
+                                        guidance_scale=a.cfg, seed=seed)
                 y = audio.float().cpu().numpy()
                 if y.ndim == 2:  # (channels, samples) -> mono
                     y = y.mean(axis=0)
