@@ -1,0 +1,7 @@
+id,species,call,prompt,duration,count,interval,distance
+wh1,grey wolf,howl,grey wolf | howl | count: 1 | call length: 2.5 s | distance: near | background: quiet,6.0,1,,near
+wh2,grey wolf,howl,grey wolf | howl | count: 2 | interval: 4.0 s | call length: 2.5 s | distance: near | background: quiet,9.0,2,4.0,near
+wh3,grey wolf,howl,grey wolf | howl | count: 3 | interval: 3.0 s | call length: 2.0 s | distance: near | background: quiet,10.0,3,3.0,near
+wh1f,grey wolf,howl,grey wolf | howl | count: 1 | call length: 2.5 s | distance: far | background: quiet,6.0,1,,far
+wh2f,grey wolf,howl,grey wolf | howl | count: 2 | interval: 4.0 s | call length: 2.5 s | distance: far | background: quiet,9.0,2,4.0,far
+wb3,grey wolf,bark,grey wolf | bark | count: 3 | interval: 1.0 s | call length: 0.4 s | distance: near | background: quiet,5.0,3,1.0,near
