@@ -69,8 +69,10 @@ Measured on 96 generated clips per model, using an **independent** animal-sound 
   - **Adding birds didn't hurt the deer.** The 6-species model sounds *more* like roe deer (56% → 89%) and counts barks as well (±1: 76% → 81%); wolf counting is somewhat worse (96% → 79%). Training twice as long broke deer counting (38%), so multi-species training needs balancing. That's a next step.
 - **Flox pack v2** (`flox_pack_v2.zip`): the same calls, plus a real-ambience version.
 
+**Listening test (Sat 13:45):** with the background level matched inside each pair, listeners picked the real recording only **48%** of the time (26 of 54 pairs, 11 listeners, 3 experts). That's chance: people couldn't tell ours from real. Off-the-shelf AI clips were spotted every time (10/10). Small sample (95% CI 35–61%), so say "couldn't reliably tell", not "indistinguishable". Figure: `Files/figures/listening_test_v2.png`.
+
 **Still pending / not claimed:**
-- Human listening test: can people tell real from generated? Running now. **We need listeners!**
+
 - Red deer still often sounds like roe deer (too little training data).
 - **The real proof is animal behaviour:** a field trial with Flox (protocol below). Not done yet, so don't claim it.
 

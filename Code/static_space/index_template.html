@@ -231,6 +231,7 @@ nav.tabs a[aria-selected="true"]{background:var(--ink);color:var(--bg)}
     <div class="tile"><div class="tv">0 % → 56 %</div><div class="tl">roe deer prompts that an independent animal-sound model hears as roe deer (off-the-shelf model → ours)</div></div>
     <div class="tile"><div class="tv">58 % → 76 %</div><div class="tl">roe deer bark count within ±1 of what the prompt asked for</div></div>
     <div class="tile"><div class="tv">23 vs 25 dB</div><div class="tl">background level with real field ambience vs real recordings (roe deer)</div></div>
+    <div class="tile"><div class="tv">48 %</div><div class="tl">of listeners picked the real recording over ours (11 listeners, 54 pairs; 50 % = can't tell)</div></div>
     <div class="tile"><div class="tv">50 min</div><div class="tl">to add 3 bird species end to end on one GPU; goose and crow learned</div></div>
   </div>
   <div class="cta">
@@ -386,7 +387,7 @@ nav.tabs a[aria-selected="true"]{background:var(--ink);color:var(--bg)}
         <tr><td>Wolf call count: within ±1</td><td class="num">75 %</td><td class="num"><span class="up">96 %</span></td></tr>
         <tr><td>Wolf call count: exact (from the count matrices below)</td><td class="num">46 %</td><td class="num"><span class="down">29 %</span></td></tr>
         <tr><td>Fréchet distance to real roe deer test recordings (BioLingual embeddings; real train vs test = 0.27)</td><td class="num">1.02</td><td class="num"><span class="up">0.55</span></td></tr>
-        <tr><td>Human listening test (real vs generated)</td><td class="num">pending</td><td class="num">pending</td></tr>
+        <tr><td>Human listening test: listeners who picked the real recording (50 % = can't tell)</td><td class="num">100 % (10/10; pilot, background not matched)</td><td class="num"><span class="up">48 %</span> (26/54; 11 listeners, background matched)</td></tr>
       </tbody>
     </table>
   </div>
@@ -398,6 +399,11 @@ nav.tabs a[aria-selected="true"]{background:var(--ink);color:var(--bg)}
     <figure><img src="img/ctrl_v1e10s.png" width="1092" height="494" loading="lazy" alt="Count matrix for fine-tuned TangoFlux on SYNTHETIC audio: roe deer exact 35 percent, within one 76 percent; grey wolf exact 29 percent, within one 96 percent">
       <figcaption>After: fine-tuned, epoch 10. Darker cells on the diagonal line mean the prompt was followed.</figcaption></figure>
   </div>
+
+
+  <h3 class="sub">Can people tell real from AI?</h3>
+  <p class="lead">Listening test with 7 named pairs (roe deer ×2, red deer, wolf, goose, jackdaw, crow), one real held-out recording and one AI clip each, with the background level matched inside each pair. Listeners picked the real recording in <b>48 %</b> of 54 pairs (95 % CI 35–61 %): chance level. Without matching, off-the-shelf AI clips were spotted every time (10/10). Experts did no better (8/18). Even our jackdaw, which the independent checker says we have not learned, fooled listeners (4/10 correct): human ears are not the final judge of species, animals are.</p>
+  <div class="figs one"><figure><img src="img/listening_test_v2.png" loading="lazy" alt="Listening test: off-the-shelf model pilot 100 percent of listeners picked the real recording; our model with matched background 48 percent, chance level; per species roe deer 54, red deer 50, grey wolf 25, Canada goose 71, hooded crow 50, jackdaw 40 percent"><figcaption>Share of listeners who picked the real recording (95 % CI). 50 % means people can't tell. SYNTHETIC = AI-generated.</figcaption></figure></div>
 
   <h3 class="sub">Variation without copying (anti-habituation)</h3>
   <div class="table-wrap">
@@ -421,7 +427,7 @@ nav.tabs a[aria-selected="true"]{background:var(--ink);color:var(--bg)}
     <li><b>Red deer gets confused with roe deer.</b> We had 75 red deer training clips against 780 roe deer clips.</li>
     <li><b>Wolf:</b> a third of generated wolf clips sit unusually close to a training clip (copy risk), and generated wolf barks are rarely recognised as wolf.</li>
     <li><b>Our measurements are automatic.</b> Counts come from a simple energy detector that is unreliable for long howls and noisy clips. Species is judged by one zero-shot model (BioLingual), not by experts.</li>
-    <li><b>Human listening test: results pending.</b> And humans aren't deer: the decisive test is a field trial with Flox (rotating generated variants vs one fixed recording vs control noise, measured as response decay over repeated nights).</li>
+    <li><b>Listening test is small</b> (11 listeners, 54 pairs, 3 experts; 95 % CI 35–61 %), and listeners mostly said they were guessing. AI clips were the ones our checker rated best per species, and each pair had its background level matched, so it tests the call itself. Humans aren't deer: the decisive test is a field trial with Flox (rotating generated variants vs one fixed recording vs control noise, measured as response decay over repeated nights).</li>
     <li><b>Small evaluation set</b> (72 roe deer and 24 wolf clips, about ±6 points). The fine-tuned variants we tried differ from each other mostly within that noise; the gain over zero-shot is the clear effect.</li>
     <li><b>Licences:</b> TangoFlux and most training data are non-commercial, so any client trial is a research pilot.</li>
   </ul>
@@ -451,6 +457,7 @@ nav.tabs a[aria-selected="true"]{background:var(--ink);color:var(--bg)}
     <figure><a href="img/architecture.svg" target="_blank" rel="noopener"><img src="img/architecture.svg" loading="lazy" alt="Architecture diagram"></a><figcaption>Architecture: only the flow transformer is fine-tuned.</figcaption></figure>
     <figure><a href="img/ctrl_v0s.png" target="_blank" rel="noopener"><img src="img/ctrl_v0s.png" loading="lazy" alt="Count matrix, zero-shot TangoFlux, SYNTHETIC audio"></a><figcaption>Count control before: zero-shot TangoFlux.</figcaption></figure>
     <figure><a href="img/ctrl_v1e10s.png" target="_blank" rel="noopener"><img src="img/ctrl_v1e10s.png" loading="lazy" alt="Count matrix, fine-tuned TangoFlux, SYNTHETIC audio"></a><figcaption>Count control after: fine-tuned (deer + wolf).</figcaption></figure>
+    <figure><a href="img/listening_test_v2.png" target="_blank" rel="noopener"><img src="img/listening_test_v2.png" loading="lazy" alt="Listening test results"></a><figcaption>Listening test: listeners picked the real recording 48 % of the time (chance).</figcaption></figure>
     <figure><a href="img/acoustics_real_vs_gen.png" target="_blank" rel="noopener"><img src="img/acoustics_real_vs_gen.png" loading="lazy" alt="Background level and spectrum, generated vs real"></a><figcaption>Background noise: generated vs real recordings.</figcaption></figure>
     <figure><a href="img/ctrl_birds_zs.png" target="_blank" rel="noopener"><img src="img/ctrl_birds_zs.png" loading="lazy" alt="Bird count matrix, zero-shot, SYNTHETIC audio"></a><figcaption>Birds, count control: zero-shot.</figcaption></figure>
     <figure><a href="img/ctrl_birds6e3.png" target="_blank" rel="noopener"><img src="img/ctrl_birds6e3.png" loading="lazy" alt="Bird count matrix, 6-species model, SYNTHETIC audio"></a><figcaption>Birds, count control: our 6-species model.</figcaption></figure>

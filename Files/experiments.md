@@ -183,6 +183,26 @@ fine-tuning vs zero-shot (species 0 → ~56 %, loss −24 %); composed clips hur
 - **Cost:** 50 min wall clock from download to the 6-epoch model. The epoch-3 model was ready after about 25 min (the GPU was shared with the baseline generation for the first 12 min). Roughly 1 GPU-hour in total, including evaluation.
 - **Decision:** the packs and listening test stay on ft1 epoch 10, which is characterised by humans as well. The 6-species epoch-3 model is our best roe-deer model by the automatic metrics and a candidate for the next pack.
 
+## Listening test (v2: 7 named pairs, background matched; analysed Sat 13:45)
+- **Design:**
+  - 7 pairs per listener: roe deer ×2, red deer, wolf, Canada goose, jackdaw, hooded crow, each drawn from a pool of 21 pairs.
+  - Each pair is one held-out real recording and one AI clip. The AI clips are the ones our checker rated best per species: deer and wolf from ft1 e10, birds from the 6-species epoch-3 model.
+  - The AI clip's background is replaced by real ambience from another recording and calibrated to its partner's level (max difference 0.6 dB).
+  - The animal is named on each pair. After 12:43 the answer is revealed after each pair. `Code/study/make_study_v2.py`, `Code/eval/analyze_study.py`, `Code/eval/plot_listening.py`.
+- **Result:** 11 listeners (6 did all 7 pairs; 3 experts), 54 pairs. Listeners picked the real recording in **48 % (26/54), 95 % CI 35–61 %, p = 0.89 vs 50 %**, i.e. chance level.
+  - Listeners who finished all 7 pairs: 52 % (22/42).
+  - Experts 44 % (8/18), others 50 % (18/36).
+  - Reference: v1 pilot, zero-shot clips without background matching, 100 % (10/10, 1 listener).
+- **Per species:** roe deer 54 % (7/13), red deer 50 % (4/8), wolf 25 % (2/8: the AI was picked as real more often), goose 71 % (5/7, the easiest to spot), crow 50 % (4/8), jackdaw 40 % (4/10).
+- **Other checks:**
+  - Confidence: "guessing" in 36 of 52 answers, and "fairly sure" answers were not more accurate (43 %).
+  - Possible learning from the reveal: trials 1–3 44 %, trials 4–7 52%. Sessions with the reveal 52 % vs 36 % without. Both differences are within noise.
+  - Position: A was chosen 39 % of the time, A was real 35 % of the time.
+- **Reading:** with the background matched, people can't tell our calls from real ones at this sample size. We can rule out that listeners spot them reliably (more than ~61 % correct).
+  - Humans aren't species experts: our jackdaw fooled them although BioLingual says it isn't a jackdaw.
+  - So humans are a realism check, not a validity check; the decisive judges are the animals (field trial).
+- **Caveats:** small n; AI clips were the checker's best per species (a best case); short 3–6 s clips at 22 kHz; we can't verify that listeners were independent (team members may be included).
+
 ## Decisions / notes
 - Sat 10:40: no CPU VM. The listening test stays on the GPU VM, which runs the bird test anyway; answers commit to HF every minute. Preference tuning (DPO) dropped for time.
 - Stable Audio Open was not used: its weights are gated behind accepting Stability's terms, which we don't do on the team's behalf. TangoFlux ships the same VAE.

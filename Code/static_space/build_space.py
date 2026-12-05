@@ -303,7 +303,7 @@ if os.path.exists(os.path.join(BR, "page.json")):
 
 # ---------------------------------------------------------------- images
 for f in ["ctrl_v0s.png", "ctrl_v1e10s.png", "acoustics_real_vs_gen.png", "ctrl_birds_zs.png", "ctrl_birds6e3.png",
-          "listening_test_qr.png"]:
+          "listening_test_qr.png", "listening_test_v2.png"]:
     shutil.copy(os.path.join(ROOT, "Files/figures", f), os.path.join(IMG, f))
 shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "architecture.svg"), os.path.join(IMG, "architecture.svg"))
 shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "test.html"), os.path.join(OUT, "test.html"))  # short https link to the listening test

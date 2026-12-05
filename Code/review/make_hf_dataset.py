@@ -30,7 +30,7 @@ SETS = {"pack_v0s": "zero-shot TangoFlux", "ctrl_v0s": "zero-shot TangoFlux", "c
         "pack_v1_amb": "fine-tuned TangoFlux + REAL field ambience (calls synthetic, background real, credited)",
         "birds_results/ctrl_birds_zs": "zero-shot TangoFlux (birds)",
         "birds_results/ctrl_birds6e3": "fine-tuned 6-species TangoFlux, epoch 3 (deer, wolf, goose, jackdaw, crow)"}
-FIGS = ["ctrl_v0s.png", "ctrl_v1e10s.png", "acoustics_real_vs_gen.png", "ctrl_birds_zs.png", "ctrl_birds6e3.png"]
+FIGS = ["ctrl_v0s.png", "ctrl_v1e10s.png", "acoustics_real_vs_gen.png", "ctrl_birds_zs.png", "ctrl_birds6e3.png", "listening_test_v2.png"]
 FIG_URL = "https://huggingface.co/datasets/Gawtam/fixathon/resolve/main/figures/"
 REAL_LICENSES = {"cc0", "cc-by", "cc-by-nc"}
 
@@ -88,11 +88,15 @@ goose 19 → 56 %, crow 44 → 84 %, jackdaw 0 → 0 % (not learned). The same m
 
 Tempo: numeric intervals are ignored; tempo words ("slow" vs "fast") give 2.05 s vs 1.67 s between barks in a separate
 run. Caveats: counts come from an energy-based call detector (unreliable for long howls and flocks); species are judged
-by one zero-shot model; red-deer prompts are often heard as roe deer. Human listening test: in progress.
+by one zero-shot model; red-deer prompts are often heard as roe deer.
+
+**Listening test:** 7 named pairs (deer, wolf, birds), background level matched inside each pair: listeners picked the real
+recording in 48 % of 54 pairs (11 listeners, 95 % CI 35–61 %), i.e. chance; off-the-shelf clips without matching: 10/10 spotted.
 
 ![count adherence, zero-shot]({fig}ctrl_v0s.png)
 ![count adherence, fine-tuned epoch 10]({fig}ctrl_v1e10s.png)
 ![background noise, generated vs real]({fig}acoustics_real_vs_gen.png)
+![listening test]({fig}listening_test_v2.png)
 
 ## How it was made
 - Generator: [TangoFlux](https://huggingface.co/declare-lab/TangoFlux) (declare-lab), **non-commercial research license**
