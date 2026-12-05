@@ -1,0 +1,42 @@
+# data & artifacts
+Dataset/raw/
+Dataset/processed/
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.zip
+*.tar.gz
+checkpoints/
+runs/
+outputs/
+wandb/
+*.ckpt
+*.safetensors
+*.pt
+
+# env & secrets
+.venv/
+.env
+*.env
+.claude/settings.local.json
+
+# python / os
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+
+# never commit data/model artifacts (repo has no LFS)
+Dataset/
+*.npz
+*.npy
+*.bin
+*.pkl
+*.pth
+*.onnx
+*.h5
+*.log
+responses/
+deliveries/

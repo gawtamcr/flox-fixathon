@@ -1,0 +1,22 @@
+id,species,call,prompt,duration,count,interval,distance
+w01,grey wolf,howl,"A single grey wolf howls once, a long mournful howl, close by in a quiet forest at night",8,1,,near
+w02,grey wolf,howl,"A lone wolf howling in the distance across a quiet valley at night",10,,,far
+w03,grey wolf,howl,"A wolf howls twice with a pause in between, in a quiet forest",12,2,,near
+w04,grey wolf,howl,"A wolf howls three times in a row in a quiet forest",15,3,,near
+w05,grey wolf,chorus,"A pack of wolves howling together in chorus, close by",12,,,near
+w06,grey wolf,chorus,"A distant wolf pack chorus howling at night",12,,,far
+w07,grey wolf,bark-howl,"A wolf gives a few sharp barks and then howls",10,,,near
+w08,grey wolf,growl,"A wolf growling and snarling aggressively, close up",6,,,near
+w09,grey wolf,chorus,"Wolves howling and yipping excitedly",10,,,near
+w10,grey wolf,howl,"Wolves howling, getting closer and louder",12,,,approaching
+r01,roe deer,alarm-bark,"A roe deer gives a single loud alarm bark, close by, in a quiet forest",5,1,,near
+r02,roe deer,alarm-bark,"A roe deer barks twice in alarm in a quiet forest",8,2,,near
+r03,roe deer,alarm-bark,"A roe deer barks three times with long pauses between the barks, quiet forest",12,3,slow,near
+r04,roe deer,alarm-bark,"A roe deer barks three times in quick succession",8,3,fast,near
+r05,roe deer,alarm-bark,"A roe deer barking five times, a repeated hoarse alarm call",15,5,,near
+r06,roe deer,alarm-bark,"A distant roe deer barking in a forest at dawn while birds sing",12,,,far
+r07,roe deer,alarm-bark,"A roe deer barking loudly nearby while birds sing at dawn",10,,,near
+r08,roe deer,alarm-bark,"A roe deer barks six times, hoarse dog-like barks, in a quiet field at night",18,6,,near
+d01,red deer,alarm-bark,"A red deer gives a sharp alarm bark in the forest",6,1,,near
+d02,red deer,alarm-bark,"A red deer hind barking in alarm, repeated barks in a forest",10,,,near
+d03,red deer,roar,"A red deer stag roaring during the rut, a deep bellowing roar",10,,,near

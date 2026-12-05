@@ -1,0 +1,27 @@
+# 2-epoch smoke test on 32 train / 16 val entries: checks data loading, loss, save_state, export, generation.
+paths:
+  train_file: "Dataset/processed/tf_data/smoke_train.json"
+  val_file: "Dataset/processed/tf_data/smoke_val.json"
+  test_file: "Dataset/processed/tf_data/smoke_val.json"
+  resume_from_checkpoint: ""
+  output_dir: "../runs/smoke"
+
+training:
+  per_device_batch_size: 8
+  learning_rate: 2e-5
+  gradient_accumulation_steps: 2
+  num_train_epochs: 2
+  num_warmup_steps: 2
+  max_audio_duration: 30
+
+model:
+  num_layers: 6
+  num_single_layers: 18
+  in_channels: 64
+  attention_head_dim: 128
+  joint_attention_dim: 1024
+  num_attention_heads: 8
+  audio_seq_len: 645
+  max_duration: 30
+  uncondition: false
+  text_encoder_name: "google/flan-t5-large"

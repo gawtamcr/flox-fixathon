@@ -1,0 +1,28 @@
+# TangoFlux fine-tune on wolf + deer clips (run from ~/work/Fixathon on the VM).
+# Model section must match ~/work/ckpt/tangoflux_base/config.json (checked by run_finetune.sh).
+paths:
+  train_file: "Dataset/processed/tf_data/train.json"
+  val_file: "Dataset/processed/tf_data/val.json"
+  test_file: "Dataset/processed/tf_data/val.json"
+  resume_from_checkpoint: ""
+  output_dir: "../runs/ft1"
+
+training:
+  per_device_batch_size: 8
+  learning_rate: 2e-5        # BeVo used 1e-5 with batch 64 for 400 epochs; we have far fewer steps
+  gradient_accumulation_steps: 2
+  num_train_epochs: 40
+  num_warmup_steps: 100
+  max_audio_duration: 30     # model works on fixed 30 s latents (audio_seq_len 645); clips are zero-padded
+
+model:
+  num_layers: 6
+  num_single_layers: 18
+  in_channels: 64
+  attention_head_dim: 128
+  joint_attention_dim: 1024
+  num_attention_heads: 8
+  audio_seq_len: 645
+  max_duration: 30
+  uncondition: false
+  text_encoder_name: "google/flan-t5-large"

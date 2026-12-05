@@ -1,0 +1,25 @@
+id,species,call,prompt,duration,count,interval,distance
+rc1_1_near,roe deer,alarm-bark,roe deer | alarm bark | count: 1 | call length: 0.4 s | distance: near | background: quiet,4.0,1,,near
+rc1_1_far,roe deer,alarm-bark,roe deer | alarm bark | count: 1 | call length: 0.4 s | distance: far | background: quiet,4.0,1,,far
+rc2_1_near,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 1.0 s | call length: 0.4 s | distance: near | background: quiet,4.0,2,1.0,near
+rc2_1_far,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 1.0 s | call length: 0.4 s | distance: far | background: quiet,4.0,2,1.0,far
+rc2_2_near,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 2.0 s | call length: 0.4 s | distance: near | background: quiet,4.5,2,2.0,near
+rc2_2_far,roe deer,alarm-bark,roe deer | alarm bark | count: 2 | interval: 2.0 s | call length: 0.4 s | distance: far | background: quiet,4.5,2,2.0,far
+rc3_1_near,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 1.0 s | call length: 0.4 s | distance: near | background: quiet,4.5,3,1.0,near
+rc3_1_far,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 1.0 s | call length: 0.4 s | distance: far | background: quiet,4.5,3,1.0,far
+rc3_2_near,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 2.0 s | call length: 0.4 s | distance: near | background: quiet,6.5,3,2.0,near
+rc3_2_far,roe deer,alarm-bark,roe deer | alarm bark | count: 3 | interval: 2.0 s | call length: 0.4 s | distance: far | background: quiet,6.5,3,2.0,far
+rc4_1_near,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | interval: 1.0 s | call length: 0.4 s | distance: near | background: quiet,5.5,4,1.0,near
+rc4_1_far,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | interval: 1.0 s | call length: 0.4 s | distance: far | background: quiet,5.5,4,1.0,far
+rc4_2_near,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | interval: 2.0 s | call length: 0.4 s | distance: near | background: quiet,8.5,4,2.0,near
+rc4_2_far,roe deer,alarm-bark,roe deer | alarm bark | count: 4 | interval: 2.0 s | call length: 0.4 s | distance: far | background: quiet,8.5,4,2.0,far
+rc5_1_near,roe deer,alarm-bark,roe deer | alarm bark | count: 5 | interval: 1.0 s | call length: 0.4 s | distance: near | background: quiet,6.5,5,1.0,near
+rc5_1_far,roe deer,alarm-bark,roe deer | alarm bark | count: 5 | interval: 1.0 s | call length: 0.4 s | distance: far | background: quiet,6.5,5,1.0,far
+rc5_2_near,roe deer,alarm-bark,roe deer | alarm bark | count: 5 | interval: 2.0 s | call length: 0.4 s | distance: near | background: quiet,10.0,5,2.0,near
+rc5_2_far,roe deer,alarm-bark,roe deer | alarm bark | count: 5 | interval: 2.0 s | call length: 0.4 s | distance: far | background: quiet,10.0,5,2.0,far
+wc1_near,grey wolf,howl,grey wolf | howl | count: 1 | call length: 2.5 s | distance: near | background: quiet,7.0,1,,near
+wc1_far,grey wolf,howl,grey wolf | howl | count: 1 | call length: 2.5 s | distance: far | background: quiet,7.0,1,,far
+wc2_near,grey wolf,howl,grey wolf | howl | count: 2 | call length: 2.5 s | distance: near | background: quiet,10.0,2,,near
+wc2_far,grey wolf,howl,grey wolf | howl | count: 2 | call length: 2.5 s | distance: far | background: quiet,10.0,2,,far
+wc3_near,grey wolf,howl,grey wolf | howl | count: 3 | call length: 2.5 s | distance: near | background: quiet,10.0,3,,near
+wc3_far,grey wolf,howl,grey wolf | howl | count: 3 | call length: 2.5 s | distance: far | background: quiet,10.0,3,,far

@@ -1,0 +1,25 @@
+id,species,call,prompt,duration,count,interval,distance
+rc1_1_near,roe deer,alarm-bark,"A roe deer barks once, close by, in a quiet forest",4.0,1,,near
+rc1_1_far,roe deer,alarm-bark,"A roe deer barks once, far away in the distance, in a quiet forest",4.0,1,,far
+rc2_1_near,roe deer,alarm-bark,"A roe deer barks twice, about 1 second apart, close by, in a quiet forest",4.0,2,1.0,near
+rc2_1_far,roe deer,alarm-bark,"A roe deer barks twice, about 1 second apart, far away in the distance, in a quiet forest",4.0,2,1.0,far
+rc2_2_near,roe deer,alarm-bark,"A roe deer barks twice, about 2 seconds apart, close by, in a quiet forest",4.5,2,2.0,near
+rc2_2_far,roe deer,alarm-bark,"A roe deer barks twice, about 2 seconds apart, far away in the distance, in a quiet forest",4.5,2,2.0,far
+rc3_1_near,roe deer,alarm-bark,"A roe deer barks three times, about 1 second apart, close by, in a quiet forest",4.5,3,1.0,near
+rc3_1_far,roe deer,alarm-bark,"A roe deer barks three times, about 1 second apart, far away in the distance, in a quiet forest",4.5,3,1.0,far
+rc3_2_near,roe deer,alarm-bark,"A roe deer barks three times, about 2 seconds apart, close by, in a quiet forest",6.5,3,2.0,near
+rc3_2_far,roe deer,alarm-bark,"A roe deer barks three times, about 2 seconds apart, far away in the distance, in a quiet forest",6.5,3,2.0,far
+rc4_1_near,roe deer,alarm-bark,"A roe deer barks four times, about 1 second apart, close by, in a quiet forest",5.5,4,1.0,near
+rc4_1_far,roe deer,alarm-bark,"A roe deer barks four times, about 1 second apart, far away in the distance, in a quiet forest",5.5,4,1.0,far
+rc4_2_near,roe deer,alarm-bark,"A roe deer barks four times, about 2 seconds apart, close by, in a quiet forest",8.5,4,2.0,near
+rc4_2_far,roe deer,alarm-bark,"A roe deer barks four times, about 2 seconds apart, far away in the distance, in a quiet forest",8.5,4,2.0,far
+rc5_1_near,roe deer,alarm-bark,"A roe deer barks five times, about 1 second apart, close by, in a quiet forest",6.5,5,1.0,near
+rc5_1_far,roe deer,alarm-bark,"A roe deer barks five times, about 1 second apart, far away in the distance, in a quiet forest",6.5,5,1.0,far
+rc5_2_near,roe deer,alarm-bark,"A roe deer barks five times, about 2 seconds apart, close by, in a quiet forest",10.0,5,2.0,near
+rc5_2_far,roe deer,alarm-bark,"A roe deer barks five times, about 2 seconds apart, far away in the distance, in a quiet forest",10.0,5,2.0,far
+wc1_near,grey wolf,howl,"A wolf howls once, close by",7.0,1,,near
+wc1_far,grey wolf,howl,"A wolf howls once, far away in the distance",7.0,1,,far
+wc2_near,grey wolf,howl,"A wolf howls twice, close by",10.0,2,,near
+wc2_far,grey wolf,howl,"A wolf howls twice, far away in the distance",10.0,2,,far
+wc3_near,grey wolf,howl,"A wolf howls three times, close by",10.0,3,,near
+wc3_far,grey wolf,howl,"A wolf howls three times, far away in the distance",10.0,3,,far

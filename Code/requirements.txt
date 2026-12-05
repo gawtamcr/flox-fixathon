@@ -1,0 +1,17 @@
+# Core env for data prep, analysis and small-scale inference (Mac M-series or Linux GPU box).
+# Model-specific deps (e.g. stable-audio-tools, audiocraft, unsloth) get added once we pick a model.
+numpy
+scipy
+pandas
+matplotlib
+tqdm
+requests
+soundfile
+librosa
+ipykernel
+torch
+torchaudio
+transformers
+datasets
+huggingface_hub
+accelerate

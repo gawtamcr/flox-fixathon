@@ -1,0 +1,43 @@
+# Experiment log: what works best
+
+All numbers are on our own data: train 1,028 clips (99 min), val 126, test 66 (split by iNat observation).
+Sets: grey wolf (howl/bark), roe deer (alarm bark), red deer (alarm bark/roar). Base model: TangoFlux (declare-lab).
+
+**Yardsticks**
+- `val_masked`: fixed-seed flow-matching loss on frames that contain real audio, from `Code/gen/eval_loss.py`. Lower is better. It's comparable across runs. The loss train.py logs is not: it uses random noise and timesteps (±0.02) and is ~80% zero-padding.
+- **Species**: share of generated clips that BioLingual (an independent zero-shot model) hears as the requested species. From `Code/eval/biolingual.py`.
+- **Count**: requested vs detected number of calls on the 24-prompt × 4-seed control grid. From `Code/eval/controllability.py`, an energy detector. It's unreliable for long wolf howls.
+
+## Leaderboard (best first)
+| checkpoint | val_masked ↓ | roe deer species | roe count exact / ±1 | wolf species | notes |
+|---|---|---|---|---|---|
+| ft1 epoch 10 (lr 2e-5, full loss) | 1.012 | 100 % | 56 % / 89 % | 100 % | current best; early deer pack + study v1 come from this |
+| ft1 epoch 6 (`best` by noisy logged val) | 1.015 | – | – | – | |
+| zero-shot TangoFlux | 1.338 | 0 % (dog bark) | 44 % / 67 % | 100 % | baseline |
+
+## Runs
+### ft1: baseline fine-tune (Sat 02:35–03:25, stopped at epoch 13 of 40)
+- **Setup:** lr 2e-5 with linear decay over 40 epochs, warmup 100. Batch 8 × grad-accumulation 2. bf16. Full (unmasked) loss.
+- **Logged val loss:** 1.58 → 1.537 (epoch 6), then flat or noisy at 1.545–1.565.
+- **Fixed-seed val_masked:**
+  - base: 1.338
+  - epoch 6: 1.015
+  - epoch 10: 1.012
+  - So fine-tuning gave −24%, and it plateaued after about epoch 6.
+- **Control grid at epoch 10 vs zero-shot:**
+  - Roe deer species: 0 → 100%.
+  - Roe deer count, exact: 44 → 56%. Within ±1: 67 → 89%. Correlation: 0.57 → 0.76.
+  - **Interval tag not followed:** asking for 1 s or 2 s both give ~1.9 s.
+  - **Distance tag:** barely followed, about +2 dB.
+- **Red deer:** prompts are heard as roe deer (species score 0.30). There were only 75 red deer training clips against 780 roe deer.
+
+### Sweep 1: masked loss × learning rate (Sat 03:30–)
+- **Setup:** `TF_MASKED_LOSS=1`, so the loss covers only frames with real audio, plus 0.5 s (BeVo-style). 6 epochs from the pretrained model. lr ∈ {2e-5, 5e-5, 1e-4}.
+- Results: pending.
+
+## Inference settings
+- 50 steps, CFG 4.5. Not tuned yet.
+
+## Decisions / notes
+- Stable Audio Open was not used: its weights are gated behind accepting Stability's terms, which we don't do on the team's behalf. TangoFlux ships the same VAE.
+- One listening-test session (13 answers, zero-shot-only stimuli) came in before the v1 stimuli went live at 03:30. It's probably a team test. Flag it in the analysis.
