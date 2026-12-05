@@ -27,6 +27,7 @@ HERE = Path(__file__).parent
 STIM = pd.read_csv(HERE / "stimuli" / "stimuli.csv").fillna("") if (HERE / "stimuli" / "stimuli.csv").exists() else pd.DataFrame()
 GAL = pd.read_csv(HERE / "gallery" / "gallery.csv").fillna("") if (HERE / "gallery" / "gallery.csv").exists() else pd.DataFrame()
 N_PAIRS, N_SINGLES = 7, 0
+EXPERT_OPTS = ["🌿 I work with wildlife, animals or bioacoustics (or I'm from Flox)", "🎧 General listener"]
 VERSION = "v2"  # v2: 7 named pairs, background level matched inside each pair (v1 pilot: 10 pairs + 6 singles)
 SLOTS = ["roe deer", "roe deer", "red deer", "grey wolf", "canada goose", "jackdaw", "hooded crow"]
 NAME = {"roe deer": "Roe deer", "red deer": "Red deer", "grey wolf": "Grey wolf", "canada goose": "Canada goose",
@@ -108,6 +109,9 @@ def render(st: dict):
 
 
 def start(expert, consent):
+    if expert not in EXPERT_OPTS:
+        raise gr.Error("Please choose which describes you best.")
+    expert = expert == EXPERT_OPTS[0]
     if not consent:
         raise gr.Error("Please tick the consent box to start.")
     if STIM.empty:
@@ -225,7 +229,7 @@ with gr.Blocks(title="What did the fox say? Listening test") as demo:
                         "and one is AI-generated, with the same background level, so only the animal sound itself differs. "
                         "Pick the real one. "
                         "Anonymous: we store only your answers and a random session id.")
-            expert = gr.Checkbox(label="I work with wildlife / I'm from Flox")
+            expert = gr.Radio(EXPERT_OPTS, label="Which describes you best?")
             consent = gr.Checkbox(label="I agree that my anonymous answers are used in this hackathon project")
             go = gr.Button("Start", variant="primary")
         progress = gr.Markdown()
