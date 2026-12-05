@@ -137,6 +137,52 @@ fine-tuning vs zero-shot (species 0 → ~56 %, loss −24 %); composed clips hur
   - Listening-test condition `v1amb` (10 deer pairs + 4 singles; the held-out wolf pool ran out). Pair sampling is now stratified 3 / 3 / 4 per listener.
   - Prototype page section "Real-sounding background".
 
+## Scalability: birds (Sat 10:44–11:45, `Code/gen/run_birds.sh`, `Code/review/birds_results.py`)
+- **Setup:**
+  - 3 airport / bird-strike species: Canada goose, jackdaw, hooded crow.
+  - 250 iNat recordings each, open licences, ND excluded.
+  - New code: one `SPECIES` line per bird plus bird labels for BioLingual (`--labelset all`; mammal scores keep the default label set, so they stay comparable).
+  - Data: 1,092 clips cut, 935 kept by BioLingual. Train: goose 362, jackdaw 274, crow 149 clips (77 min).
+  - One model fine-tuned from ft1 epoch 10 on mammals + birds (2,182 entries), lr 2e-5, 6 epochs, full loss.
+  - Evaluated at epochs 3 and 6 on a bird grid (3 species × count 1–4 × near/far × 4 seeds = 96) and on the mammal grid (forgetting check).
+  - Zero-shot TangoFlux got plain-English prompts; our models got score tags.
+- **Checker ceiling:** BioLingual hears real recordings as the right species in 85 % (goose), 86 % (jackdaw) and 63 % (crow) of cases.
+
+| species | train clips | heard as species: zero-shot | deer/wolf model (no birds) | 6-sp epoch 3 | 6-sp epoch 6 | real recordings (checker ceiling) | count ±1: zero-shot / e3 / e6 |
+|---|---|---|---|---|---|---|---|
+| canada goose | 362 | 19 % | 3 % | 56 % | 66 % | 85 % | 69 % / 53 % / 62 % |
+| jackdaw | 274 | 0 % | 0 % | 0 % | 12 % | 86 % | 53 % / 78 % / 62 % |
+| hooded crow | 149 | 44 % | 72 % | 84 % | 31 % | 63 % | 47 % / 94 % / 59 % |
+
+| deer/wolf metric (same 96-clip grid) | deer/wolf model (ft1 e10) | 6-sp epoch 3 | 6-sp epoch 6 |
+|---|---|---|---|
+| roe deer heard as roe deer | 56 % | 89 % | 82 % |
+| roe deer count exact | 35 % | 43 % | 8 % |
+| roe deer count ±1 | 76 % | 81 % | 38 % |
+| roe deer count corr | 0.62 | 0.62 | 0.49 |
+| wolf heard as wolf | 100 % | 100 % | 100 % |
+| wolf count ±1 | 96 % | 79 % | 83 % |
+| val_masked on mammal val set | 1.012 | – | 1.006 |
+
+| stage | minutes |
+|---|---|
+| Download 750 recordings from iNaturalist (3 species, open licences) | 8.2 |
+| Find calls, cut clips, compute descriptors | 0.6 |
+| Independent species check (BioLingual) + auto-captions | 0.8 |
+| Fine-tune one 6-species model (6 epochs, 1 H100) | 32.8 |
+| Evaluate (generate 192 clips + score) | 7.4 |
+| **total** | **50** |
+
+- **Reading:**
+  - **Goose is learned:** 19 → 56–66 %.
+  - **Crow is learned at epoch 3** (44 → 84 %, above the checker's real-recording rate), but has fallen to 31 % by epoch 6. With n = 32 per species the SE is about ±9 points, so the swing is real.
+  - **Jackdaw is not learned** (0 → 0–12 %), although real jackdaws score 86 %. Their short, overlapping "chak" calls in flocks may be too hard for the energy detector and captions.
+  - **No forgetting at epoch 3; the deer even improved:** roe species 56 → 89 %, count ±1 76 → 81 %, count correlation equal (0.62). Wolf counting is worse (96 → 79 %).
+  - **Epoch 6 broke roe-deer counting** (±1 38 %, barks spread to ~3.8 s apart). Multi-species training needs balancing or early stopping.
+  - **Confound:** the 6-species model also had 3 more epochs on the mammal data, so its deer gain isn't purely caused by adding birds.
+- **Cost:** 50 min wall clock from download to the 6-epoch model. The epoch-3 model was ready after about 25 min (the GPU was shared with the baseline generation for the first 12 min). Roughly 1 GPU-hour in total, including evaluation.
+- **Decision:** the packs and listening test stay on ft1 epoch 10, which is characterised by humans as well. The 6-species epoch-3 model is our best roe-deer model by the automatic metrics and a candidate for the next pack.
+
 ## Decisions / notes
 - Sat 10:40: no CPU VM. The listening test stays on the GPU VM, which runs the bird test anyway; answers commit to HF every minute. Preference tuning (DPO) dropped for time.
 - Stable Audio Open was not used: its weights are gated behind accepting Stability's terms, which we don't do on the team's behalf. TangoFlux ships the same VAE.

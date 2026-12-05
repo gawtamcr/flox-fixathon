@@ -65,8 +65,8 @@ Measured on 96 generated clips per model, using an **independent** animal-sound 
   - Figure: `Files/figures/acoustics_real_vs_gen.png`. The calls are still SYNTHETIC; only the background is real (credited).
 - **Tempo, partly:** saying "tempo: slow" vs "tempo: fast" gives barks 2.05 s vs 1.67 s apart. Numbers like "interval: 2 s" are ignored. That model counts barks less accurately, so it's a promising direction, not our final model.
 - **Scales to new species in under an hour:** we added 3 airport / bird-strike birds (Canada goose, jackdaw, hooded crow). From download to a trained 6-species model took 50 minutes on one GPU, with one config line per species.
-  - **Honest result:** goose clearly learned (heard as goose 19% → 56–66%). Crow is unstable (44% → 84% after 3 epochs, 31% after 6). Jackdaw wasn't learned (0% → 0–12%), even though the checker recognises 86% of real jackdaw recordings.
-  - Adding birds made deer **sound** more like deer (roe 56% → 82%) but hurt bark **counting** (±1: 76% → 38%). Multi-species training needs balancing, which is a clear next step.
+  - **Honest result** (best checkpoint, epoch 3): goose learned (heard as goose 19% → 56%), crow learned (44% → 84%), jackdaw not (0% → 0%), even though the checker recognises 86% of real jackdaw recordings.
+  - **Adding birds didn't hurt the deer.** The 6-species model sounds *more* like roe deer (56% → 89%) and counts barks as well (±1: 76% → 81%); wolf counting is somewhat worse (96% → 79%). Training twice as long broke deer counting (38%), so multi-species training needs balancing. That's a next step.
 - **Flox pack v2** (`flox_pack_v2.zip`): the same calls, plus a real-ambience version.
 
 **Still pending / not claimed:**

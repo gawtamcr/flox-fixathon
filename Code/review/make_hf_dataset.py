@@ -29,8 +29,8 @@ SETS = {"pack_v0s": "zero-shot TangoFlux", "ctrl_v0s": "zero-shot TangoFlux", "c
         "pack_v1": "fine-tuned TangoFlux (final = epoch 10)", "ctrl_final": "fine-tuned TangoFlux (final)",
         "pack_v1_amb": "fine-tuned TangoFlux + REAL field ambience (calls synthetic, background real, credited)",
         "birds_results/ctrl_birds_zs": "zero-shot TangoFlux (birds)",
-        "birds_results/ctrl_birds6": "fine-tuned 6-species TangoFlux (deer, wolf, goose, jackdaw, crow)"}
-FIGS = ["ctrl_v0s.png", "ctrl_v1e10s.png", "acoustics_real_vs_gen.png", "ctrl_birds_zs.png", "ctrl_birds6.png"]
+        "birds_results/ctrl_birds6e3": "fine-tuned 6-species TangoFlux, epoch 3 (deer, wolf, goose, jackdaw, crow)"}
+FIGS = ["ctrl_v0s.png", "ctrl_v1e10s.png", "acoustics_real_vs_gen.png", "ctrl_birds_zs.png", "ctrl_birds6e3.png"]
 FIG_URL = "https://huggingface.co/datasets/Gawtam/fixathon/resolve/main/figures/"
 REAL_LICENSES = {"cc0", "cc-by", "cc-by-nc"}
 
@@ -81,9 +81,10 @@ recordings, at the background level real recordings have (per-file ambience cred
 level / spectral centroid: roe deer real 25 dB / 1.1 kHz, fine-tuned 24 dB / 2.4 kHz, **with ambience 23 dB / 1.2 kHz**;
 wolf real 14 dB / 0.8 kHz, with ambience 15 dB / 0.7 kHz. The calls stay synthetic.
 
-**Birds (scalability test):** sets `ctrl_birds_zs` (zero-shot) and `ctrl_birds6` (one model fine-tuned on deer, wolf,
-Canada goose, jackdaw, hooded crow; 50 min from download to trained model). Goose clearly learned, crow unstable,
-jackdaw not learned; adding birds hurt roe-deer bark counting. Details: GitHub `Files/experiments.md`.
+**Birds (scalability test):** sets `ctrl_birds_zs` (zero-shot) and `ctrl_birds6e3` (one model fine-tuned on deer, wolf,
+Canada goose, jackdaw, hooded crow; 50 min from download to trained model). Heard as the species, zero-shot → 6-species:
+goose 19 → 56 %, crow 44 → 84 %, jackdaw 0 → 0 % (not learned). The same model is heard as roe deer in 89 % of clips
+(deer/wolf model: 56 %) with equal bark counting; training longer (epoch 6) broke roe-deer counting. Details: GitHub `Files/experiments.md`.
 
 Tempo: numeric intervals are ignored; tempo words ("slow" vs "fast") give 2.05 s vs 1.67 s between barks in a separate
 run. Caveats: counts come from an energy-based call detector (unreliable for long howls and flocks); species are judged

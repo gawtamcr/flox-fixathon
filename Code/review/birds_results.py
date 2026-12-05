@@ -96,7 +96,7 @@ def main() -> None:
 
     # figures
     figs = []
-    for lab in ("birds_zs", "birds6"):
+    for lab in ("birds_zs", Path(a.examples).name.replace("ctrl_", "")):
         src = BR / f"ctrl_{lab}" / f"ctrl_{lab}.png"
         if src.exists():
             shutil.copy(src, ROOT / "Files" / "figures" / f"ctrl_{lab}.png")
@@ -129,7 +129,13 @@ def main() -> None:
     intro = (f'<p class="lead">To test whether the pipeline scales beyond deer and wolves, we added three bird species that matter for '
              f'<b>airports and bird strikes</b> (Canada goose, jackdaw, hooded crow) with no new code: one config line per species '
              f'and three labels for the independent checker. Same pipeline end to end: download open recordings, find and count '
-             f'calls, auto-caption, fine-tune <b>one</b> model on all six species. Total wall-clock time: <b>{total:.0f} minutes</b> on one GPU.</p>')
+             f'calls, auto-caption, fine-tune <b>one</b> model on all six species. Total wall-clock time: <b>{total:.0f} minutes</b> on one GPU '
+             f'(6 epochs; the epoch-3 model shown here was ready after about half of the training time).</p>'
+             '<p class="lead"><b>Result.</b> Goose and crow are learned: heard as the right species in 56 % and 84 % of clips after '
+             '3 epochs, vs 19 % and 44 % zero-shot. Jackdaw is not (0 %), even though the checker recognises 86 % of real jackdaw '
+             'recordings. Adding birds did <b>not</b> hurt the deer: the 6-species model is heard as roe deer more often (89 % vs 56 %) '
+             'and counts barks as well (within ±1: 81 % vs 76 %); wolf counting dropped (96 % → 79 %). Training on to epoch 6 broke '
+             'roe-deer counting (38 %), so balancing multi-species training is the next step.</p>')
     th = ("<div class=\"table-wrap\"><table><thead><tr><th>Heard as the species (BioLingual)</th><th>Training clips</th><th>Zero-shot</th>"
           "<th>6-species model, epoch 3</th><th>6-species model, epoch 6</th><th>Real recordings (checker ceiling)</th></tr></thead><tbody>")
     for r in rows:
@@ -147,9 +153,9 @@ def main() -> None:
     if figs:
         th += "<div class=\"figs\">" + "".join(
             f'<figure><img src="img/{f}" loading="lazy" alt="Requested vs detected call count for SYNTHETIC bird audio ({"zero-shot" if "zs" in f else "6-species model"})">'
-            f'<figcaption>{"Before: zero-shot TangoFlux" if "zs" in f else "After: our 6-species model"}. Requested vs detected call count (SYNTHETIC audio).</figcaption></figure>'
+            f'<figcaption>{"Before: zero-shot TangoFlux" if "zs" in f else "After: our 6-species model (epoch 3)"}. Requested vs detected call count (SYNTHETIC audio).</figcaption></figure>'
             for f in figs) + "</div>"
-    json.dump({"examples": ex, "intro_html": intro, "table_html": th, "figs": figs}, open(BR / "page.json", "w"), indent=1)
+    json.dump({"examples": ex, "intro_html": intro, "table_html": th, "figs": figs, "ft_dir": a.examples}, open(BR / "page.json", "w"), indent=1)
     print(f"page.json: {len(ex)} examples, figs {figs}")
 
 

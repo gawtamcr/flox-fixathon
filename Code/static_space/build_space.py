@@ -266,9 +266,9 @@ if os.path.exists(os.path.join(BR, "page.json")):
     info = json.load(open(os.path.join(BR, "page.json")))
     cells = []
     for b in info["examples"]:
-        zs_dir, ft_dir = os.path.join(BR, "ctrl_birds_zs"), os.path.join(BR, "ctrl_birds6")
+        zs_dir, ft_dir = os.path.join(BR, "ctrl_birds_zs"), os.path.join(BR, info.get("ft_dir", "ctrl_birds6"))
         row = []
-        for d, lab, key in ((zs_dir, "before: zero-shot TangoFlux", "zs"), (ft_dir, "after: our 6-species model", "ft")):
+        for d, lab, key in ((zs_dir, "before: zero-shot TangoFlux", "zs"), (ft_dir, "after: our 6-species model (epoch 3)", "ft")):
             r = b[key]
             dur = prep(os.path.join(d, r["file"]), os.path.join(AUD, r["file"]))
             used.append(dict(file="audio/" + r["file"], kind="SYNTHETIC (AI-generated)", species=b["species"],
