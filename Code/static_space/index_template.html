@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What did the fox say?</title>
+<meta name="description" content="Prompt-controllable, never-repeating synthetic wolf and deer calls for wildlife deterrence. Norrsken Fixathon Stockholm 2026, Physical AI, Flox track C. Clips marked SYNTHETIC are AI-generated.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%8A%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6f4ee; --surface:#ffffff; --surface-2:#fbfaf6; --ink:#1b2220; --muted:#5a6561; --line:#e2ded3;
+  --accent:#b8561a; --accent-soft:#f6e3d3; --code:#efece3;
+  --synth-bg:#f0a93a; --synth-ink:#241603; --real-bg:#2c7a57; --real-ink:#ffffff;
+  --warn-bg:#fff4dc; --warn-line:#f0c56e; --good:#2c7a57; --bad:#a3402a;
+  --radius:14px; --shadow:0 1px 2px rgba(20,30,25,.05),0 4px 16px rgba(20,30,25,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0e1412; --surface:#151d1a; --surface-2:#18211e; --ink:#e8ece9; --muted:#9ba7a2; --line:#27322e;
+    --accent:#f0904a; --accent-soft:#33241a; --code:#1e2824;
+    --synth-bg:#f0a93a; --synth-ink:#241603; --real-bg:#3a9a6f; --real-ink:#06130d;
+    --warn-bg:#2a2210; --warn-line:#7a5d1e; --good:#5cc495; --bad:#ef8a72;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--accent);text-underline-offset:2px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.2;margin:0}
+h2{font-size:1.55rem;margin:0 0 .4rem}
+h3{font-size:1.05rem}
+p{margin:.5rem 0}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+section{padding:40px 0 8px}
+.lead{color:var(--muted);max-width:70ch;margin:.2rem 0 1.2rem}
+
+/* header */
+.top{padding:36px 0 8px}
+.kicker{font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+h1{font-size:clamp(2rem,6vw,3.2rem);letter-spacing:-.02em}
+.pitch{font-size:clamp(1.05rem,2.6vw,1.25rem);max-width:62ch;margin:.7rem 0 1.1rem}
+.banner{display:flex;gap:12px;align-items:flex-start;background:var(--warn-bg);border:1px solid var(--warn-line);
+  border-radius:var(--radius);padding:12px 14px;margin:0 0 18px}
+.banner p{margin:0}
+.banner .small{font-size:.9rem;color:var(--muted);margin-top:2px}
+.hero{margin:0;border-radius:var(--radius);overflow:hidden;background:#0f1a16}
+.hero img{display:block;width:100%;height:auto}
+.hero figcaption{font-size:.85rem;color:#c9d3cf;padding:8px 12px;background:#0f1a16}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:18px 0 0;font-size:.92rem}
+nav.toc a{text-decoration:none;color:var(--muted);border-bottom:1px solid var(--line)}
+nav.toc a:hover{color:var(--accent)}
+
+/* badges */
+.badge{display:inline-block;font:700 .7rem/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;
+  padding:5px 7px;border-radius:6px;white-space:nowrap;vertical-align:middle}
+.badge.synth{background:var(--synth-bg);color:var(--synth-ink)}
+.badge.real{background:var(--real-bg);color:var(--real-ink)}
+
+/* problem */
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.facts li{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
+.facts .big{font-size:1.25rem;font-weight:700;color:var(--accent)}
+.src{font-size:.85rem;color:var(--muted)}
+.insight{margin:16px 0 0;padding:14px 16px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 var(--radius) var(--radius) 0}
+.insight b{font-size:1.1rem}
+
+/* pipeline */
+.pipeline{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;counter-reset:s}
+.pipeline li{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 12px 12px;box-shadow:var(--shadow);counter-increment:s}
+.pipeline li::before{content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;
+  background:var(--accent);color:#fff;font-weight:700;font-size:.8rem;margin-bottom:6px}
+.pipeline b{display:block;margin-bottom:2px}
+.pipeline span{font-size:.88rem;color:var(--muted);display:block}
+.tagbox{margin:16px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.tagline{display:block;background:var(--code);border-radius:8px;padding:10px 12px;font-size:.95rem;overflow-wrap:anywhere}
+
+/* cards and variants */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin:0 0 16px}
+.pc-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:8px}
+.req{font-size:.9rem;color:var(--muted)}
+.req b{color:var(--ink)}
+code.prompt{display:block;background:var(--code);border-radius:8px;padding:8px 10px;font-size:.88rem;overflow-wrap:anywhere;margin:0 0 12px}
+code.prompt.small{font-size:.8rem;margin:6px 0 8px}
+.variants{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.variants.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.variant{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px}
+.vhead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.seed{font-size:.82rem;color:var(--muted)}
+audio{width:100%;height:40px;display:block}
+.meta{display:flex;flex-direction:column;gap:2px;font-size:.82rem;color:var(--muted);margin-top:6px}
+.meta b{color:var(--ink)}
+.sel,.note{font-size:.85rem;color:var(--muted);margin:10px 0 0}
+.note{border-left:3px solid var(--warn-line);padding-left:10px}
+.attr{overflow-wrap:anywhere}
+.real-v{border-color:color-mix(in srgb,var(--real-bg) 45%,var(--line))}
+
+/* before/after */
+.ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.ba .col{display:flex;flex-direction:column;gap:10px}
+.ba h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ba .col p.cap{font-size:.88rem;color:var(--muted);margin:0}
+.pill{font-size:.75rem;font-weight:600;border-radius:999px;padding:2px 9px;border:1px solid var(--line);color:var(--muted)}
+
+/* results */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--surface-2);font-size:.82rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+tbody tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--good);font-weight:700}
+.flat{color:var(--muted);font-weight:600}
+.down{color:var(--bad);font-weight:700}
+.tnote{font-size:.84rem;color:var(--muted);margin:8px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:18px 0 0}
+.figs figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.figs img{display:block;width:100%;height:auto}
+.figs figcaption{font-size:.84rem;color:#4b5552;padding:8px 12px;border-top:1px solid #e6e3da;background:#fbfaf6}
+.limits{display:grid;gap:8px;padding:0;list-style:none;margin:0}
+.limits li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.94rem}
+.limits b{color:var(--ink)}
+h3.sub{margin:26px 0 10px;font-size:1.15rem}
+
+/* links */
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.links a.card{display:block;text-decoration:none;color:var(--ink);margin:0}
+.links a.card:hover{border-color:var(--accent)}
+.links .u{font-size:.85rem;color:var(--accent);overflow-wrap:anywhere}
+.credits{font-size:.92rem;padding-left:1.1rem}
+.credits li{margin:4px 0}
+footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+@media (max-width:520px){
+  section{padding-top:30px}
+  .card{padding:12px}
+  .variants{grid-template-columns:1fr}
+  table{font-size:.82rem}
+  th,td{padding:8px 8px}
+  thead th{font-size:.7rem}
+  td.num{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="kicker">Norrsken Fixathon Stockholm 2026 · Physical AI · Flox track C</div>
+  <h1>What did the fox say?</h1>
+  <p class="pitch">Prompt-controllable, never-repeating animal calls for wildlife deterrence. We fine-tuned a text-to-audio model on open recordings, so a short tag prompt produces a <b>new variant</b> of a wolf, roe deer or red deer call every time.</p>
+
+  <div class="banner" role="note">
+    <span class="badge synth">SYNTHETIC</span>
+    <div>
+      <p><b>Clips marked SYNTHETIC are AI-generated, not recordings of animals.</b></p>
+      <p class="small">Clips marked <span class="badge real">REAL RECORDING</span> are held-out iNaturalist field recordings, credited next to each player. All audio on this page is pre-rendered; nothing is generated live.</p>
+    </div>
+  </div>
+
+  <figure class="hero">
+    <img src="img/hero_spectrogram_SYNTHETIC.jpg" width="1600" height="416" alt="Spectrogram of a synthetic roe deer bark series, labelled SYNTHETIC: generated audio, not a real recording">
+    <figcaption>SYNTHETIC: spectrogram of a generated roe deer bark series (not a real recording).</figcaption>
+  </figure>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#problem">Problem</a><a href="#how">How it works</a><a href="#variants">Same prompt, new sound</a>
+    <a href="#before-after">Before vs after</a><a href="#results">Results &amp; limits</a><a href="#links">Links &amp; credits</a>
+  </nav>
+</header>
+
+<!-- ======================================================= PROBLEM -->
+<section id="problem">
+  <h2>The problem</h2>
+  <p class="lead">Flox steers animals away from roads, rails and airports with sound. Fixed sounds stop working.</p>
+  <ul class="facts">
+    <li><span class="big">72,320 wildlife collisions</span> on Swedish roads in 2025, about 200 a day. <b>69 % involve roe deer</b>, and collisions are up 59 % since 2015.
+      <div class="src">Sources: <a href="https://via.tt.se/pressmeddelande/4558558/rekordmanga-viltolyckor-vildsvin-fortsatter-oka?lang=sv" target="_blank" rel="noopener">NVR via TT, 2026</a> · <a href="https://www.trafa.se/globalassets/statistik/vagtrafik/vagtrafikskador/2025/vagtrafikskador-2025.pdf" target="_blank" rel="noopener">Trafikanalys, Vägtrafikskador 2025</a></div></li>
+    <li><span class="big">Animals habituate.</span> Fallow deer stopped reacting to repeated roadside sounds within 10 nights. Elk and deer habituated to stationary deterrents within 6 weeks, and the same study found that irregular exposure slows habituation.
+      <div class="src">Sources: <a href="https://bioone.org/journals/wildlife-biology/volume-10/issue-2/wlb.2004.011/Effectiveness-of-acoustic-road-markings-in-reducing-deer-vehicle-collisions/10.2981/wlb.2004.011.full" target="_blank" rel="noopener">Ujvári et al. 2004, Wildlife Biology</a> · <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12243069/" target="_blank" rel="noopener">Elk and deer habituation to stationary deterrents, 2025</a> · see also <a href="https://arxiv.org/pdf/2205.11514" target="_blank" rel="noopener">non-habituating configurable deterrent, arXiv 2205.11514</a></div></li>
+    <li><span class="big">A fixed library is what animals learn to ignore</span>, and it can't easily grow: open mammal recordings are scarce. iNaturalist has only 19 research-grade moose observations with sound.
+      <div class="src">Source: our iNaturalist search, Dec 2026.</div></li>
+  </ul>
+  <div class="insight"><b>Same meaning, new sound every time.</b> A generative model can produce endless variants of a species' own signal, steerable by prompt: how many calls, how fast, how near. Flox's question is whether a prompt reliably steers the sound, so we measure it.</div>
+</section>
+
+<!-- ======================================================= HOW -->
+<section id="how">
+  <h2>How it works</h2>
+  <p class="lead">Species: grey wolf (howl, bark), roe deer (alarm bark), red deer (alarm bark, roar).</p>
+  <ol class="pipeline">
+    <li><b>Open recordings</b><span>Open-licensed iNaturalist sound recordings. No-derivatives licences excluded.</span></li>
+    <li><b>Call detection</b><span>Cut into 1,220 call clips: train 1,028 (99 min), val 126, test 66, split by observation.</span></li>
+    <li><b>BioLingual filter</b><span>An independent bioacoustic model checks that each clip is the right species.</span></li>
+    <li><b>Score-tag captions</b><span>Measured from the audio itself: call count, interval, call length, distance, background.</span></li>
+    <li><b>Fine-tuned TangoFlux</b><span>Text-to-audio flow-matching model (declare-lab), fine-tuned 10 epochs on our captions.</span></li>
+    <li><b>Prompt → new variant</b><span>Every random seed gives a different SYNTHETIC clip (50 steps, CFG 4.5).</span></li>
+  </ol>
+  <div class="tagbox">
+    <code class="tagline">roe deer | alarm bark | count: 3 | interval: 2.0 s | distance: near</code>
+    <p><b>Why tags instead of sentences:</b> the units are the animal's own call events (how many, how fast, how long, how near), closer to a musical score than to human words. This is the brief's "tags / musical notes" idea, and it reduces anthropocentric bias in how we describe the calls.</p>
+  </div>
+</section>
+
+<!-- ======================================================= VARIANTS -->
+<section id="variants">
+  <h2>Same prompt, never the same sound</h2>
+  <p class="lead">Each prompt below was rendered with 6 random seeds by the final model (fine-tuned, epoch 10). For each prompt we show the 3 variants that BioLingual, an independent zero-shot model, rated most likely to be the requested species. Nothing else was filtered. Detected call counts come from a simple energy detector and are shown unedited, misses included.</p>
+  {{GALLERY}}
+
+  <h3 class="sub">Real recordings for comparison</h3>
+  <p class="lead">Excerpts of held-out iNaturalist field recordings. The model never trained on these.</p>
+  <div class="variants two">{{REAL_WOLF}}{{REAL_RED}}</div>
+</section>
+
+<!-- ======================================================= BEFORE / AFTER -->
+<section id="before-after">
+  <h2>Before vs after fine-tuning: roe deer</h2>
+  <p class="lead">Same request, same seed (0). Zero-shot TangoFlux was never trained on our tags, so it got the equivalent plain-English prompt. Out of the box it renders "roe deer" as a dog bark; after fine-tuning, the independent model hears roe deer.</p>
+  <div class="ba">
+    <div class="col">
+      <h3>Before <span class="pill">zero-shot TangoFlux</span></h3>
+      <p class="cap">Heard as a dog bark.</p>
+      {{ZERO}}
+    </div>
+    <div class="col">
+      <h3>After <span class="pill">fine-tuned, epoch 10</span></h3>
+      <p class="cap">Heard as roe deer.</p>
+      {{FT}}
+    </div>
+    <div class="col">
+      <h3>Real roe deer <span class="pill">field recordings</span></h3>
+      <p class="cap">Held-out recordings, never used for training.</p>
+      {{REAL_ROE}}
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================= RESULTS -->
+<section id="results">
+  <h2>Results</h2>
+  <p class="lead">Zero-shot TangoFlux vs our final fine-tuned model (epoch 10), measured on a seeded control grid: 24 prompts × 4 seeds = 96 distinct clips (roe deer n = 72, wolf n = 24).</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Metric</th><th>Zero-shot</th><th>Fine-tuned (final)</th></tr></thead>
+      <tbody>
+        <tr><td>Validation loss on real audio (val_masked, lower is better)</td><td class="num">1.338</td><td class="num"><span class="up">1.012</span> (−24 %)</td></tr>
+        <tr><td>Roe deer prompts heard as roe deer (BioLingual)</td><td class="num">0 % (dog bark)</td><td class="num"><span class="up">56 %</span></td></tr>
+        <tr><td>Roe deer bark count: exact</td><td class="num">26 %</td><td class="num"><span class="up">35 %</span></td></tr>
+        <tr><td>Roe deer bark count: within ±1</td><td class="num">58 %</td><td class="num"><span class="up">76 %</span></td></tr>
+        <tr><td>Roe deer count correlation (requested vs detected)</td><td class="num">0.62</td><td class="num"><span class="flat">0.62</span></td></tr>
+        <tr><td>Roe deer interval correlation (requested vs detected)</td><td class="num">−0.17</td><td class="num"><span class="flat">−0.18</span> (not followed)</td></tr>
+        <tr><td>Wolf prompts heard as wolf (BioLingual)</td><td class="num">88 %</td><td class="num"><span class="up">100 %</span></td></tr>
+        <tr><td>Wolf call count: within ±1</td><td class="num">75 %</td><td class="num"><span class="up">96 %</span></td></tr>
+        <tr><td>Wolf call count: exact (from the count matrices below)</td><td class="num">46 %</td><td class="num"><span class="down">29 %</span></td></tr>
+        <tr><td>Fréchet distance to real roe deer test recordings (BioLingual embeddings; real train vs test = 0.27)</td><td class="num">1.02</td><td class="num"><span class="up">0.55</span></td></tr>
+        <tr><td>Human listening test (real vs generated)</td><td class="num">pending</td><td class="num">pending</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tnote">Binomial standard error at n = 72 is about ±6 points. Data: 1,028 training clips (99 min), 126 validation, 66 test, split by iNaturalist observation. Species = share of clips BioLingual hears as the requested species. Count = energy-detector count vs requested count.</p>
+
+  <div class="figs">
+    <figure><img src="img/ctrl_v0s.png" width="1092" height="494" loading="lazy" alt="Count matrix for zero-shot TangoFlux on SYNTHETIC audio: roe deer exact 26 percent, within one 58 percent; grey wolf exact 46 percent, within one 75 percent">
+      <figcaption>Before: zero-shot TangoFlux. Requested vs detected call count (SYNTHETIC audio).</figcaption></figure>
+    <figure><img src="img/ctrl_v1e10s.png" width="1092" height="494" loading="lazy" alt="Count matrix for fine-tuned TangoFlux on SYNTHETIC audio: roe deer exact 35 percent, within one 76 percent; grey wolf exact 29 percent, within one 96 percent">
+      <figcaption>After: fine-tuned, epoch 10. Darker cells on the diagonal line mean the prompt was followed.</figcaption></figure>
+  </div>
+
+  <h3 class="sub">Variation without copying (anti-habituation)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Fine-tuned model, BioLingual embedding distance</th><th>Roe deer</th><th>Grey wolf</th></tr></thead>
+      <tbody>
+        <tr><td>Variation between seeds of one prompt</td><td class="num">0.26</td><td class="num">0.28</td></tr>
+        <tr><td>Reference: two random real recordings of the species</td><td class="num">0.39</td><td class="num">0.48</td></tr>
+        <tr><td>Nearest training clip, generated (median)</td><td class="num">0.18</td><td class="num">0.16</td></tr>
+        <tr><td>Nearest training clip, held-out real recording (median)</td><td class="num">0.16</td><td class="num">0.19</td></tr>
+        <tr><td>Flagged as possible copies (closer than the 5th percentile of real; about 5 % expected)</td><td class="num">3 %</td><td class="num"><span class="down">33 %</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="tnote">Variants of one prompt differ by about two thirds of the spread between real recordings, so they are genuine variants. Generated roe deer calls are no closer to the training set than new real recordings are, so the model is not memorising them. Wolf has a copy risk: it had only about 100 training clips.</p>
+
+  <h3 class="sub">Limitations, stated plainly</h3>
+  <ul class="limits">
+    <li><b>Interval / tempo is not followed yet.</b> Asking for faster or slower call series doesn't change the spacing (correlation −0.18). Training on composed clips with exact interval captions didn't fix it either. A run with tempo words (fast / medium / slow) is in progress; results pending.</li>
+    <li><b>Distance tag is only weakly followed</b> in our early tests.</li>
+    <li><b>Red deer gets confused with roe deer.</b> We had 75 red deer training clips against 780 roe deer clips.</li>
+    <li><b>Wolf:</b> a third of generated wolf clips sit unusually close to a training clip (copy risk), and generated wolf barks are rarely recognised as wolf.</li>
+    <li><b>Our measurements are automatic.</b> Counts come from a simple energy detector that is unreliable for long howls and noisy clips. Species is judged by one zero-shot model (BioLingual), not by experts.</li>
+    <li><b>Human listening test: results pending.</b> And humans aren't deer: the decisive test is a field trial with Flox (rotating generated variants vs one fixed recording vs control noise, measured as response decay over repeated nights).</li>
+    <li><b>Small evaluation set</b> (72 roe deer and 24 wolf clips, about ±6 points). The fine-tuned variants we tried differ from each other mostly within that noise; the gain over zero-shot is the clear effect.</li>
+    <li><b>Licences:</b> TangoFlux and most training data are non-commercial, so any client trial is a research pilot.</li>
+  </ul>
+</section>
+
+<!-- ======================================================= LINKS -->
+<section id="links">
+  <h2>Links &amp; credits</h2>
+  <div class="links">
+    <a class="card" href="https://github.com/gawtamcr/flox-fixathon" target="_blank" rel="noopener"><b>Code (GitHub)</b><div class="u">github.com/gawtamcr/flox-fixathon</div><p class="src">Data pipeline, captioning, fine-tuning and evaluation scripts.</p></a>
+    <a class="card" href="https://huggingface.co/datasets/Gawtam/fixathon" target="_blank" rel="noopener"><b>Sample dataset (Hugging Face)</b><div class="u">huggingface.co/datasets/Gawtam/fixathon</div><p class="src">SYNTHETIC samples (zero-shot and fine-tuned) and held-out real recordings, with prompts, scores and attribution.</p></a>
+    <a class="card" href="clips.csv"><b>Clips on this page</b><div class="u">clips.csv</div><p class="src">Every file: SYNTHETIC or REAL, prompt, seed, model, detected count, classifier score, licence and attribution.</p></a>
+  </div>
+  <h3 class="sub">Credits</h3>
+  <ul class="credits">
+    <li><b>iNaturalist recordists</b> whose open-licensed recordings made this possible. Recordings shown here are credited next to each player.</li>
+    <li><a href="https://www.nps.gov/yell/learn/photosmultimedia/soundlibrary.htm" target="_blank" rel="noopener">NPS Yellowstone Sound Library</a> (National Park Service).</li>
+    <li><a href="https://github.com/declare-lab/TangoFlux" target="_blank" rel="noopener">TangoFlux</a> by declare-lab. Powered by Stability AI. Non-commercial research licence.</li>
+    <li><a href="https://huggingface.co/davidrrobinson/BioLingual" target="_blank" rel="noopener">BioLingual</a> (bioacoustic CLAP model), used as an independent species judge.</li>
+    <li>Inspired by BeVo (<a href="https://arxiv.org/abs/2610.16382" target="_blank" rel="noopener">arXiv 2610.16382</a>).</li>
+  </ul>
+</section>
+
+<footer>
+  <p><b>Responsible use.</b> Every generated file is named <code>SYNTHETIC_*</code> and must never be presented as a real observation. Playing alarm or threat calls to wildlife is a welfare question; it belongs in field trials under Flox's permits, with monitoring.</p>
+  <p>Generated audio and this page: CC BY-NC 4.0, non-commercial research. Real recordings keep their own licences (CC0, CC BY, CC BY-NC) as listed. Static page, no tracking.</p>
+</footer>
+
+</div>
+<script>
+// Only one clip plays at a time, which makes side-by-side comparison easier.
+document.addEventListener('play', function (e) {
+  document.querySelectorAll('audio').forEach(function (a) { if (a !== e.target) a.pause(); });
+}, true);
+</script>
+</body>
+</html>
