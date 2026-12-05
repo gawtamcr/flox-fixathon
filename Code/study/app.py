@@ -120,50 +120,53 @@ def answer(st, choice, conf, realism, animal):
     return (st, *render(st))
 
 
-MODEL_NAME = {"v0": "zero-shot (off-the-shelf)", "v1": "fine-tuned", "v1amb": "fine-tuned + real ambience"}
+COLS = [("zs", "Zero-shot (off-the-shelf)"), ("ft", "Fine-tuned"), ("amb", "Fine-tuned + real ambience")]
 GAL_CSS = """<style>
 .gal{font-size:14px;line-height:1.35}
 .gal .note{margin:0 0 10px;color:#555}
-.gal details{border:1px solid #e3e3e3;border-radius:8px;margin:0 0 10px;padding:6px 10px}
-.gal summary{font-weight:600;cursor:pointer;padding:2px 0}
-.gal table{width:100%;border-collapse:collapse;margin-top:6px}
-.gal td{border-top:1px solid #eee;padding:5px 6px;vertical-align:middle}
-.gal td.p{width:40%;font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#333}
-.gal .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;background:#eef2f7;color:#234;white-space:nowrap}
-.gal .tag.v1{background:#e8f4ec;color:#174}
-.gal .tag.v1amb{background:#fdf1dc;color:#7a4b00}
 .gal .syn{font-size:11px;font-weight:700;color:#b00020;letter-spacing:.03em}
-.gal audio{height:30px;width:190px;vertical-align:middle;margin:2px 4px 2px 0}
+.gal table{width:100%;border-collapse:collapse;margin:0 0 16px}
+.gal th{text-align:left;font-size:12px;font-weight:600;color:#444;padding:6px;border-bottom:2px solid #ddd;background:#fafafa}
+.gal td{border-top:1px solid #eee;padding:4px 6px;vertical-align:middle}
+.gal td.r{white-space:nowrap;font-weight:600;font-size:13px}
+.gal tr.sp td{background:#f3f5f2;font-weight:700;border-top:2px solid #ddd}
+.gal audio{height:28px;width:150px;display:block;margin:2px 0}
+.gal details{margin:6px 0}
+.gal summary{cursor:pointer;font-weight:600}
 .gal img{max-width:100%;height:auto;border:1px solid #eee;border-radius:6px;margin:4px 0}
-@media (max-width:700px){.gal td{display:block;width:auto!important;border-top:none}.gal tr{display:block;border-top:1px solid #eee;padding:4px 0}}
+@media (max-width:760px){.gal audio{width:110px}.gal td.r{white-space:normal}}
 </style>"""
 
 
 def gallery_html() -> str:
-    """One compact table per species: prompt, model tag, the 3 seed variants as plain browser players."""
+    """Same request per row; columns = zero-shot | fine-tuned | fine-tuned + real ambience; 2 seeds per cell."""
     import html as _h
-    if GAL.empty:
+    if GAL.empty or "column" not in GAL:
         return "<p>No gallery files.</p>"
     url = lambda f: "/file=" + str((HERE / "gallery" / f).resolve())
-    out = [GAL_CSS, '<div class="gal"><p class="note"><span class="syn">SYNTHETIC</span> Every clip here is AI-generated '
-           "from the prompt shown; each row has 3 seeds = 3 different variants of the same prompt (the idea behind "
-           "non-repeating deterrents). <b>Please do the listening test first.</b></p>"]
-    aud = GAL[~GAL["file"].str.endswith(".png")].copy()
-    aud["species"] = aud["section"].str.split(" · ").str[0]
+    aud = GAL[GAL["kind"] == "audio"]
+    head = "".join(f"<th>{_h.escape(t)}</th>" for _, t in COLS)
+    body = []
     for sp, g in aud.groupby("species", sort=False):
-        rows = []
-        for (prompt, model), gg in g.groupby(["prompt", "model"], sort=False):
-            players = "".join(f'<audio controls preload="none" src="{url(f)}"></audio>' for f in gg["file"])
-            rows.append(f'<tr><td class="p">{_h.escape(prompt)}</td><td><span class="tag {model}">'
-                        f'{_h.escape(MODEL_NAME.get(model, model))}</span></td><td>{players}</td></tr>')
-        out.append(f"<details open><summary>{_h.escape(sp)} · {len(rows)} prompts</summary><table>{''.join(rows)}</table></details>")
-    figs = GAL[GAL["file"].str.endswith(".png")]
-    if len(figs):
-        imgs = "".join(f'<p><b>{_h.escape(r["prompt"])}</b><br><img loading="lazy" src="{url(r["file"])}" alt="{_h.escape(r["prompt"])} (SYNTHETIC audio analysis)"></p>'
-                       for _, r in figs.iterrows())
-        out.append(f"<details><summary>Figures: controllability and background noise vs real recordings</summary>{imgs}</details>")
-    out.append("</div>")
-    return "".join(out)
+        body.append(f'<tr class="sp"><td colspan="{len(COLS) + 1}">{_h.escape(sp)}</td></tr>')
+        for rid, gg in g.groupby("id", sort=False):
+            cells = []
+            for key, _ in COLS:
+                c = gg[gg["column"] == key].sort_values("seed")
+                tip = _h.escape(c["prompt"].iloc[0]) if len(c) else ""
+                cells.append(f'<td title="prompt: {tip}">' + "".join(
+                    f'<audio controls preload="none" src="{url(f)}"></audio>' for f in c["file"]) + "</td>")
+            body.append(f'<tr><td class="r">{_h.escape(gg["request"].iloc[0])}</td>{"".join(cells)}</tr>')
+    figs = GAL[GAL["kind"] == "figure"]
+    imgs = "".join(f'<p><b>{_h.escape(r["prompt"])}</b><br><img loading="lazy" src="{url(r["file"])}" '
+                   f'alt="{_h.escape(r["prompt"])} (SYNTHETIC audio analysis)"></p>' for _, r in figs.iterrows())
+    return (GAL_CSS + '<div class="gal"><p class="note"><span class="syn">SYNTHETIC</span> Every clip here is AI-generated. '
+            "Each row is one request; the columns are three models given that same request (zero-shot gets it in plain "
+            "English, our fine-tuned model as score tags; hover a cell to see the prompt). Two players per cell = two "
+            "variants (seeds 0 and 1, not cherry-picked). <b>Please do the listening test first.</b></p>"
+            f"<table><thead><tr><th>Request</th>{head}</tr></thead><tbody>{''.join(body)}</tbody></table>"
+            + (f"<details><summary>Figures: count control and background noise vs real recordings</summary>{imgs}</details>" if imgs else "")
+            + "</div>")
 
 
 with gr.Blocks(title="What did the fox say? Listening test") as demo:
