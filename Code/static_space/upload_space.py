@@ -13,6 +13,6 @@ REPO = "Gawtam/fox-prototype"
 token = next(l.split("=", 1)[1].strip() for l in (ROOT / ".env").read_text().splitlines() if l.startswith("HF_TOKEN="))
 assert (OUT / "index.html").exists(), "build first: Code/static_space/build_space.py"
 HfApi(token=token).upload_folder(repo_id=REPO, repo_type="space", folder_path=str(OUT),
-                                 delete_patterns=["audio/*", "img/*", "clips.csv", "test.html"],
+                                 delete_patterns=["audio/*", "img/*", "clips.csv", "test.html", "compose/*", "compose.js"],
                                  commit_message="Update prototype page")
 print(f"uploaded -> https://huggingface.co/spaces/{REPO}  (page: https://gawtam-fox-prototype.static.hf.space)")

@@ -170,6 +170,31 @@ nav.tabs a[aria-selected="true"]{background:var(--ink);color:var(--bg)}
 .gallery-figs figure a{display:block}
 .btab td{vertical-align:top}.btab td.rq{white-space:nowrap;font-weight:600}.btab audio{width:100%;min-width:180px}
 .bm{font-size:.8rem;color:var(--muted);margin-top:2px}
+
+/* composer */
+.comp{padding:16px;display:flex;flex-direction:column;gap:12px}
+.comp-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.comp-lab{font-weight:700;font-size:.9rem;color:var(--muted);min-width:92px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.presets button{font:inherit;font-size:.92rem;padding:7px 13px;border-radius:999px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.presets button:hover,.seg button:hover{border-color:var(--accent)}
+.tap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:150px;border-radius:var(--radius);
+  border:2px dashed var(--accent);background:var(--accent-soft);color:var(--ink);cursor:pointer;user-select:none;touch-action:manipulation;
+  font:inherit;transition:transform .05s}
+.tap:active,.tap.hit{transform:scale(.985);background:var(--accent);color:#fff}
+.tap-big{font-size:2.2rem;font-weight:800;letter-spacing:.08em}
+.tap-small{font-size:.88rem;color:inherit;opacity:.8}
+.timeline{position:relative;height:46px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);overflow:hidden}
+.timeline .tl-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.85rem}
+.timeline .ev{position:absolute;top:9px;height:28px;border-radius:6px;background:var(--accent);opacity:.85}
+.timeline .ph{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);display:none}
+.comp-actions{display:flex;flex-wrap:wrap;gap:8px}
+.comp-actions .btn{cursor:pointer;font:inherit;font-weight:600}
+.comp-actions .btn[disabled],.comp-actions .btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;pointer-events:none}
+.comp-score{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.comp-score code{font-size:.85rem;background:var(--code);padding:4px 8px;border-radius:6px;overflow-wrap:anywhere}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -190,7 +215,7 @@ nav.tabs a[aria-selected="true"]{background:var(--ink);color:var(--bg)}
   </div>
 
 
-  <nav class="tabs" role="tablist" aria-label="Sections"><a href="#overview" role="tab" data-tab="overview" aria-controls="tab-overview">Overview</a><a href="#how" role="tab" data-tab="how" aria-controls="tab-how">How it works</a><a href="#listen" role="tab" data-tab="listen" aria-controls="tab-listen">Listen</a><a href="#results" role="tab" data-tab="results" aria-controls="tab-results">Results</a><a href="#birds" role="tab" data-tab="birds" aria-controls="tab-birds">Birds</a><a href="#resources" role="tab" data-tab="resources" aria-controls="tab-resources">Resources</a></nav>
+  <nav class="tabs" role="tablist" aria-label="Sections"><a href="#overview" role="tab" data-tab="overview" aria-controls="tab-overview">Overview</a><a href="#compose" role="tab" data-tab="compose" aria-controls="tab-compose">Tap to compose</a><a href="#how" role="tab" data-tab="how" aria-controls="tab-how">How it works</a><a href="#listen" role="tab" data-tab="listen" aria-controls="tab-listen">Listen</a><a href="#results" role="tab" data-tab="results" aria-controls="tab-results">Results</a><a href="#birds" role="tab" data-tab="birds" aria-controls="tab-birds">Birds</a><a href="#resources" role="tab" data-tab="resources" aria-controls="tab-resources">Resources</a></nav>
 </header>
 
 <div class="panel" id="tab-overview" role="tabpanel" aria-label="Overview">
@@ -209,7 +234,8 @@ nav.tabs a[aria-selected="true"]{background:var(--ink);color:var(--bg)}
     <div class="tile"><div class="tv">50 min</div><div class="tl">to add 3 bird species end to end on one GPU; goose and crow learned</div></div>
   </div>
   <div class="cta">
-    <a class="btn primary" href="#listen">Listen to the samples</a>
+    <a class="btn primary" href="#compose">Tap to compose</a>
+    <a class="btn" href="#listen">Listen to the samples</a>
     <a class="btn" href="#how">How it works</a>
     <a class="btn" href="#resources">All links &amp; figures</a>
   </div>
@@ -227,6 +253,46 @@ nav.tabs a[aria-selected="true"]{background:var(--ink);color:var(--bg)}
       <div class="src">Source: our iNaturalist search, Dec 2026.</div></li>
   </ul>
   <div class="insight"><b>Same meaning, new sound every time.</b> A generative model can produce endless variants of a species' own signal, steerable by prompt: how many calls, how fast, how near. Flox's question is whether a prompt reliably steers the sound, so we measure it.</div>
+</section>
+</div>
+
+<div class="panel" id="tab-compose" role="tabpanel" aria-label="Tap to compose">
+<section id="compose">
+  <h2>Tap to compose: rhythm in, animal calls out</h2>
+  <p class="lead">Text is a clumsy way to describe an animal call. Here the input is the call's own structure: <b>tap a rhythm</b>, and every tap becomes a <b>different AI-generated call</b> on exactly your beat, in real field ambience. No words needed, and the timing is exact, which text prompts could not control.</p>
+  <div class="comp card">
+    <div class="comp-row">
+      <span class="comp-lab">1 · Animal</span>
+      <div class="seg" id="cmp-species" role="radiogroup" aria-label="Animal"></div>
+    </div>
+    <div class="comp-row">
+      <span class="comp-lab">2 · Rhythm</span>
+      <div class="presets" id="cmp-presets"></div>
+    </div>
+    <button type="button" class="tap" id="cmp-tap" aria-label="Tap pad: tap a rhythm, or press the space bar">
+      <span class="tap-big">TAP</span><span class="tap-small" id="cmp-tap-hint">tap here or press space · each tap = one call</span>
+    </button>
+    <div class="timeline" id="cmp-timeline" aria-hidden="true"><div class="tl-empty">your rhythm appears here</div></div>
+    <div class="comp-row">
+      <span class="comp-lab">3 · Distance</span>
+      <div class="seg" id="cmp-dist" role="radiogroup" aria-label="Distance">
+        <button type="button" data-v="near" aria-pressed="true">near</button><button type="button" data-v="far" aria-pressed="false">far</button>
+      </div>
+    </div>
+    <div class="comp-actions">
+      <button type="button" class="btn primary" id="cmp-play" disabled>▶ Play</button>
+      <button type="button" class="btn" id="cmp-reroll" disabled>🎲 New variants, same rhythm</button>
+      <button type="button" class="btn" id="cmp-clear">Clear</button>
+      <a class="btn" id="cmp-dl" aria-disabled="true">⬇ Download WAV</a>
+    </div>
+    <div class="comp-score"><span class="badge synth">SYNTHETIC</span> <code id="cmp-tags">tap a rhythm to see the score</code></div>
+    <p class="tnote" id="cmp-status" aria-live="polite"></p>
+  </div>
+  <div class="tagbox">
+    <p><b>How it works.</b> Each tap triggers one call cut from our model's generated audio, a different variant every time (14 per animal; deer and wolf from the deer/wolf model, birds from the 6-species model, the ones our independent checker rated most species-like). They are placed exactly on your taps over a real call-free field recording, at the background level real recordings of that animal have. "Far" lowers and muffles the calls. Everything runs in your browser; nothing is generated live.</p>
+    <p><b>Why rhythm.</b> Count and spacing are what change an alarm call's meaning (one bark vs a rapid series), and they were exactly what text prompts failed to control (interval correlation 0.1). A rhythm is a non-verbal, animal-centred "score". Next step: condition the model directly on the tapped rhythm instead of placing calls afterwards. In the field, the same input could come from Flox's sensors instead of a finger: closer and faster animal → faster, more urgent rhythm.</p>
+    <p class="src" id="cmp-credits"></p>
+  </div>
 </section>
 </div>
 
@@ -434,5 +500,6 @@ document.addEventListener('play', function (e) {
   document.querySelectorAll('audio').forEach(function (a) { if (a !== e.target) a.pause(); });
 }, true);
 </script>
+<script src="compose.js"></script>
 </body>
 </html>
