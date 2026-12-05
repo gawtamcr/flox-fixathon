@@ -314,6 +314,10 @@ w, h = im.size
 im = im.resize((1600, round(h * 1600 / w)), Image.LANCZOS)
 im.save(os.path.join(IMG, "hero_spectrogram_SYNTHETIC.jpg"), quality=82, optimize=True, progressive=True)
 
+# ---------------------------------------------------------------- static JSON API (api/v1, CORS-open via HF)
+import runpy
+runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "build_api.py"), run_name="__main__")
+
 # ---------------------------------------------------------------- clips.csv
 with open(os.path.join(OUT, "clips.csv"), "w", newline="") as fh:
     wr = csv.DictWriter(fh, fieldnames=list(used[0].keys()))
