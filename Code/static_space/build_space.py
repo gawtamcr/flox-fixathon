@@ -224,8 +224,81 @@ for sp, clips in REAL.items():
         cells.append(h); real_log.append(info)
     real_html[sp] = "".join(cells)
 
+# ---------------------------------------------------------------- real ambience (pack_v1 vs pack_v1_amb, same clip)
+amb_dir = os.path.join(P, "pack_v1_amb")
+amb = pd.read_csv(os.path.join(amb_dir, "manifest.csv")).merge(
+    pd.read_csv(os.path.join(amb_dir, "biolingual.csv"))[["file", "top1", "target_p"]], on="file")
+AMB = [("rd3", "Roe deer · 3 alarm barks"), ("rd5f", "Roe deer · 5 alarm barks, far"), ("wh2", "Grey wolf · 2 howls")]
+ambient_html = []
+for pid, title in AMB:
+    a_ = amb[amb.id == pid].sort_values("target_p", ascending=False).iloc[0]
+    c_ = pack[pack.file == a_["source_file"]].iloc[0]
+    fn0, _ = synth_entry(c_, pack_dir, "TangoFlux fine-tuned (ft1 epoch 10)")
+    fn1 = a_["file"]
+    dur = prep(os.path.join(amb_dir, fn1), os.path.join(AUD, fn1))
+    used.append(dict(file="audio/" + fn1, kind="SYNTHETIC call + REAL field ambience", species=a_["species"],
+                     prompt=a_["prompt"], seed=int(a_["seed"]), model="fine-tuned + real ambience",
+                     requested_count=req_count(a_["prompt"]) or "", detected_count="",
+                     biolingual_species_p=round(float(a_["target_p"]), 3), biolingual_top_label=a_["top1"],
+                     license=a_["amb_license"], attribution="ambience: " + str(a_["amb_attribution"]),
+                     source_url=a_["amb_obs_url"], duration_s=round(dur, 2)))
+    who = re.sub(r",\s*some rights reserved.*$", "", str(a_["amb_attribution"])).strip()
+    ambient_html.append(f"""
+    <article class="card prompt-card">
+      <header class="pc-head"><h3>{esc(title)}</h3><span class="req">seed {int(a_["seed"])}</span></header>
+      <code class="prompt">{esc(a_["prompt"])}</code>
+      <div class="variants two">
+        <div class="variant"><div class="vhead">{SYN_BADGE}<span class="seed">as generated</span></div>
+          {player(fn0, "SYNTHETIC")}
+          <div class="meta"><span class="heard">{heard_html(c_)}</span></div></div>
+        <div class="variant"><div class="vhead">{SYN_BADGE}<span class="seed">+ real field ambience</span></div>
+          {player(fn1, "SYNTHETIC")}
+          <div class="meta"><span class="heard">BioLingual: <b>{esc(a_["species"])}</b> p&nbsp;=&nbsp;{float(a_["target_p"]):.2f}</span>
+          <span class="attr">ambience: {esc(who)} · {esc(str(a_["amb_license"]).upper())} ·
+          <a href="{esc(str(a_["amb_obs_url"]).replace("http://", "https://"))}" target="_blank" rel="noopener">iNaturalist</a></span></div></div>
+      </div>
+    </article>""")
+
+# ---------------------------------------------------------------- birds (scalability test), only once results exist
+BR = os.path.join(P, "birds_results")
+birds_html = '<p class="lead">Results pending: three airport / bird-strike species are being added end to end right now.</p>'
+if os.path.exists(os.path.join(BR, "page.json")):
+    info = json.load(open(os.path.join(BR, "page.json")))
+    cells = []
+    for b in info["examples"]:
+        zs_dir, ft_dir = os.path.join(BR, "ctrl_birds_zs"), os.path.join(BR, "ctrl_birds6")
+        row = []
+        for d, lab, key in ((zs_dir, "before: zero-shot TangoFlux", "zs"), (ft_dir, "after: our 6-species model", "ft")):
+            r = b[key]
+            dur = prep(os.path.join(d, r["file"]), os.path.join(AUD, r["file"]))
+            used.append(dict(file="audio/" + r["file"], kind="SYNTHETIC (AI-generated)", species=b["species"],
+                             prompt=r["prompt"], seed=int(r["seed"]), model=lab, requested_count=b["count"],
+                             detected_count=r["det_count"], biolingual_species_p=round(r["target_p"], 3),
+                             biolingual_top_label=r["top1"], license="", attribution="", source_url="",
+                             duration_s=round(dur, 2)))
+            row.append(f"""<div class="variant"><div class="vhead">{SYN_BADGE}<span class="seed">{esc(lab)}</span></div>
+              <code class="prompt small">{esc(r["prompt"])}</code>{player(r["file"], "SYNTHETIC")}
+              <div class="meta"><span class="count">requested {b["count"]} · detected calls: <b>{r["det_count"]}</b></span>
+              <span class="heard">BioLingual: <b>{esc(b["species"])}</b> p&nbsp;=&nbsp;{r["target_p"]:.2f}{"" if r["ok"] else " · top label: " + esc(r["top1"].replace("_", " "))}</span></div></div>""")
+        rr = b["real"]
+        dur = prep(os.path.join(BR, "real", rr["file"]), os.path.join(AUD, rr["out"]))
+        used.append(dict(file="audio/" + rr["out"], kind="REAL field recording (excerpt)", species=b["species"], prompt="",
+                         seed="", model="", requested_count="", detected_count=rr["count"], biolingual_species_p="",
+                         biolingual_top_label="", license=rr["license"], attribution=rr["who"], source_url=rr["url"],
+                         duration_s=round(dur, 2)))
+        row.append(f"""<div class="variant real-v"><div class="vhead">{REAL_BADGE}<span class="seed">{esc(b["species"])} · {esc(rr["call"])}</span></div>
+              {player(rr["out"], "REAL")}
+              <div class="meta"><span class="attr">{esc(rr["who"])} · {esc(rr["license"].upper())} ·
+              <a href="{esc(rr["url"])}" target="_blank" rel="noopener">iNaturalist</a></span>
+              <span class="heard">held-out recording, never used for training</span></div></div>""")
+        cells.append(f"""<article class="card prompt-card"><header class="pc-head"><h3>{esc(b["title"])}</h3></header>
+          <div class="variants three">{"".join(row)}</div></article>""")
+    birds_html = info["intro_html"] + "".join(cells) + info["table_html"]
+    for f in info.get("figs", []):
+        shutil.copy(os.path.join(BR, f), os.path.join(IMG, f))
+
 # ---------------------------------------------------------------- images
-for f in ["ctrl_v0s.png", "ctrl_v1e10s.png"]:
+for f in ["ctrl_v0s.png", "ctrl_v1e10s.png", "acoustics_real_vs_gen.png"]:
     shutil.copy(os.path.join(ROOT, "Files/figures", f), os.path.join(IMG, f))
 im = Image.open(os.path.join(ROOT, "Files/figures/title_spectrogram_synthetic.png")).convert("RGB")
 w, h = im.size
@@ -244,7 +317,9 @@ page = (tpl.replace("{{GALLERY}}", "".join(gallery_html))
            .replace("{{FT}}", "".join(ft_cells))
            .replace("{{REAL_ROE}}", real_html["roe deer"])
            .replace("{{REAL_WOLF}}", real_html["grey wolf"])
-           .replace("{{REAL_RED}}", real_html["red deer"]))
+           .replace("{{REAL_RED}}", real_html["red deer"])
+           .replace("{{AMBIENT}}", "".join(ambient_html))
+           .replace("{{BIRDS}}", birds_html))
 assert "{{" not in page
 open(os.path.join(OUT, "index.html"), "w").write(page)
 shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), "README_space.md"), os.path.join(OUT, "README.md"))

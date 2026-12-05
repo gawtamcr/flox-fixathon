@@ -54,7 +54,11 @@ def p(rel: str) -> str:
 
 
 def new_session(expert: bool) -> dict:
-    pairs = STIM[STIM["kind"] == "pair"].sample(frac=1).head(N_PAIRS)
+    P = STIM[STIM["kind"] == "pair"]
+    models = list(dict.fromkeys(P["model"]))  # stratified by condition; the newest condition gets the remainder
+    per = {m: N_PAIRS // len(models) for m in models}
+    per[models[-1]] += N_PAIRS - sum(per.values())
+    pairs = pd.concat([P[P["model"] == m].sample(n=min(per[m], int((P["model"] == m).sum()))) for m in models]).sample(frac=1)
     singles = STIM[STIM["kind"] == "single"].sample(frac=1).head(N_SINGLES)
     trials = []
     for _, r in pairs.iterrows():

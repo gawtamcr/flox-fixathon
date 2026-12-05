@@ -40,7 +40,15 @@ SPECIES = {
                      bout_gap=4.0, family=lambda d: "alarm bark" if d < 0.8 else "roar"),
     "grey wolf": dict(dir="canis_lupus", fmin=150, fmax=3000, thr_db=10, min_dur=0.15, merge_gap=0.30,
                       bout_gap=6.0, family=lambda d: "howl" if d >= 1.0 else "bark"),
+    # scalability test: airport / bird-strike species (adding a taxon = one line each + BioLingual labels)
+    "canada goose": dict(dir="branta_canadensis", fmin=250, fmax=3000, thr_db=10, min_dur=0.06, merge_gap=0.05,
+                         bout_gap=3.0, family=lambda d: "honk" if d < 0.8 else None),
+    "jackdaw": dict(dir="coloeus_monedula", fmin=800, fmax=6000, thr_db=10, min_dur=0.04, merge_gap=0.04,
+                    bout_gap=3.0, family=lambda d: "chak call" if d < 0.5 else None),
+    "hooded crow": dict(dir="corvus_cornix", fmin=400, fmax=4000, thr_db=10, min_dur=0.08, merge_gap=0.06,
+                        bout_gap=3.0, family=lambda d: "caw" if d < 1.0 else None),
 }
+BIRDS = {"canada goose", "jackdaw", "hooded crow"}
 
 
 def windows_for(events: list[dict], total: float, max_len: float, min_len: float, pad: float, bout_gap: float):
@@ -122,7 +130,8 @@ def split_of(obs_id: str) -> str:
 
 
 def background(r) -> str:
-    best = max(("birdsong", r.get("p_birdsong", 0)), ("wind", r.get("p_wind", 0)), ("rain", r.get("p_rain", 0)),
+    bird_p = 0 if r.get("species") in BIRDS else r.get("p_birdsong", 0)  # for birds, "birdsong" is the target itself
+    best = max(("birdsong", bird_p), ("wind", r.get("p_wind", 0)), ("rain", r.get("p_rain", 0)),
                ("insects", r.get("p_insects", 0)), ("traffic", r.get("p_traffic", 0)), key=lambda t: t[1])
     return best[0] if best[1] >= 0.2 else "quiet"
 

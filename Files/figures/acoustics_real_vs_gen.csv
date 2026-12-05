@@ -1,0 +1,11 @@
+species,set,n,peak_to_floor_db,bg_centroid_hz
+roe deer,real recordings,80,24.7,1091.9
+roe deer,zero-shot,72,35.9,532.8
+roe deer,fine-tuned,42,24.1,2380.7
+roe deer,Flox pack v1 (denoised),21,38.1,5398.6
+roe deer,fine-tuned + real ambience,42,23.0,1237.6
+grey wolf,real recordings,29,14.2,776.3
+grey wolf,zero-shot,24,39.3,873.3
+grey wolf,fine-tuned,36,15.8,654.1
+grey wolf,Flox pack v1 (denoised),16,18.8,667.2
+grey wolf,fine-tuned + real ambience,36,15.2,719.0

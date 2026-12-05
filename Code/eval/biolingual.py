@@ -42,6 +42,15 @@ TARGETS = {
     "red deer": {"red_deer_bark", "red_deer_roar"},
 }
 ANIMAL_KEYS = ["wolf_howl", "wolf_growl", "dog_bark", "roe_deer", "red_deer_bark", "red_deer_roar"]
+# bird scalability test: used only with --labelset all, so mammal scores stay comparable with earlier runs
+BIRD_LABELS = {
+    "canada_goose": "Sound of a Canada goose honking",
+    "jackdaw": "Sound of a jackdaw calling",
+    "hooded_crow": "Sound of a crow cawing",
+    "gull": "Sound of a seagull calling",
+}
+TARGETS.update({"canada goose": {"canada_goose"}, "jackdaw": {"jackdaw"}, "hooded crow": {"hooded_crow"}})
+BIRD_KEYS = ["canada_goose", "jackdaw", "hooded_crow", "gull"]
 
 
 def _feat(x):
@@ -95,18 +104,22 @@ def main() -> None:
     ap.add_argument("--emb", default=None, help="optional .npz with embeddings")
     ap.add_argument("--species", default=None, help="target species for all files (else parsed from SYNTHETIC_ name)")
     ap.add_argument("--max-files", type=int, default=0)
+    ap.add_argument("--labelset", default="default", choices=["default", "all"],
+                    help="all = add bird labels (bird scalability test); default keeps mammal scores comparable")
     a = ap.parse_args()
 
     files = sorted(Path(a.dir).rglob("*.wav"))
     if a.max_files:
         files = files[: a.max_files]
     bl = BioLingual()
-    keys = list(LABELS)
-    T = bl.text([LABELS[k] for k in keys])
+    labels = {**LABELS, **BIRD_LABELS} if a.labelset == "all" else LABELS
+    animal_keys = ANIMAL_KEYS + BIRD_KEYS if a.labelset == "all" else ANIMAL_KEYS
+    keys = list(labels)
+    T = bl.text([labels[k] for k in keys])
     waves = [load_wave(f) for f in files]
     A = bl.audio(waves)
     P = (bl.logit_scale() * A @ T.T).softmax(dim=-1).cpu().numpy()
-    animal_idx = [keys.index(k) for k in ANIMAL_KEYS]
+    animal_idx = [keys.index(k) for k in animal_keys]
     rows = []
     for f, p in zip(files, P):
         sp = a.species
@@ -115,8 +128,8 @@ def main() -> None:
         elif sp is None and f.parent.name.replace("_", " ") in TARGETS:
             sp = f.parent.name.replace("_", " ")
         top = keys[int(p.argmax())]
-        top_animal = ANIMAL_KEYS[int(np.argmax(p[animal_idx]))]
-        tgt = TARGETS.get(sp or "", set())
+        top_animal = animal_keys[int(np.argmax(p[animal_idx]))]
+        tgt = {k for k in TARGETS.get(sp or "", set()) if k in keys}
         rows.append({"file": str(f.relative_to(a.dir)), "species": sp, "top1": top, "top1_animal": top_animal,
                      "target_p": float(sum(p[keys.index(k)] for k in tgt)) if tgt else np.nan,
                      "target_top1_animal": top_animal in tgt if tgt else np.nan,

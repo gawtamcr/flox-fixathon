@@ -73,13 +73,16 @@ def main() -> None:
         m = pd.read_csv(Path(folder) / "manifest.csv").merge(pd.read_csv(Path(folder) / "biolingual.csv")[["file", "target_p", "target_top1_animal"]], on="file")
         m["dir"] = folder
         gens[tag] = m
-    stim, att, used_real = [], [], set()
+    stim, att, used_real, used_gen = [], [], set(), set()
     for (sp, call), gcall in CALLS.items():
         rpool = real[(real["species"] == sp) & (real["call"] == call)].sample(frac=1, random_state=0)
         rlist = [r for _, r in rpool.iterrows()]
         for tag, m in gens.items():
             # best-scoring seed per prompt first (zero-shot deer clips stay in, so v0 vs v1 is a fair comparison)
             gpool = m[(m["species"] == sp) & (m["call"] == gcall)].sort_values("target_p", ascending=False)
+            # a derived condition (e.g. v1amb = v1 + real ambience) never reuses a generated clip another condition used
+            base = gpool["source_file"] if "source_file" in gpool else gpool["file"]
+            gpool = gpool[~base.isin(used_gen)]
             need = a.pairs_per_cell + a.singles_per_cell
             first = gpool.drop_duplicates("id")
             gpool = pd.concat([first, gpool.drop(first.index)]).head(need)
@@ -88,6 +91,7 @@ def main() -> None:
                     break
                 r = rlist.pop(0)
                 used_real.add(r["clip"])
+                used_gen.add(g.get("source_file", g["file"]) if "source_file" in g else g["file"])
                 L = min(a.len, float(r["dur_s"]), active_len(Path(g["dir"]) / g["file"]))
                 item = f"{sp.replace(' ', '')}_{tag}_{k}"
                 rf, gf = f"real/{item}.wav", f"synthetic/SYNTHETIC_{item}.wav"
@@ -112,7 +116,7 @@ def main() -> None:
                 y = y[: int(active_len(Path(g["dir"]) / g["file"]) * sr) + int(0.3 * sr)]
                 sf.write(dst, y, sr, subtype="PCM_16")
                 gal.append({"section": f"{g['species']} · model {tag}", "prompt": g["prompt"], "file": g["file"], "model": tag})
-    for fig in sorted((ROOT / "Files" / "figures").glob("ctrl_*.png")):
+    for fig in sorted((ROOT / "Files" / "figures").glob("ctrl_*.png")) + sorted((ROOT / "Files" / "figures").glob("acoustics_*.png")):
         shutil.copy2(fig, out / "gallery" / fig.name)
         gal.append({"section": "Controllability", "prompt": fig.stem, "file": fig.name, "model": ""})
     pd.DataFrame(gal).to_csv(out / "gallery" / "gallery.csv", index=False)

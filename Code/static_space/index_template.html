@@ -237,6 +237,17 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font
   </div>
 </section>
 
+<!-- ======================================================= AMBIENCE -->
+<section id="ambience">
+  <h2>Real-sounding background</h2>
+  <p class="lead">Real field recordings never sit in silence. Measured against held-out recordings, our fine-tuned model already matched the real background <em>level</em>, but its background was hissier (roe deer spectral centroid 2.4 kHz vs 1.1 kHz real). So we gate out the generated hiss where it is measurably wrong and lay the calls into <b>real field ambience</b> (call-free stretches of training recordings, credited per file) at the background level real recordings of that species have. The calls stay SYNTHETIC; only the background is real.</p>
+  {{AMBIENT}}
+  <div class="figs one">
+    <figure><img src="img/acoustics_real_vs_gen.png" width="1800" height="1080" loading="lazy" alt="Background level and spectrum of real recordings vs zero-shot, fine-tuned, denoised and ambience-mixed SYNTHETIC audio. Roe deer: real 25 dB and 1.1 kHz, fine-tuned 24 dB and 2.4 kHz, with ambience 23 dB and 1.2 kHz. Grey wolf: real 14 dB and 0.8 kHz, with ambience 15 dB and 0.7 kHz.">
+      <figcaption>Background level (left) and spectrum (right): fine-tuned + real ambience (yellow) lands on the real recordings (black). Zero-shot and our earlier denoised pack were far too clean. Remaining artefact: a narrow band near 9 kHz in generated deer audio.</figcaption></figure>
+  </div>
+</section>
+
 <!-- ======================================================= RESULTS -->
 <section id="results">
   <h2>Results</h2>
@@ -285,7 +296,7 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font
 
   <h3 class="sub">Limitations, stated plainly</h3>
   <ul class="limits">
-    <li><b>Interval / tempo is not followed yet.</b> Asking for faster or slower call series doesn't change the spacing (correlation −0.18). Training on composed clips with exact interval captions didn't fix it either. A run with tempo words (fast / medium / slow) is in progress; results pending.</li>
+    <li><b>Tempo control is only partial.</b> Numeric intervals ("interval: 2.0 s") are ignored (correlation −0.18), even after training on composed clips with exact interval captions. Tempo <em>words</em> work better: with "tempo: slow" the median gap between barks is 2.05 s vs 1.67 s for "tempo: fast" (correlation 0.35 vs 0.10 before), but that run counts barks less accurately (within ±1: 55 % vs 71 %), so it is not our final model.</li>
     <li><b>Distance tag is only weakly followed</b> in our early tests.</li>
     <li><b>Red deer gets confused with roe deer.</b> We had 75 red deer training clips against 780 roe deer clips.</li>
     <li><b>Wolf:</b> a third of generated wolf clips sit unusually close to a training clip (copy risk), and generated wolf barks are rarely recognised as wolf.</li>
@@ -294,6 +305,12 @@ footer{margin:36px 0 0;padding:20px 0 40px;border-top:1px solid var(--line);font
     <li><b>Small evaluation set</b> (72 roe deer and 24 wolf clips, about ±6 points). The fine-tuned variants we tried differ from each other mostly within that noise; the gain over zero-shot is the clear effect.</li>
     <li><b>Licences:</b> TangoFlux and most training data are non-commercial, so any client trial is a research pilot.</li>
   </ul>
+</section>
+
+<!-- ======================================================= BIRDS -->
+<section id="birds">
+  <h2>Does it scale? Adding birds</h2>
+  {{BIRDS}}
 </section>
 
 <!-- ======================================================= LINKS -->

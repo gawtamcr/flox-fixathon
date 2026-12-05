@@ -91,11 +91,53 @@ fine-tuning vs zero-shot (species 0 → ~56 %, loss −24 %); composed clips hur
 ### D: tempo words instead of numeric intervals (masked, lr 5e-5, 8 ep; started 07:36 UTC)
 - Captions say `tempo: fast | medium | slow` (<1.25 s, 1.25–2.25 s, >2.25 s) instead of `interval: X s`. Data is real + composed.
 - Probe: `prompts_ctrl_tempo.csv`, roe deer 2–4 barks × fast (1.0 s) / slow (2.5 s) × 8 seeds, compared with ft1 epoch 10 on the same prompts.
-- Results: pending.
+- **Result (finished 08:24 UTC), n = 56 per model:**
+
+| | median gap, "fast" | median gap, "slow" | interval corr | count ±1 | count corr | roe species |
+|---|---|---|---|---|---|---|
+| D (tempo words) | 1.67 s | **2.05 s** | **0.35** | 55 % | 0.24 | 57 % |
+| ft1 epoch 10 (numeric interval tags) | 1.70 s | 1.70 s | 0.10 | **71 %** | **0.50** | **68 %** |
+
+- **Reading:** tempo words give the first real signal of tempo control (slow ≈ 0.4 s slower than fast), but count accuracy and species drop. That's not a better trade-off than ft1 for the packs. A future run could combine tempo words with the plain (non-composed) data, since composed clips hurt realism in run C.
 
 ## Inference settings
-- 50 steps, CFG 4.5. Not tuned yet.
+- 50 steps. CFG test on ft1 epoch 10 (control grid, n = 96):
+
+| CFG | roe species | roe count exact / ±1 / corr | wolf species | wolf count ±1 |
+|---|---|---|---|---|
+| 3.0 | 49 % | **43 %** / **85 %** / 0.61 | 96 % | 88 % |
+| **4.5 (used)** | **56 %** | 35 % / 76 % / **0.62** | **100 %** | **96 %** |
+| 7.0 | 53 % | 24 % / 65 % / 0.59 | 100 % | 88 % |
+
+- **Reading:** lower guidance follows the count better but sounds less like the species; higher guidance is worse on both. CFG 4.5 stays.
+
+## Real field ambience (Sat 10:50–11:15, `Code/gen/add_ambience.py`, `Code/eval/acoustics.py`)
+- **Problem measured** (peak-to-floor = loudest 50 ms frame minus 10th-percentile frame; background = quietest 20 % of frames):
+
+| set | roe peak-to-floor | roe bg centroid | wolf peak-to-floor | wolf bg centroid |
+|---|---|---|---|---|
+| real held-out recordings | 24.7 dB | 1.09 kHz | 14.2 dB | 0.78 kHz |
+| zero-shot TangoFlux | 35.9 dB (too clean) | 0.53 kHz | 39.3 dB (too clean) | 0.87 kHz |
+| fine-tuned (pack v1, as generated) | 24.1 dB | 2.38 kHz (hissy) | 15.8 dB | 0.65 kHz |
+| Flox pack v1 `audio/` (our denoising) | 38.1 dB (too clean) | 5.40 kHz | 18.8 dB | 0.67 kHz |
+| **fine-tuned + real ambience** | **23.0 dB** | **1.24 kHz** | **15.2 dB** | **0.72 kHz** |
+
+- **Method:**
+  - Beds come from call-free stretches of ONE train-split recording of the same species (`compose_clips.quiet_stretches` / `bed_from`). Clips with voices or traffic are excluded by BioLingual.
+  - Deer: the generated hiss is gated out first (`make_pack.denoise`). Wolf keeps its background, which was already real-like, and gets ambience under it.
+  - Each clip gets a target level drawn from the real recordings of its species, rank-matched so the set reproduces the real distribution, and the bed gain is calibrated on the mix.
+- **What didn't work first:**
+  - Adding ambience under the generated background left the hiss dominant (centroid 2.4 → 2.2 kHz).
+  - Random targets made the set noisier than real, because clips can only get noisier (the minimum of two distributions).
+  - De-hissing wolf made it cleaner than real.
+- **Species check (BioLingual, p ≥ 0.5):** roe 62 → 64 %, wolf 86 → 92 %, red deer 37 → 37 %. Ambience doesn't hurt recognition.
+- **Remaining artefact:** a narrow band near 8–9 kHz in generated deer audio that real recordings don't have. Real iNat audio is also low-passed near 10 kHz by compression.
+- **Used in:**
+  - Flox pack v2 (`audio_ambient/`, 47 clips, 36 credited ambience sources).
+  - Listening-test condition `v1amb` (10 deer pairs + 4 singles; the held-out wolf pool ran out). Pair sampling is now stratified 3 / 3 / 4 per listener.
+  - Prototype page section "Real-sounding background".
 
 ## Decisions / notes
+- Sat 10:40: no CPU VM. The listening test stays on the GPU VM, which runs the bird test anyway; answers commit to HF every minute. Preference tuning (DPO) dropped for time.
 - Stable Audio Open was not used: its weights are gated behind accepting Stability's terms, which we don't do on the team's behalf. TangoFlux ships the same VAE.
 - One listening-test session (13 answers, zero-shot-only stimuli) came in before the v1 stimuli went live at 03:30. It's probably a team test. Flag it in the analysis.
