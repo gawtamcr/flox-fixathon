@@ -81,25 +81,30 @@ def new_session(expert: bool) -> dict:
 
 
 def render(st: dict):
-    """Return updates for: intro, pair_box, single_box, done_box, progress, A, B, single_audio, choice, conf, realism, animal."""
+    """Updates for: intro, pair_box, single_box, done_box, progress, A, B, single_audio, choice, conf, realism, animal,
+    feedback, next_button. Shows the current trial with answers unlocked and the feedback hidden."""
     n = len(st["trials"])
+    hide_fb = gr.update(visible=False, value="")
     if st["i"] >= n:
         npairs = sum(t["kind"] == "pair" for t in st["trials"])
         msg = (f"### Thank you! 🦊\nYou picked the real recording in **{st['correct']} of {npairs}** pairs. "
                "50% would mean the AI sounds are indistinguishable from real recordings for human ears.\n\n"
                "*All AI-generated clips in this study are synthetic and are never presented as real observations.*")
         return (gr.update(visible=False), gr.update(visible=False), gr.update(visible=False), gr.update(visible=True, value=msg),
-                "", None, None, None, None, None, None, None)
+                "", None, None, None, None, None, None, None, hide_fb, gr.update(visible=False))
     t = st["trials"][st["i"]]
     prog = f"**Clip {st['i'] + 1} / {n}**"
+    btn = gr.update(value="Check answer", visible=True)
     if t["kind"] == "pair":
         name = NAME.get(t["species"], t["species"])
         prog = (f"### {name}\n**Pair {st['i'] + 1} of {n}.** Both clips are a {name.lower()}: one is a real field recording, "
                 f"one is AI-generated, with the same background level. Which one is the real recording?")
         return (gr.update(visible=False), gr.update(visible=True), gr.update(visible=False), gr.update(visible=False),
-                prog, p(t["A"]), p(t["B"]), None, None, None, None, None)
+                prog, gr.update(value=p(t["A"]), label="A"), gr.update(value=p(t["B"]), label="B"), None,
+                gr.update(value=None, interactive=True), gr.update(value=None, interactive=True), None, None, hide_fb, btn)
     return (gr.update(visible=False), gr.update(visible=False), gr.update(visible=True), gr.update(visible=False),
-            prog, None, None, p(t["file"]), None, None, None, None)
+            prog, None, None, p(t["file"]), None, None, gr.update(value=None, interactive=True),
+            gr.update(value=None, interactive=True), hide_fb, btn)
 
 
 def start(expert, consent):
@@ -112,22 +117,43 @@ def start(expert, consent):
 
 
 def answer(st, choice, conf, realism, animal):
+    """First click: save the answer and reveal which clip was real (players relabelled, so people can replay both).
+    Second click: next trial."""
+    if st.get("revealed"):
+        st["revealed"] = False
+        st["i"] += 1
+        return (st, *render(st))
     t = st["trials"][st["i"]]
     row = {"sid": st["sid"], "expert": st["expert"], "trial": st["i"], "kind": t["kind"], "item_id": t["item_id"],
            "species": t["species"], "model": t["model"], "ts": time.time(), "version": VERSION}
+    keep = gr.update()
+    last = st["i"] + 1 >= len(st["trials"])
+    btn = gr.update(value="See your score" if last else "Next pair →")
     if t["kind"] == "pair":
         if choice not in ("A", "B"):
             raise gr.Error("Pick A or B.")
         ok = choice == t["real_is"]
         st["correct"] += int(ok)
         row.update({"choice": choice, "real_is": t["real_is"], "correct": ok, "confidence": conf})
-    else:
-        if realism is None or animal is None:
-            raise gr.Error("Rate realism and pick an animal.")
-        row.update({"is_real": t["is_real"], "realism": int(realism), "animal": animal})
+        save(row)
+        st["revealed"] = True
+        real, fake = t["real_is"], ("B" if t["real_is"] == "A" else "A")
+        name = NAME.get(t["species"], t["species"]).lower()
+        msg = (f"### ✅ Correct! **{real}** was the real {name}." if ok else
+               f"### ❌ Not this time: **{real}** was the real {name}, **{fake}** was AI-generated.")
+        msg += f"\nReplay both to hear the difference. Score so far: **{st['correct']} / {st['i'] + 1}**"
+        lab = {real: f"{real} · ✅ REAL recording", fake: f"{fake} · 🤖 AI-generated (SYNTHETIC)"}
+        return (st, keep, keep, keep, keep, keep, gr.update(label=lab["A"]), gr.update(label=lab["B"]), keep,
+                gr.update(interactive=False), gr.update(interactive=False), keep, keep,
+                gr.update(visible=True, value=msg), btn)
+    if realism is None or animal is None:
+        raise gr.Error("Rate realism and pick an animal.")
+    row.update({"is_real": t["is_real"], "realism": int(realism), "animal": animal})
     save(row)
-    st["i"] += 1
-    return (st, *render(st))
+    st["revealed"] = True
+    msg = "### This clip was a ✅ REAL recording." if t["is_real"] else "### This clip was 🤖 AI-generated (SYNTHETIC)."
+    return (st, keep, keep, keep, keep, keep, keep, keep, keep, keep, keep, gr.update(interactive=False),
+            gr.update(interactive=False), gr.update(visible=True, value=msg), btn)
 
 
 COLS = [("zs", "Zero-shot (off-the-shelf)"), ("ft", "Fine-tuned"), ("amb", "Fine-tuned + real ambience")]
@@ -213,9 +239,10 @@ with gr.Blocks(title="What did the fox say? Listening test") as demo:
             S = gr.Audio(label="Clip", type="filepath", interactive=False)
             realism = gr.Radio([1, 2, 3, 4, 5], label="How realistic? (1 = clearly fake, 5 = clearly real)")
             animal = gr.Radio(ANIMALS, label="Which animal is this?")
-        nxt = gr.Button("Next", variant="primary")
+        fb = gr.Markdown(visible=False)
+        nxt = gr.Button("Check answer", variant="primary", visible=False)
         done = gr.Markdown(visible=False)
-        outs = [st, intro, pair_box, single_box, done, progress, A, B, S, choice, conf, realism, animal]
+        outs = [st, intro, pair_box, single_box, done, progress, A, B, S, choice, conf, realism, animal, fb, nxt]
         go.click(start, [expert, consent], outs)
         nxt.click(answer, [st, choice, conf, realism, animal], outs)
     with gr.Tab("Gallery (synthetic samples)"):
