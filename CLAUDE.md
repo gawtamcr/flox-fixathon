@@ -66,6 +66,8 @@ TangoFlux weights are non-commercial research only. All generated files are name
 ### Sharing / listening test
 - Public sample gallery (HF dataset viewer): https://huggingface.co/datasets/Gawtam/fixathon, built by `Code/review/make_hf_dataset.py --upload`.
 - Listening test: HF Gradio Spaces need PRO, so the same app (`Code/study/app.py`, gradio 4.44.1 with pydantic 2.10.6 / fastapi 0.112.4 pinned) runs on the VM in tmux `study` at http://195.242.10.214:7860 (QR: `Files/figures/listening_test_qr.png`). Answers go to the private dataset `Gawtam/fixathon-responses` (CommitScheduler, ~1 min). Token on the VM: `~/work/.hf_env` (chmod 600). Gradio share links are broken in 4.44 (tunnel API changed).
+- Jury prototype page (static HF Space, no server): https://gawtam-fox-prototype.static.hf.space, built by `Code/static_space/build_space.py`.
+- Deck draft: `Files/deck/what_did_the_fox_say.pptx` (build script `Code/deck/build_deck.js`, pptxgenjs).
 - Local review page: `python -I Code/review/make_review.py` → `Dataset/processed/review/index.html`.
 
 Ideas and decisions live in [Files/ideas.md](Files/ideas.md). Roe deer controllability analysis: [Files/feasibility_roe_deer.md](Files/feasibility_roe_deer.md). Prior work (BeVo, TangoFlux, evaluators) and moose/bear data: [Files/related_work.md](Files/related_work.md). Current plan: [Files/plan_overnight.md](Files/plan_overnight.md).

@@ -115,7 +115,8 @@ Licensing caveat: the base model and most training data are **non-commercial**. 
 - All generated clips with prompts: https://huggingface.co/datasets/Gawtam/fixathon (audio players in the browser)
 - Flox pack (best clips): `Dataset/processed/deliveries/flox_pack_v1.zip` (ask Gawtam)
 - Code and docs: https://github.com/gawtamcr/flox-fixathon
-- A static prototype page and a draft .pptx deck are being built; links to follow.
+- **Prototype page (for the jury, stays online):** https://gawtam-fox-prototype.static.hf.space
+- Draft deck: `Files/deck/what_did_the_fox_say.pptx` (import into Google Slides)
 
 ## 12. Open questions for you to decide
 1. Lead the pitch with **Flox-as-customer** (B2B deterrence) or the broader **"AI that speaks animal"** platform story?
