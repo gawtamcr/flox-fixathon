@@ -55,6 +55,22 @@ Sets: grey wolf (howl/bark), roe deer (alarm bark), red deer (alarm bark/roar). 
 
 - **Reading lr 2e-5:** the masked loss equals the unmasked baseline (1.012–1.015), so masking alone doesn't help at this lr. val_full is worse, as expected, because the padding is no longer trained.
 
+
+### Variation / copying / realism distance (BioLingual embeddings, seeded grids; `Code/eval/diversity.py`)
+| | zero-shot v0s roe | v1e10s roe | zero-shot v0s wolf | v1e10s wolf |
+|---|---|---|---|---|
+| variation between seeds of one prompt (cosine dist.) | 0.33 | 0.26 | 0.25 | 0.28 |
+| reference: two random real recordings of the species | 0.39 | 0.39 | 0.48 | 0.48 |
+| nearest training clip, generated (median) | 0.33 | 0.18 | 0.18 | 0.16 |
+| nearest training clip, held-out real (median) | 0.16 | 0.16 | 0.19 | 0.19 |
+| share of generated closer than p5 of real (copy flag; ~5 % expected) | 0 % | 3 % | 21 % | 33 % |
+| Fréchet distance gen vs real test (reference real train vs test) | 1.02 (0.27) | **0.55** (0.27) | 0.75 (0.58) | 0.71 (0.58) |
+- **Reading:**
+  - Fine-tuned variants differ from each other by about 2/3 of the real-vs-real spread, so they are genuine variants (anti-habituation).
+  - Roe deer is no closer to the training set than new real recordings are, so it isn't memorising.
+  - **Wolf has a copy risk:** 33% of clips are flagged, from only ~100 wolf training clips.
+  - Roe deer moved much closer to the real distribution.
+
 ## Inference settings
 - 50 steps, CFG 4.5. Not tuned yet.
 
