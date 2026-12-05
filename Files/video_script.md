@@ -10,7 +10,7 @@ Target about 130 spoken words. Screen recording uses the gallery or review page 
 | 7–15 s | The same fixed sound repeating, with "habituation" over it | "Play the same recording every night, and deer learn to ignore it." |
 | 15–27 s | Typing a prompt `roe deer \| alarm bark \| count: 3 \| distance: near`, then a spectrogram and audio (SYNTHETIC) | "So we taught a text-to-audio model the animals' own calls, from open field recordings. You write what you want: species, how many barks, how near." |
 | 27–35 s | Same prompt, 3 different seeds playing one after another (SYNTHETIC) | "And it never sounds exactly the same twice." |
-| 35–47 s | Count matrix (zero-shot vs fine-tuned) and the listening-test bar chart | "We measured it. Before fine-tuning, the model barked like a dog. After, an independent model hears roe deer every time, the bark count follows the prompt, and [N] listeners rated the realism." |
+| 35–47 s | Count matrix (zero-shot vs fine-tuned) and the listening-test bar chart | "We measured it. Before fine-tuning, the model barked like a dog. After, an independent model hears roe deer in most clips, and the bark count roughly follows the prompt, and [N] listeners rated the realism." |
 | 47–57 s | Flox device or photo, then the field-trial protocol | "Next: field trials with Flox, rotating variants against habituation, and moose and boar from Flox's own recordings." |
 | 57–60 s | Links: GitHub · HF gallery | "What did the fox say? Whatever we need it to, as long as it's honestly labelled synthetic." |
 

@@ -20,12 +20,10 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 P = ROOT / "Dataset" / "processed"
 OUT = P / "review"
-SETS = [("pack_v0", "Pack v0: zero-shot TangoFlux (natural-language prompts)"),
-        ("pack_v1", "Pack v1: fine-tuned TangoFlux"),
-        ("ctrl_v0", "Controllability grid: zero-shot (natural-language prompts)"),
-        ("ctrl_v1e10", "Controllability grid: fine-tuned, epoch 10 checkpoint (score-tag prompts)"),
-        ("pack_v1e10_deer", "Early deer pack: fine-tuned, epoch 10 (roe + red deer, score-tag prompts)"),
-        ("ctrl_v1", "Controllability grid: fine-tuned (score-tag prompts)")]
+SETS = [("ctrl_v0s", "Controllability grid: zero-shot (natural-language prompts, 4 real seeds)"),
+        ("ctrl_v1e10s", "Controllability grid: fine-tuned epoch 10 (score-tag prompts, 4 real seeds)"),
+        ("ctrl_final", "Controllability grid: final fine-tuned model"),
+        ("pack_v1", "Pack v1: final fine-tuned model")]
 CALLS = [("grey wolf", "howl"), ("grey wolf", "bark"), ("roe deer", "alarm bark"), ("red deer", "alarm bark"), ("red deer", "roar")]
 LABEL = {"wolf_howl": "wolf howl", "wolf_growl": "wolf growl", "dog_bark": "dog bark", "roe_deer": "roe deer",
          "red_deer_bark": "red deer bark", "red_deer_roar": "red deer roar", "birdsong": "birdsong", "human": "human",

@@ -8,12 +8,15 @@ Sets: grey wolf (howl/bark), roe deer (alarm bark), red deer (alarm bark/roar). 
 - **Species**: share of generated clips that BioLingual (an independent zero-shot model) hears as the requested species. From `Code/eval/biolingual.py`.
 - **Count**: requested vs detected number of calls on the 24-prompt × 4-seed control grid. From `Code/eval/controllability.py`, an energy detector. It's unreliable for long wolf howls.
 
-## Leaderboard (best first)
-| checkpoint | val_masked ↓ | roe deer species | roe count exact / ±1 | wolf species | notes |
-|---|---|---|---|---|---|
-| ft1 epoch 10 (lr 2e-5, full loss) | 1.012 | 100 % | 56 % / 89 % | 100 % | current best; early deer pack + study v1 come from this |
-| ft1 epoch 6 (`best` by noisy logged val) | 1.015 | – | – | – | |
-| zero-shot TangoFlux | 1.338 | 0 % (dog bark) | 44 % / 67 % | 100 % | baseline |
+## Leaderboard (best first; control metrics from seeded grids, 96 distinct clips per model)
+| checkpoint | val_masked ↓ | roe species | roe count exact / ±1 / corr | roe interval corr | wolf species | wolf count ±1 |
+|---|---|---|---|---|---|---|
+| ft1 epoch 10 (lr 2e-5, full loss) | 1.012 | 56 % | 35 % / 76 % / 0.62 | −0.18 | 100 % | 96 % |
+| sweep masked lr 2e-5 (6 ep) | 1.016 | – | – | – | – | – |
+| ft1 epoch 6 | 1.015 | – | – | – | – | – |
+| zero-shot TangoFlux | 1.338 | 0 % (dog bark) | 26 % / 58 % / 0.62 | −0.17 | 88 % | 75 % |
+
+(Earlier numbers, 100 % roe species and 56 %/89 % counts, came from the duplicate-seed bug below and are void.)
 
 ## Runs
 ### ft1: baseline fine-tune (Sat 02:35–03:25, stopped at epoch 13 of 40)

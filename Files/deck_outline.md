@@ -45,7 +45,7 @@ Each slide gets one message. Numbers marked **[final]** get updated from `Files/
 
 | metric | zero-shot | fine-tuned **[final]** |
 |---|---|---|
-| species heard as roe deer | 0% (dog barks) | 100% |
+| species heard as roe deer | 0% (dog barks) | 56% (epoch 10) [final] |
 | bark count within ±1 | [final] | [final] |
 | interval followed | no | [final: composed-clip run] |
 

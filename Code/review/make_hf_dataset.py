@@ -25,10 +25,9 @@ import soundfile as sf
 ROOT = Path(__file__).resolve().parents[2]
 P = ROOT / "Dataset" / "processed"
 REPO = "Gawtam/fixathon"
-SETS = {"pack_v0": "zero-shot TangoFlux", "ctrl_v0": "zero-shot TangoFlux",
-        "ctrl_v1e10": "fine-tuned TangoFlux (epoch 10)", "pack_v1e10_deer": "fine-tuned TangoFlux (epoch 10)",
-        "pack_v1": "fine-tuned TangoFlux", "ctrl_v1": "fine-tuned TangoFlux"}
-FIGS = ["ctrl_v0.png", "ctrl_v1e10.png"]
+SETS = {"ctrl_v0s": "zero-shot TangoFlux", "ctrl_v1e10s": "fine-tuned TangoFlux (epoch 10)",
+        "pack_v1": "fine-tuned TangoFlux (final)", "ctrl_final": "fine-tuned TangoFlux (final)"}
+FIGS = ["ctrl_v0s.png", "ctrl_v1e10s.png"]
 FIG_URL = "https://huggingface.co/datasets/Gawtam/fixathon/resolve/main/figures/"
 REAL_LICENSES = {"cc0", "cc-by", "cc-by-nc"}
 
@@ -64,23 +63,25 @@ generation for wildlife deterrence. Idea: animals habituate to repeated predator
 | `detected_calls` | calls detected in the audio by our energy detector (for count adherence) |
 | `license`, `attribution`, `source_url` | for real recordings (iNaturalist) |
 
-## Results so far (Sat 5 Dec, 03:40; preliminary)
-Same 24-prompt control grid × 4 seeds for both models (roe deer: requested 1–5 barks; wolf: 1–3 howls).
+## Results so far (Sat 5 Dec, 04:00; preliminary)
+Same 24-prompt control grid × 4 seeds (96 distinct clips per model; roe deer: requested 1–5 barks; wolf: 1–3 howls).
 
 | | zero-shot TangoFlux (v0) | fine-tuned, epoch 10 (v1e10) |
 |---|---|---|
-| roe-deer prompts heard as **roe deer** by BioLingual | **0 %** (heard as dog bark) | **100 %** (72/72) |
-| roe-deer bark count: exact / within ±1 | 44 % / 67 % | **56 % / 89 %** |
-| roe-deer count correlation (requested vs detected) | 0.57 | **0.76** |
-| wolf prompts heard as wolf | 100 % | 100 % |
-| bark interval / distance tags followed | no / no | no / barely |
+| roe-deer prompts heard as **roe deer** by BioLingual | **0 %** (heard as dog bark) | **56 %** |
+| roe-deer bark count: exact / within ±1 | 26 % / 58 % | 35 % / 76 % |
+| roe-deer count correlation (requested vs detected) | 0.62 | 0.62 |
+| wolf prompts heard as wolf | 88 % | 100 % |
+| bark interval tag followed (correlation) | no (−0.17) | no (−0.18) |
 | validation loss on real-audio frames (fixed seeds) | 1.338 | **1.012** (−24 %) |
 
-Caveats: counts come from an energy-based call detector (unreliable for long wolf howls, so no wolf count claim);
-red-deer prompts are still heard as roe deer (only 75 red-deer training clips). Human listening test: in progress.
+Correction: an earlier version of this card reported higher numbers (100 % species, 56 %/89 % counts). Those came from a
+bug: the generator ignored the seed, so the "4 seeds" were identical copies. Fixed at 04:00, all sets regenerated.
+Caveats: counts come from an energy-based call detector (unreliable for long wolf howls); red-deer prompts are heard as
+roe deer (only 75 red-deer training clips). Human listening test: in progress.
 
-![count adherence, zero-shot]({fig}ctrl_v0.png)
-![count adherence, fine-tuned epoch 10]({fig}ctrl_v1e10.png)
+![count adherence, zero-shot]({fig}ctrl_v0s.png)
+![count adherence, fine-tuned epoch 10]({fig}ctrl_v1e10s.png)
 
 ## How it was made
 - Generator: [TangoFlux](https://huggingface.co/declare-lab/TangoFlux) (declare-lab), **non-commercial research license**
