@@ -25,8 +25,8 @@ import soundfile as sf
 ROOT = Path(__file__).resolve().parents[2]
 P = ROOT / "Dataset" / "processed"
 REPO = "Gawtam/fixathon"
-SETS = {"ctrl_v0s": "zero-shot TangoFlux", "ctrl_v1e10s": "fine-tuned TangoFlux (epoch 10)",
-        "pack_v1": "fine-tuned TangoFlux (final)", "ctrl_final": "fine-tuned TangoFlux (final)"}
+SETS = {"pack_v0s": "zero-shot TangoFlux", "ctrl_v0s": "zero-shot TangoFlux", "ctrl_v1e10s": "fine-tuned TangoFlux (epoch 10)",
+        "pack_v1": "fine-tuned TangoFlux (final = epoch 10)", "ctrl_final": "fine-tuned TangoFlux (final)"}
 FIGS = ["ctrl_v0s.png", "ctrl_v1e10s.png"]
 FIG_URL = "https://huggingface.co/datasets/Gawtam/fixathon/resolve/main/figures/"
 REAL_LICENSES = {"cc0", "cc-by", "cc-by-nc"}
